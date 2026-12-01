@@ -395,7 +395,7 @@ const CorporateGameNight = () => {
               lineHeight: 1,
               marginBottom: 8,
             }}>
-              Rs. 400 <span style={{ fontSize: '0.4em', fontWeight: 600 }}>/ person</span>
+              Rs. 500 <span style={{ fontSize: '0.4em', fontWeight: 600 }}>/ person</span>
             </div>
             <p style={{
               fontFamily: "'Baloo 2', sans-serif",
