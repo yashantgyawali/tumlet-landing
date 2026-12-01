@@ -17,7 +17,17 @@ export const nextGameNight = {
   mapsUrl: 'https://maps.app.goo.gl/p3YdDkiCwZcEcLT67',
   fee: 'Rs. 250',
   feeNote: 'Free for the first 15 to register',
-  giftPartners: ['nobho', 'Hangry Gen'],
+  venueInstagram: 'https://www.instagram.com/highcampaboveandbeyond/',
+  // Brands giving gifts on the night. Linked from the page by Instagram handle.
+  giftPartners: [
+    'hangrygen',
+    'nobho.np',
+    'tota.np',
+    'the_sweetlime',
+    'swastika_thecreativepause',
+    'aura.np_',
+    'nandanfoodsnepal',
+  ],
   posterWebp: '/rooftop-december-2026-poster.webp',
   posterJpg: '/rooftop-december-2026-poster.jpg',
   registerUrl: 'https://ig.me/m/tumlet.boardgames',

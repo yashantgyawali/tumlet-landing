@@ -229,7 +229,7 @@ export const PAGES: PageMeta[] = [
     path: '/game-night/next',
     title: 'Next Game Night: Cozy Rooftop, Dec 2 in Jhamsikhel | Tumlet',
     description:
-      'Board games on a rooftop with live BBQ and a bonfire. Wed, Dec 2, 5:30 to 8:30 PM at Highcamp, Jhamsikhel. Rs. 250 entry with a gift voucher. DM us on Instagram to register.',
+      'Board games on a rooftop with live BBQ and a bonfire. Wed, Dec 2, 5:30 to 8:30 PM at Highcamp, Jhamsikhel. Rs. 250 entry with a gift voucher, plus gifts from 7 partner brands. DM us to register.',
     image: `${SITE_URL}/rooftop-december-2026-poster.jpg`,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -244,6 +244,7 @@ export const PAGES: PageMeta[] = [
       location: {
         '@type': 'Place',
         name: 'Highcamp (rooftop of The Village Cafe)',
+        sameAs: 'https://www.instagram.com/highcampaboveandbeyond/',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Jhamsikhel, Lalitpur',
@@ -259,6 +260,15 @@ export const PAGES: PageMeta[] = [
         url: `${SITE_URL}/game-night/next/`,
       },
       organizer: ORG,
+      sponsor: [
+        'hangrygen',
+        'nobho.np',
+        'tota.np',
+        'the_sweetlime',
+        'swastika_thecreativepause',
+        'aura.np_',
+        'nandanfoodsnepal',
+      ].map((handle) => ({ '@type': 'Organization', name: handle, url: `https://www.instagram.com/${handle}/` })),
     },
     sitemap: { lastmod: '2026-12-01', changefreq: 'weekly', priority: 0.8 },
   },

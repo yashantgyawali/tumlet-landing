@@ -54,7 +54,7 @@ const NextGameNight = () => {
     { k: 'When', v: `${ev.dateLabel}, ${ev.timeLabel}` },
     { k: 'Where', v: `${ev.venue} (${ev.venueNote})` },
     { k: 'Entry', v: `${ev.fee}. ${ev.feeNote}!` },
-    { k: 'Gifts', v: `A gift voucher for everyone, from ${ev.giftPartners.join(' and ')}` },
+    { k: 'Gifts', v: `A gift voucher for everyone, and gifts to win from ${ev.giftPartners.length} partner brands` },
     { k: 'Register', v: 'DM us on Instagram, one per person' },
   ];
 
@@ -62,6 +62,7 @@ const NextGameNight = () => {
     <div style={{ background: '#ffffff', color: '#130D01', fontFamily: "'Baloo 2', system-ui, sans-serif", overflowX: 'hidden' }}>
       <style dangerouslySetInnerHTML={{ __html: `
         .gn-back:hover { color: #F16147 !important; }
+        .ngn-partner:hover { background: #FBE0D5 !important; }
         .ngn-cta:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 0 #130D01 !important; }
         @keyframes ngn-flicker {
           0%, 100% { opacity: .85; transform: scale(1); }
@@ -208,7 +209,8 @@ const NextGameNight = () => {
 
           <h2 style={h2Style}>Where to find us</h2>
           <p style={{ marginBottom: 20 }}>
-            <strong>{ev.venue}</strong>, on the {ev.venueNote}.{' '}
+            <strong>{ev.venue}</strong>{' '}
+            (<a href={ev.venueInstagram} {...ext} style={linkStyle}>@highcampaboveandbeyond</a>), on the {ev.venueNote}.{' '}
             <a href={ev.mapsUrl} {...ext} style={linkStyle}>Here's the map pin</a>.
           </p>
 
@@ -234,8 +236,33 @@ const NextGameNight = () => {
             Entry is <strong>{ev.fee}</strong>, and the first 15 people to register get in for free.
           </p>
           <p style={{ marginBottom: 20 }}>
-            Everyone who comes also gets a gift voucher, thanks to our gift partners <strong>{ev.giftPartners.join(' and ')}</strong>.
+            Seats are very limited, so don't wait too long.
           </p>
+
+          <h2 style={h2Style}>Our gift partners</h2>
+          <p style={{ marginBottom: 20 }}>
+            Everyone who comes gets a gift voucher, and you'll be winning gifts all night while you play. Huge thanks to the brands making that happen. Go check them out:
+          </p>
+          <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none', padding: 0, margin: '0 0 20px' }}>
+            {ev.giftPartners.map(handle => (
+              <li key={handle}>
+                <a
+                  href={`https://www.instagram.com/${handle}/`}
+                  target="_blank"
+                  rel="noopener"
+                  className="ngn-partner"
+                  style={{
+                    display: 'inline-block',
+                    fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: 15,
+                    color: '#130D01', background: '#F3B952',
+                    border: '2px solid #130D01', borderRadius: 999,
+                    padding: '6px 18px', textDecoration: 'none', whiteSpace: 'nowrap',
+                    transition: 'background .15s ease',
+                  }}
+                >@{handle}</a>
+              </li>
+            ))}
+          </ul>
 
           <h2 style={h2Style}>About the fee</h2>
           <p style={{ marginBottom: 20 }}>
