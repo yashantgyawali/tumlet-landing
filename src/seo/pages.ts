@@ -218,11 +218,49 @@ export const PAGES: PageMeta[] = [
   {
     // lastmod is filled in at build time from the newest game night recap.
     path: '/game-night',
-    title: 'Free Board Game Night in Kathmandu, Every Month | Tumlet',
+    title: 'Board Game Night in Kathmandu, Every Month | Tumlet',
     description:
-      'Tumlet hosts a free board game night every month, somewhere new in Kathmandu. No experience needed. Join the WhatsApp community for the next one.',
+      'Tumlet hosts a board game night every month, somewhere new in Kathmandu. No experience needed, we teach the rules. See when and where the next one is.',
     image: `${SITE_URL}/game-night-1.jpg`,
     sitemap: { changefreq: 'weekly', priority: 0.8 },
+  },
+  {
+    // The upcoming game night. Update along with src/data/nextGameNight.ts.
+    path: '/game-night/next',
+    title: 'Next Game Night: Cozy Rooftop, Dec 2 in Jhamsikhel | Tumlet',
+    description:
+      'Board games on a rooftop with live BBQ and a bonfire. Wed, Dec 2, 5:30 to 8:30 PM at Highcamp, Jhamsikhel. Rs. 250 entry with a gift voucher. DM us on Instagram to register.',
+    image: `${SITE_URL}/rooftop-december-2026-poster.jpg`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: 'Tumlet Game Night: Cozy Rooftop Edition',
+      description:
+        'A cozy board game night on a rooftop in Jhamsikhel, with live BBQ and a bonfire. No experience needed, we teach the rules.',
+      startDate: '2026-12-02T17:30:00+05:45',
+      endDate: '2026-12-02T20:30:00+05:45',
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: 'Highcamp (rooftop of The Village Cafe)',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Jhamsikhel, Lalitpur',
+          addressCountry: 'NP',
+        },
+      },
+      image: `${SITE_URL}/rooftop-december-2026-poster.jpg`,
+      offers: {
+        '@type': 'Offer',
+        price: '250',
+        priceCurrency: 'NPR',
+        availability: 'https://schema.org/InStock',
+        url: `${SITE_URL}/game-night/next/`,
+      },
+      organizer: ORG,
+    },
+    sitemap: { lastmod: '2026-12-01', changefreq: 'weekly', priority: 0.8 },
   },
   {
     // lastmod is filled in at build time from the newest post or recap.
