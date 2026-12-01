@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import { pastNights } from '../data/gameNights';
 import Footer from '../components/Footer';
+import { nextGameNight, NEXT_GAME_NIGHT_PATH } from '../data/nextGameNight';
 
 const WHATSAPP_INVITE = "https://chat.whatsapp.com/HCy2Bf3v579CB1oKHtVqqE";
 
@@ -12,7 +13,7 @@ const WaIcon = ({ color = '#fff' }: { color?: string }) => (
 );
 
 const tickerItems = [
-  'Free entry ✦',
+  'Small entry fee ✦',
   'सबैलाई स्वागत छ ✦',
   'No experience needed ✦',
   'New venue every month ✦',
@@ -23,8 +24,8 @@ const tickerItems = [
 const rules = [
   {
     num: '01',
-    title: "It's free. Always.",
-    desc: "No tickets, no cover, no \"pay what you like\" guilt. Buy a coffee at the venue if you want to.",
+    title: 'A small fee. Never a barrier.',
+    desc: "Entry is a nominal fee that helps us look after our games and bring new ones to the table. If the fee is the only thing stopping you, DM us and we'll sort it out.",
   },
   {
     num: '02',
@@ -161,6 +162,7 @@ const GameNight = () => {
           transform: rotate(0deg) translate(-3px,-3px) !important;
           box-shadow: 11px 11px 0 #F16147 !important;
         }
+        .gn-next-pill:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #F16147 !important; }
         .gn-footer-link:hover { color: #F16147 !important; text-decoration: underline; }
         @media (min-width: 768px)  { .gn-hero-meta { padding: 56px 64px 64px !important; } }
         @media (min-width: 768px)  { .gn-signup-inner { padding: 0 48px !important; } }
@@ -182,13 +184,26 @@ const GameNight = () => {
           }}>
             <div className="gn-hero-meta" style={{ padding: '64px 28px 52px', textAlign: 'center' }}>
 
+              <a href={NEXT_GAME_NIGHT_PATH} className="gn-next-pill" style={{
+                display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', justifyContent: 'center',
+                background: '#130D01', color: '#fff', textDecoration: 'none',
+                border: '3px solid #130D01', borderRadius: 999,
+                padding: '8px 20px', marginBottom: 28,
+                fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 15,
+                boxShadow: '4px 4px 0 #F16147',
+                transition: 'transform .15s ease, box-shadow .15s ease',
+              }}>
+                <span style={{ color: '#F3B952', letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 12 }}>Next game night</span>
+                <span>{nextGameNight.shortLabel} · {nextGameNight.venue} →</span>
+              </a>
+
               <h1 style={{
                 fontFamily: "'Baloo 2', sans-serif", fontWeight: 800,
                 fontSize: 'clamp(36px, 5.4vw, 60px)',
                 lineHeight: 1.08, letterSpacing: '-0.01em',
                 color: '#130D01', margin: '0 auto 20px', maxWidth: 880,
               }}>
-                A <span className="gn-hl">free board game night</span>, every month, somewhere new in Kathmandu.
+                A <span className="gn-hl">board game night</span>, every month, somewhere new in Kathmandu.
               </h1>
 
               <p style={{ fontSize: 21, maxWidth: 700, margin: '0 auto 34px', color: '#3a3225' }}>
@@ -200,15 +215,15 @@ const GameNight = () => {
                   <WaIcon />
                   Join the WhatsApp community
                 </CtaButton>
-                <a href="#nights" style={{ textDecoration: 'underline', color: '#130D01', fontSize: 16, fontWeight: 500 }}>
-                  See past nights →
+                <a href={NEXT_GAME_NIGHT_PATH} style={{ textDecoration: 'underline', color: '#130D01', fontSize: 16, fontWeight: 500 }}>
+                  See the next game night →
                 </a>
               </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: '3px solid #130D01', background: '#fff' }}>
               {[
-                { num: 'Rs. 0', lbl: 'entry, forever' },
+                { num: nextGameNight.fee, lbl: 'entry fee' },
                 { num: '30+',   lbl: 'players a night' },
                 { num: '1×',    lbl: 'a month, new venue' },
               ].map((stat, i) => (
@@ -249,7 +264,7 @@ const GameNight = () => {
             fontSize: 'clamp(36px, 4.8vw, 52px)', lineHeight: 1.1,
             color: '#130D01', marginBottom: 24, letterSpacing: '-0.01em', marginTop: 0,
           }}>
-            Why we host a free game night, every single month.
+            Why we host a game night, every single month.
           </h2>
 
           <p style={{ fontSize: 19, lineHeight: 1.7, color: '#2a241a', marginBottom: 22 }}>
@@ -269,7 +284,7 @@ const GameNight = () => {
           </blockquote>
 
           <p style={{ fontSize: 19, lineHeight: 1.7, color: '#2a241a', marginBottom: 22 }}>
-            It's free because the point was never to sell tickets. We want to spread playfulness among Nepali young adults and build a community that shows up for each other.{' '}
+            The point was never to sell tickets. We want to spread playfulness among Nepali young adults and build a community that shows up for each other. There's a small entry fee now, because it helps us look after our games and bring new ones to the table. If the fee is ever the only thing stopping you, DM us.{' '}
             <em style={{ fontStyle: 'italic', color: '#F16147', fontWeight: 600 }}>खेल्न आउनुस् न!</em>
           </p>
 
@@ -413,18 +428,21 @@ const GameNight = () => {
                 : <div key={night.id} className="gn-night-card" style={cardStyle}>{cardContent}</div>;
             })}
 
-            <div style={{
+            <a href={NEXT_GAME_NIGHT_PATH} className="gn-night-card" style={{
               borderStyle: 'dashed', borderWidth: 3, borderColor: '#5A3A1F', borderRadius: 16,
               background: 'transparent', display: 'flex', flexDirection: 'column',
               alignItems: 'center', justifyContent: 'center',
               textAlign: 'center', padding: '40px 24px', minHeight: 320,
+              textDecoration: 'none', color: 'inherit',
+              transition: 'transform .2s ease, box-shadow .2s ease',
             }}>
-              <EyebrowPill>Coming soon</EyebrowPill>
+              <EyebrowPill>Up next · {nextGameNight.month}</EyebrowPill>
               <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: 24, margin: '12px 0 6px', color: '#130D01' }}>
-                The next one is being planned right now.
+                {nextGameNight.title}
               </div>
-              <p style={{ fontSize: 15.5, color: '#3a3225', margin: 0 }}>Join the WhatsApp to get the date and venue first.</p>
-            </div>
+              <p style={{ fontSize: 15.5, color: '#3a3225', margin: '0 0 12px' }}>{nextGameNight.shortLabel} · {nextGameNight.venue}</p>
+              <span style={{ fontWeight: 700, color: '#F16147', fontSize: 15.5 }}>See the details →</span>
+            </a>
           </div>
         </section>
 

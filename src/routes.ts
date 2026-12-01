@@ -31,6 +31,7 @@ export const ROUTES: AppRoute[] = [
   { path: '/wavelength', page: 'Wavelength', load: () => import('./pages/Wavelength') },
   { path: '/ladbad', page: 'Ladbad', load: () => import('./pages/Ladbad') },
   { path: '/game-night', page: 'GameNight', load: () => import('./pages/GameNight') },
+  { path: '/game-night/next', page: 'NextGameNight', load: () => import('./pages/NextGameNight') },
   { path: '/game-night/watering-hole-may-2026', page: 'WateringHoleGameNight', load: () => import('./pages/WateringHoleGameNight') },
   { path: '/game-night/misfits-june-2026', page: 'MisfitsGameNight', load: () => import('./pages/MisfitsGameNight') },
   { path: '/game-night/five10-april-2026', page: 'Five10GameNight', load: () => import('./pages/Five10GameNight') },
