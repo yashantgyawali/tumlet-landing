@@ -1,4 +1,5 @@
 import { SITE_URL, type PageMeta } from './head';
+import { nextGameNight } from '../data/nextGameNight';
 
 // Title, description, preview image, structured data and sitemap settings for
 // every page except blog posts (those come from each post's frontmatter, see
@@ -260,15 +261,12 @@ export const PAGES: PageMeta[] = [
         url: `${SITE_URL}/game-night/next/`,
       },
       organizer: ORG,
-      sponsor: [
-        'hangrygen',
-        'nobho.np',
-        'tota.np',
-        'the_sweetlime',
-        'swastika_thecreativepause',
-        'aura.np_',
-        'nandanfoodsnepal',
-      ].map((handle) => ({ '@type': 'Organization', name: handle, url: `https://www.instagram.com/${handle}/` })),
+      sponsor: nextGameNight.giftPartners.map(({ handle, website }) => {
+        const instagram = `https://www.instagram.com/${handle}/`;
+        return website
+          ? { '@type': 'Organization', name: handle, url: website, sameAs: instagram }
+          : { '@type': 'Organization', name: handle, url: instagram };
+      }),
     },
     sitemap: { lastmod: '2026-12-01', changefreq: 'weekly', priority: 0.8 },
   },

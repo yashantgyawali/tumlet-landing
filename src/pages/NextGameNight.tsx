@@ -17,6 +17,15 @@ const h2Style: React.CSSProperties = {
 
 const linkStyle: React.CSSProperties = { color: '#F16147', textDecoration: 'underline' };
 
+const partnerPill: React.CSSProperties = {
+  display: 'inline-block',
+  fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: 15,
+  color: '#130D01', background: '#F3B952',
+  border: '2px solid #130D01', borderRadius: 999,
+  padding: '6px 18px', textDecoration: 'none', whiteSpace: 'nowrap',
+  transition: 'background .15s ease',
+};
+
 const bring = [
   { title: 'Your warmest pajamas', desc: "It's a pajama night. Come cozy." },
   { title: 'Blankets', desc: 'Bring your whole sirak if you want (and can).' },
@@ -244,22 +253,24 @@ const NextGameNight = () => {
             Everyone who comes gets a gift voucher, and you'll be winning gifts all night while you play. Huge thanks to the brands making that happen. Go check them out:
           </p>
           <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none', padding: 0, margin: '0 0 20px' }}>
-            {ev.giftPartners.map(handle => (
-              <li key={handle}>
+            {ev.giftPartners.map(({ handle, website }) => (
+              <li key={handle} style={{ display: 'inline-flex', flexWrap: 'wrap', gap: 6 }}>
                 <a
                   href={`https://www.instagram.com/${handle}/`}
                   target="_blank"
                   rel="noopener"
                   className="ngn-partner"
-                  style={{
-                    display: 'inline-block',
-                    fontFamily: "'Baloo 2', sans-serif", fontWeight: 600, fontSize: 15,
-                    color: '#130D01', background: '#F3B952',
-                    border: '2px solid #130D01', borderRadius: 999,
-                    padding: '6px 18px', textDecoration: 'none', whiteSpace: 'nowrap',
-                    transition: 'background .15s ease',
-                  }}
+                  style={partnerPill}
                 >@{handle}</a>
+                {website && (
+                  <a
+                    href={website}
+                    target="_blank"
+                    rel="noopener"
+                    className="ngn-partner"
+                    style={{ ...partnerPill, background: '#fff' }}
+                  >{new URL(website).hostname.replace(/^www\./, '')} ↗</a>
+                )}
               </li>
             ))}
           </ul>
