@@ -41,6 +41,7 @@ export const ROUTES: AppRoute[] = [
   { path: '/game-night/tangerine-september-2026', page: 'TangerineGameNight', load: () => import('./pages/TangerineGameNight') },
   { path: '/game-night/surface-october-2026', page: 'SurfaceGameNight', load: () => import('./pages/SurfaceGameNight') },
   { path: '/game-night/the-lab-november-2026', page: 'TheLabGameNight', load: () => import('./pages/TheLabGameNight') },
+  { path: '/game-night/highcamp-december-2026', page: 'HighcampGameNight', load: () => import('./pages/HighcampGameNight') },
   { path: '/game-night/kcal-november-2026', page: 'KcalGameNight', load: () => import('./pages/KcalGameNight') },
   // Keep the catch-all last.
   { path: '*', page: 'NotFound', load: () => import('./pages/NotFound') },

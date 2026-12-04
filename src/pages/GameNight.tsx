@@ -223,7 +223,7 @@ const GameNight = () => {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', borderTop: '3px solid #130D01', background: '#fff' }}>
               {[
-                { num: nextGameNight.fee, lbl: 'entry fee' },
+                { num: '70+', lbl: 'at our last night' },
                 { num: '30+',   lbl: 'players a night' },
                 { num: '1×',    lbl: 'a month, new venue' },
               ].map((stat, i) => (
