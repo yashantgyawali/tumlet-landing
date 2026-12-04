@@ -1,5 +1,4 @@
 import { SITE_URL, type PageMeta } from './head';
-import { nextGameNight } from '../data/nextGameNight';
 
 // Title, description, preview image, structured data and sitemap settings for
 // every page except blog posts (those come from each post's frontmatter, see
@@ -227,48 +226,13 @@ export const PAGES: PageMeta[] = [
   },
   {
     // The upcoming game night. Update along with src/data/nextGameNight.ts.
+    // Bring back the Event structured data once there's a venue and a time.
     path: '/game-night/next',
-    title: 'Next Game Night: Cozy Rooftop, Dec 2 in Jhamsikhel | Tumlet',
+    title: 'Next Game Night: Wed, Jan 6, 2027 | Tumlet',
     description:
-      'Board games on a rooftop with live BBQ and a bonfire. Wed, Dec 2, 5:30 to 8:30 PM at Highcamp, Jhamsikhel. Rs. 250 entry with a gift voucher, plus gifts from 7 partner brands. DM us to register.',
-    image: `${SITE_URL}/rooftop-december-2026-poster.jpg`,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'Event',
-      name: 'Tumlet Game Night: Cozy Rooftop Edition',
-      description:
-        'A cozy board game night on a rooftop in Jhamsikhel, with live BBQ and a bonfire. No experience needed, we teach the rules.',
-      startDate: '2026-12-02T17:30:00+05:45',
-      endDate: '2026-12-02T20:30:00+05:45',
-      eventStatus: 'https://schema.org/EventScheduled',
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      location: {
-        '@type': 'Place',
-        name: 'Highcamp (rooftop of The Village Cafe)',
-        sameAs: 'https://www.instagram.com/highcampaboveandbeyond/',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Jhamsikhel, Lalitpur',
-          addressCountry: 'NP',
-        },
-      },
-      image: `${SITE_URL}/rooftop-december-2026-poster.jpg`,
-      offers: {
-        '@type': 'Offer',
-        price: '250',
-        priceCurrency: 'NPR',
-        availability: 'https://schema.org/InStock',
-        url: `${SITE_URL}/game-night/next/`,
-      },
-      organizer: ORG,
-      sponsor: nextGameNight.giftPartners.map(({ handle, website }) => {
-        const instagram = `https://www.instagram.com/${handle}/`;
-        return website
-          ? { '@type': 'Organization', name: handle, url: website, sameAs: instagram }
-          : { '@type': 'Organization', name: handle, url: instagram };
-      }),
-    },
-    sitemap: { lastmod: '2026-12-01', changefreq: 'weekly', priority: 0.8 },
+      "Tumlet's next board game night is on Wednesday, January 6, 2027. We're still planning it. Join our WhatsApp community to hear about it first.",
+    image: `${SITE_URL}/game-night-1.jpg`,
+    sitemap: { lastmod: '2026-12-04', changefreq: 'weekly', priority: 0.8 },
   },
   {
     // lastmod is filled in at build time from the newest post or recap.
@@ -281,6 +245,15 @@ export const PAGES: PageMeta[] = [
   },
 
   // Game night recaps
+  {
+    path: '/game-night/highcamp-december-2026',
+    title: '70 People in Pajamas on a Freezing Rooftop | Tumlet',
+    description:
+      'Our coziest game night yet: 70+ players in pajamas on the Highcamp rooftop in Jhamsikhel, with a bonfire, live BBQ, hot rum punch, a silent Guess the Price and Fibbage.',
+    image: `${SITE_URL}/rooftop-december-2026-poster.jpg`,
+    type: 'article',
+    sitemap: { lastmod: '2026-12-04', changefreq: 'monthly', priority: 0.7 },
+  },
   {
     path: '/game-night/kcal-november-2026',
     title: 'Nostalgic Game Night · KCAL, Nov 2026 | Tumlet',
