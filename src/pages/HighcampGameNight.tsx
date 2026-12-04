@@ -49,6 +49,8 @@ const gallery: Pic[] = [
   { src: '/highcamp/long-table.jpg', alt: 'A long table packed with players and board games, the city lights behind them' },
   { src: '/highcamp/peace.jpg', alt: 'A player in a cap grinning and throwing peace signs at the table' },
   { src: '/highcamp/friends.jpg', alt: 'Four friends posing around a table with a board game between them' },
+  { src: '/highcamp/aura-bag.jpg', alt: 'A winner holding an Aura bag next to a host in pajama pants' },
+  { src: '/highcamp/tote-duel.jpg', alt: 'A host in pajama pants holding up a tote bag that reads "This meeting could have been a duel" next to a winner' },
   { src: '/highcamp/hampers.jpg', alt: 'Three winners holding up their gift boxes' },
   { src: '/highcamp/gift.jpg', alt: 'Two players in winter jackets showing off a gift' },
   { src: '/highcamp/menu-candle.jpg', alt: 'The cozy game night menu on a red tablecloth beside a candle and a lamp' },
@@ -71,6 +73,35 @@ const Photo = ({ src, alt, caption, maxWidth = 680, tilt = 0 }: Pic & { caption?
       }}
     />
     {caption && <figcaption style={captionStyle}>{caption}</figcaption>}
+  </figure>
+);
+
+type ClipInfo = { name: string; label: string };
+
+// Two vertical clips side by side (stacked on narrow screens). Files live in
+// public/highcamp/clips/<name>.mp4 with a <name>.jpg poster.
+const ClipPair = ({ clips, caption }: { clips: [ClipInfo, ClipInfo]; caption?: string }) => (
+  <figure style={{ margin: '36px 0 40px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 18, maxWidth: 600 }}>
+      {clips.map((c, i) => (
+        <div key={c.name} style={{
+          border: '3px solid #130D01', borderRadius: 18, overflow: 'hidden',
+          boxShadow: '6px 6px 0 0 #F3B952', aspectRatio: '9 / 16', background: '#1c1812',
+          transform: `rotate(${i ? 0.8 : -0.8}deg)`,
+        }}>
+          <video
+            src={`/highcamp/clips/${c.name}.mp4`}
+            poster={`/highcamp/clips/${c.name}.jpg`}
+            aria-label={c.label}
+            controls
+            playsInline
+            preload="none"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
+        </div>
+      ))}
+    </div>
+    {caption && <figcaption style={{ ...captionStyle, maxWidth: 600 }}>{caption}</figcaption>}
   </figure>
 );
 
@@ -307,6 +338,13 @@ const HighcampGameNight = () => (
         <p style={p}>
           There was a bonfire, and everyone ended up crowded around it at some point. There was a live barbecue going the whole night. And we sat down and designed the menu ourselves, so there was a lot of food to order.
         </p>
+        <ClipPair
+          clips={[
+            { name: 'bonfire', label: 'Video of the bonfire roaring on the rooftop at dusk' },
+            { name: 'bbq-smoke', label: 'Video of BBQ smoke drifting over the tables as players settle in' },
+          ]}
+          caption="The fire, and the BBQ smoke rolling over the tables."
+        />
         <p style={p}>
           The drinks were made for the cold: hot rum punch and hot chocolate, plus plenty more. Holding a warm mug in one hand and a hand of cards in the other turned out to be the move of the night.
         </p>
@@ -397,10 +435,10 @@ const HighcampGameNight = () => (
           <a href={AURA_URL} {...ext} style={linkStyle}>Aura</a> bag worth almost Rs. 2,000. Others won mufflers, candles, tote bags, and sweets from{' '}
           <a href={NANDAN_URL} {...ext} style={linkStyle}>Nandan</a>. A lot of people went home with something.
         </p>
-        <PhotoPair
-          photos={[
-            { src: '/highcamp/aura-bag.jpg', alt: 'A winner holding an Aura bag next to a host in pajama pants' },
-            { src: '/highcamp/tote-duel.jpg', alt: 'A host in pajama pants holding up a tote bag that reads "This meeting could have been a duel" next to a winner' },
+        <ClipPair
+          clips={[
+            { name: 'aura-bag', label: 'Video of a winner being handed an Aura bag' },
+            { name: 'tote-duel', label: 'Video of a host handing over a tote bag that reads "This meeting could have been a duel"' },
           ]}
           caption="The Aura bag, and a tote with a very good point."
         />
