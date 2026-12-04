@@ -41,9 +41,63 @@ const fibbageQuestions = [
   },
 ];
 
-// Photos from the night. Drop them in public/highcamp/ and list them here;
-// the gallery only shows up once there's something in it.
-const gallery: { src: string; alt: string }[] = [];
+type Pic = { src: string; alt: string };
+
+const gallery: Pic[] = [
+  { src: '/highcamp/table-cheers.jpg', alt: 'A long table of players smiling at the camera, cards in hand, under string lights' },
+  { src: '/highcamp/pajama-table.jpg', alt: 'Players around a candle-lit table on the rooftop, one in checked pajama pants' },
+  { src: '/highcamp/long-table.jpg', alt: 'A long table packed with players and board games, the city lights behind them' },
+  { src: '/highcamp/peace.jpg', alt: 'A player in a cap grinning and throwing peace signs at the table' },
+  { src: '/highcamp/friends.jpg', alt: 'Four friends posing around a table with a board game between them' },
+  { src: '/highcamp/hampers.jpg', alt: 'Three winners holding up their gift boxes' },
+  { src: '/highcamp/gift.jpg', alt: 'Two players in winter jackets showing off a gift' },
+  { src: '/highcamp/menu-candle.jpg', alt: 'The cozy game night menu on a red tablecloth beside a candle and a lamp' },
+  { src: '/highcamp/sign.jpg', alt: 'The Tumlet Game Night sign on an easel on the rooftop' },
+];
+
+const Photo = ({ src, alt, caption, maxWidth = 680, tilt = 0 }: Pic & { caption?: string; maxWidth?: number; tilt?: number }) => (
+  <figure style={{ margin: '36px 0 40px', maxWidth }}>
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      width={1200}
+      height={1600}
+      style={{
+        width: '100%', height: 'auto', display: 'block',
+        border: '3px solid #130D01', borderRadius: 14,
+        boxShadow: '6px 6px 0 0 #F3B952',
+        transform: tilt ? `rotate(${tilt}deg)` : undefined,
+      }}
+    />
+    {caption && <figcaption style={captionStyle}>{caption}</figcaption>}
+  </figure>
+);
+
+// Two portrait photos side by side (stacked on narrow screens).
+const PhotoPair = ({ photos, caption }: { photos: [Pic, Pic]; caption?: string }) => (
+  <figure style={{ margin: '36px 0 40px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 18 }}>
+      {photos.map((ph, i) => (
+        <img
+          key={ph.src}
+          src={ph.src}
+          alt={ph.alt}
+          loading="lazy"
+          width={1200}
+          height={1600}
+          style={{
+            width: '100%', height: 'auto', display: 'block',
+            border: '3px solid #130D01', borderRadius: 14,
+            boxShadow: '6px 6px 0 0 #F3B952',
+            transform: `rotate(${i ? 0.8 : -0.8}deg)`,
+          }}
+        />
+      ))}
+    </div>
+    {caption && <figcaption style={captionStyle}>{caption}</figcaption>}
+  </figure>
+);
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
@@ -65,6 +119,14 @@ const h2Style: React.CSSProperties = {
 const linkStyle: React.CSSProperties = { color: '#F16147', textDecoration: 'underline' };
 
 const p: React.CSSProperties = { marginBottom: 20 };
+
+const captionStyle: React.CSSProperties = {
+  fontFamily: "'Outfit', sans-serif",
+  fontSize: 13.5,
+  color: '#7a6e60',
+  textAlign: 'center',
+  marginTop: 16,
+};
 
 const partnerPill: React.CSSProperties = {
   display: 'inline-block',
@@ -233,6 +295,13 @@ const HighcampGameNight = () => (
         <p style={p}>
           And you needed them. We did this on a rooftop in the middle of a Kathmandu winter. It wasn't quite freezing, but it was super, super cold. So we built the whole night around staying warm.
         </p>
+        <PhotoPair
+          photos={[
+            { src: '/highcamp/blankets.jpg', alt: 'Friends at a table wrapped in blankets and scarves, throwing peace signs' },
+            { src: '/highcamp/fire-hands.jpg', alt: 'Hands held out to warm up over the bonfire' },
+          ]}
+          caption="Blankets were encouraged. The fire was mandatory."
+        />
 
         <h2 style={h2Style}>Fire, BBQ, and hot rum punch</h2>
         <p style={p}>
@@ -241,12 +310,26 @@ const HighcampGameNight = () => (
         <p style={p}>
           The drinks were made for the cold: hot rum punch and hot chocolate, plus plenty more. Holding a warm mug in one hand and a hand of cards in the other turned out to be the move of the night.
         </p>
+        <PhotoPair
+          photos={[
+            { src: '/highcamp/menu.jpg', alt: 'The cozy game night menu held up against the rooftop at night' },
+            { src: '/highcamp/hot-chocolate.jpg', alt: 'A tall glass of hot chocolate on the table, with a board game behind it' },
+          ]}
+          caption="The menu we made, and one very good hot chocolate."
+        />
 
         <h2 style={h2Style}>The venue</h2>
         <p style={p}>
           <a href={HIGHCAMP_URL} {...ext} style={linkStyle}>Highcamp</a> sits on the rooftop of The Village Cafe in Jhamsikhel, and it was so, so good. Open sky, a fire in the middle, and room for 70 people and a mountain of board games. We couldn't have asked for a better place to do a winter night outdoors.{' '}
           <a href={MAPS_URL} {...ext} style={linkStyle}>Here's the map pin</a> if you want to go back.
         </p>
+        <PhotoPair
+          photos={[
+            { src: '/highcamp/sunset-bbq.jpg', alt: 'The rooftop at sunset, with hills on the horizon and BBQ smoke drifting over the tables' },
+            { src: '/highcamp/rooftop.jpg', alt: 'The rooftop after dark, lit by paper lanterns and string lights, with tables full of players' },
+          ]}
+          caption="The same roof, before and after the sun went down."
+        />
 
         <h2 style={h2Style}>Our biggest night, and our first paid monthly one</h2>
         <p style={p}>
@@ -259,6 +342,13 @@ const HighcampGameNight = () => (
         <p style={p}>
           We didn't need to be. Every single person was so supportive. More than a few of you told us some version of "this deserves to be paid." That meant a lot, and honestly, it's what let us plan the night properly: the food, the fire, and the gifts.
         </p>
+        <Photo
+          src="/highcamp/crowd.jpg"
+          alt="A packed rooftop: players walking between full tables under the lanterns"
+          caption="70-plus people. Every table full."
+          maxWidth={460}
+          tilt={-0.8}
+        />
 
         <h2 style={h2Style}>The brands who made it happen</h2>
         <p style={p}>
@@ -281,6 +371,12 @@ const HighcampGameNight = () => (
         <p style={p}>
           The first half was game night as you know it. Tables full of board games, us running between them teaching rules, and people who'd never met an hour earlier yelling at each other over a bluff.
         </p>
+        <PhotoPair
+          photos={[
+            { src: '/highcamp/teaching.jpg', alt: 'A host standing at a table explaining the rules of a game to seated players' },
+            { src: '/highcamp/board-game.jpg', alt: 'A blue board game in the middle of a wooden table, hands reaching in' },
+          ]}
+        />
 
         <h2 style={h2Style}>Guess the Price, but silently</h2>
         <p style={p}>
@@ -289,11 +385,25 @@ const HighcampGameNight = () => (
         <p style={p}>
           It made the reveals so much better. Nobody could copy anyone, and nobody knew who'd nailed it until we called it.
         </p>
+        <Photo
+          src="/highcamp/silent-vote.jpg"
+          alt="Players huddled around a table, heads down, tapping on their phones"
+          caption="Heads down, guesses in."
+          maxWidth={460}
+          tilt={0.8}
+        />
         <p style={p}>
           And the prizes were good. One person walked away with an{' '}
           <a href={AURA_URL} {...ext} style={linkStyle}>Aura</a> bag worth almost Rs. 2,000. Others won mufflers, candles, tote bags, and sweets from{' '}
           <a href={NANDAN_URL} {...ext} style={linkStyle}>Nandan</a>. A lot of people went home with something.
         </p>
+        <PhotoPair
+          photos={[
+            { src: '/highcamp/aura-bag.jpg', alt: 'A winner holding an Aura bag next to a host in pajama pants' },
+            { src: '/highcamp/tote-duel.jpg', alt: 'A host in pajama pants holding up a tote bag that reads "This meeting could have been a duel" next to a winner' },
+          ]}
+          caption="The Aura bag, and a tote with a very good point."
+        />
 
         <h2 style={h2Style}>Second half: Fibbage</h2>
         <p style={p}>
@@ -333,6 +443,31 @@ const HighcampGameNight = () => (
         <p style={p}>
           Thank you to Highcamp for the roof and the fire. Thank you to every brand that sent gifts. And thank you to the 70-plus of you who paid, put on pajamas, and sat out in the cold with us to play board games. This one's going to be hard to top.
         </p>
+        <Photo
+          src="/highcamp/winners.jpg"
+          alt="The night's winners lined up with their gift bags under the lanterns"
+          caption="The winners, gifts in hand."
+          maxWidth={460}
+          tilt={-0.8}
+        />
+      </div>
+
+      <div style={{ maxWidth: 900 }}>
+        <figure style={{ margin: '40px 0 0' }}>
+          <img
+            src="/highcamp/selfie.jpg"
+            alt="A selfie with a group of players posing and waving on the rooftop behind"
+            loading="lazy"
+            width={1600}
+            height={1200}
+            style={{
+              width: '100%', height: 'auto', display: 'block',
+              border: '3px solid #130D01', borderRadius: 14,
+              boxShadow: '6px 6px 0 0 #F3B952',
+            }}
+          />
+          <figcaption style={captionStyle}>One last one before we packed up.</figcaption>
+        </figure>
       </div>
 
       {gallery.length > 0 && (
