@@ -250,7 +250,7 @@ export const PAGES: PageMeta[] = [
     title: '70 People in Pajamas on a Freezing Rooftop | Tumlet',
     description:
       'Our coziest game night yet: 70+ players in pajamas on the Highcamp rooftop in Jhamsikhel, with a bonfire, live BBQ, hot rum punch, a silent Guess the Price and Fibbage.',
-    image: `${SITE_URL}/rooftop-december-2026-poster.jpg`,
+    image: `${SITE_URL}/highcamp-december-2026-thumb.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-12-04', changefreq: 'monthly', priority: 0.7 },
   },
