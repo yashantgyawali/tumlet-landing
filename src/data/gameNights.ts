@@ -21,7 +21,7 @@ export const pastNights: GameNightRecap[] = [
     when: 'Dec 2026 · Jhamsikhel',
     title: '70 people in pajamas on a freezing rooftop',
     desc: "Highcamp. Our coziest night yet: a bonfire, live BBQ, hot rum punch, a record 70+ players, a silent Guess the Price and a round of Fibbage.",
-    thumbnail: '/rooftop-december-2026-poster.webp',
+    thumbnail: '/highcamp-december-2026-thumb.webp',
   },
   {
     id: 'ev-kcal-nov-2026',

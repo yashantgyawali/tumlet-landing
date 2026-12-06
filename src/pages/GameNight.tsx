@@ -162,7 +162,6 @@ const GameNight = () => {
           transform: rotate(0deg) translate(-3px,-3px) !important;
           box-shadow: 11px 11px 0 #F16147 !important;
         }
-        .gn-next-pill:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #F16147 !important; }
         .gn-footer-link:hover { color: #F16147 !important; text-decoration: underline; }
         @media (min-width: 768px)  { .gn-hero-meta { padding: 56px 64px 64px !important; } }
         @media (min-width: 768px)  { .gn-signup-inner { padding: 0 48px !important; } }
@@ -184,18 +183,6 @@ const GameNight = () => {
           }}>
             <div className="gn-hero-meta" style={{ padding: '64px 28px 52px', textAlign: 'center' }}>
 
-              <a href={NEXT_GAME_NIGHT_PATH} className="gn-next-pill" style={{
-                display: 'inline-flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', justifyContent: 'center',
-                background: '#130D01', color: '#fff', textDecoration: 'none',
-                border: '3px solid #130D01', borderRadius: 999,
-                padding: '8px 20px', marginBottom: 28,
-                fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 15,
-                boxShadow: '4px 4px 0 #F16147',
-                transition: 'transform .15s ease, box-shadow .15s ease',
-              }}>
-                <span style={{ color: '#F3B952', letterSpacing: '0.1em', textTransform: 'uppercase', fontSize: 12 }}>Next game night</span>
-                <span>{nextGameNight.shortLabel} · {nextGameNight.venue} →</span>
-              </a>
 
               <h1 style={{
                 fontFamily: "'Baloo 2', sans-serif", fontWeight: 800,

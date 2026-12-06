@@ -260,34 +260,27 @@ const HighcampGameNight = () => (
         </div>
       </header>
 
-      {/* ── Poster + facts ── */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-        gap: 44,
-        alignItems: 'center',
-        margin: '48px auto 0',
-        maxWidth: 880,
-      }}>
-        <picture style={{ display: 'block', maxWidth: 380, width: '100%', justifySelf: 'center' }}>
-          <source srcSet="/rooftop-december-2026-poster.webp" type="image/webp" />
-          <img
-            src="/rooftop-december-2026-poster.jpg"
-            alt="Cozy Game Night poster: rooftop game night with live BBQ and a bonfire at High Camp, Jhamsikhel, Wednesday Dec 2"
-            width={1080}
-            height={1350}
-            style={{
-              width: '100%', height: 'auto', display: 'block',
-              border: '3px solid #130D01', borderRadius: 16,
-              boxShadow: '10px 10px 0 0 #F16147',
-              transform: 'rotate(-1.2deg)',
-            }}
-          />
-        </picture>
+      {/* ── Cover ── */}
+      <div style={{ margin: '36px 0 0' }}>
+        <img
+          src="/highcamp-december-2026-thumb.webp"
+          alt="Cozy Game Night at High Camp, Rooftop Cafe & Bar, Jhamsikhel, Wednesday Dec 02"
+          width={2000}
+          height={1053}
+          style={{
+            width: '100%', height: 'auto', display: 'block',
+            border: '3px solid #130D01', borderRadius: 16,
+            boxShadow: '10px 10px 0 0 #F3B952',
+          }}
+        />
+      </div>
+
+      {/* ── Facts ── */}
+      <div style={{ margin: '44px auto 0', maxWidth: 680 }}>
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: '1fr',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
           gap: '4px 24px',
           background: '#F3B952',
           border: '2px solid #130D01',
@@ -316,7 +309,7 @@ const HighcampGameNight = () => (
       {/* ── Article body ── */}
       <div style={{ maxWidth: 680, margin: '56px auto 0', fontSize: 18, lineHeight: 1.72, color: '#2a241a' }}>
         <p style={p}>
-          A rooftop in December, a bonfire, live BBQ, and 70 people in their pajamas. This was the coziest game night we've ever run. It was also the coldest.
+          We put 70 people in pajamas on a rooftop in December, lit a bonfire and kept a barbecue going all night. It was the coziest game night we've run, and easily the coldest.
         </p>
 
         <h2 style={h2Style}>A pajama party on a roof</h2>
@@ -324,19 +317,19 @@ const HighcampGameNight = () => (
           The theme was pajamas. Sarina and I both went out and bought new ones for the night, which tells you how seriously we took it. A lot of you showed up in yours too, some with blankets wrapped over the top.
         </p>
         <p style={p}>
-          And you needed them. We did this on a rooftop in the middle of a Kathmandu winter. It wasn't quite freezing, but it was super, super cold. So we built the whole night around staying warm.
+          You needed them. This was a rooftop in the middle of a Kathmandu winter, and while it wasn't quite freezing, it was super, super cold, so the whole night was planned around staying warm.
         </p>
         <PhotoPair
           photos={[
             { src: '/highcamp/blankets.jpg', alt: 'Friends at a table wrapped in blankets and scarves, throwing peace signs' },
             { src: '/highcamp/fire-hands.jpg', alt: 'Hands held out to warm up over the bonfire' },
           ]}
-          caption="Blankets were encouraged. The fire was mandatory."
+          caption="Blankets on, hands over the fire."
         />
 
-        <h2 style={h2Style}>Fire, BBQ, and hot rum punch</h2>
+        <h2 style={h2Style}>Hot rum punch by the fire</h2>
         <p style={p}>
-          There was a bonfire, and everyone ended up crowded around it at some point. There was a live barbecue going the whole night. And we sat down and designed the menu ourselves, so there was a lot of food to order.
+          Everyone ended up crowded around the bonfire at some point, and the live barbecue never stopped. We designed the menu ourselves, so there was a lot of food to order.
         </p>
         <ClipPair
           clips={[
@@ -346,7 +339,7 @@ const HighcampGameNight = () => (
           caption="The fire, and the BBQ smoke rolling over the tables."
         />
         <p style={p}>
-          The drinks were made for the cold: hot rum punch and hot chocolate, plus plenty more. Holding a warm mug in one hand and a hand of cards in the other turned out to be the move of the night.
+          The drinks were picked for the cold, mostly hot rum punch and hot chocolate. A warm mug in one hand and your cards in the other turned out to be the move of the night.
         </p>
         <PhotoPair
           photos={[
@@ -358,7 +351,7 @@ const HighcampGameNight = () => (
 
         <h2 style={h2Style}>The venue</h2>
         <p style={p}>
-          <a href={HIGHCAMP_URL} {...ext} style={linkStyle}>Highcamp</a> sits on the rooftop of The Village Cafe in Jhamsikhel, and it was so, so good. Open sky, a fire in the middle, and room for 70 people and a mountain of board games. We couldn't have asked for a better place to do a winter night outdoors.{' '}
+          <a href={HIGHCAMP_URL} {...ext} style={linkStyle}>Highcamp</a> sits on the rooftop of The Village Cafe in Jhamsikhel, and it was so, so good. It's an open roof with enough room for 70 people, our pile of board games and a fire in the middle.{' '}
           <a href={MAPS_URL} {...ext} style={linkStyle}>Here's the map pin</a> if you want to go back.
         </p>
         <PhotoPair
@@ -378,19 +371,19 @@ const HighcampGameNight = () => (
           <Link to="/game-night/kcal-november-2026" style={linkStyle}>Nostalgic Game Night at KCAL</Link>), but the first time for our regular monthly game night. We were nervous about it.
         </p>
         <p style={p}>
-          We didn't need to be. Every single person was so supportive. More than a few of you told us some version of "this deserves to be paid." That meant a lot, and honestly, it's what let us plan the night properly: the food, the fire, and the gifts.
+          We didn't need to be. Every single person was so supportive, and a lot of you said some version of "this deserves to be paid." That meant a lot. It also gave us what we needed to plan the night properly.
         </p>
         <Photo
           src="/highcamp/crowd.jpg"
           alt="A packed rooftop: players walking between full tables under the lanterns"
-          caption="70-plus people. Every table full."
+          caption="Every table full, all night."
           maxWidth={460}
           tilt={-0.8}
         />
 
         <h2 style={h2Style}>The brands who made it happen</h2>
         <p style={p}>
-          We had more partners on this night than ever, and we worked closely with every one of them. Thank you all. Go check them out:
+          We had a lot of partners this time, and we worked with every one of them to put the gifts together. Thank you all. Go check them out:
         </p>
         <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none', padding: 0, margin: '0 0 20px' }}>
           {giftPartners.map(({ handle, website }) => (
@@ -407,7 +400,7 @@ const HighcampGameNight = () => (
 
         <h2 style={h2Style}>First half: board games, as usual</h2>
         <p style={p}>
-          The first half was game night as you know it. Tables full of board games, us running between them teaching rules, and people who'd never met an hour earlier yelling at each other over a bluff.
+          The first half was game night as usual: lots of board games, with us going from table to table teaching the rules.
         </p>
         <PhotoPair
           photos={[
@@ -418,10 +411,10 @@ const HighcampGameNight = () => (
 
         <h2 style={h2Style}>Guess the Price, but silently</h2>
         <p style={p}>
-          Guess the Price is one of our regulars, and it usually means a whole room shouting numbers at us. This time we did it differently. We built our own little app, and everyone voted on their phone. No yelling. Just people quietly tapping their screens and keeping their guesses to themselves.
+          Guess the Price is one of our regulars, and it usually means a whole room shouting numbers at us. This time we built our own little app, and everyone voted on their phone instead. The whole room went quiet, everyone tapping away and keeping their guess to themselves.
         </p>
         <p style={p}>
-          It made the reveals so much better. Nobody could copy anyone, and nobody knew who'd nailed it until we called it.
+          Since nobody could see anyone else's vote, nobody could copy, either.
         </p>
         <Photo
           src="/highcamp/silent-vote.jpg"
@@ -445,10 +438,10 @@ const HighcampGameNight = () => (
 
         <h2 style={h2Style}>Second half: Fibbage</h2>
         <p style={p}>
-          For the second half, we made everyone play Fibbage. Here's how it works. We read out a question about something that really happened. Everyone writes a fake answer that sounds true. Then we read all the answers out, the real one mixed in with the lies, and everyone tries to find the real one. You get points for picking the truth, and for fooling other people with your lie.
+          For the second half, we made everyone play Fibbage. We read out a question about something that really happened. Everyone writes a fake answer that sounds true. Then we read all the answers out, the real one mixed in with the lies, and everyone tries to find the real one. You get points for picking the truth, and for fooling other people with your lie.
         </p>
         <p style={p}>
-          The trick is to pick stories so strange that the truth sounds fake. So every question came from real Nepali news. We played three rounds. Here are a few from our list. Try writing your own lie before you peek.
+          It works best when the true story sounds made up, so every question came from real Nepali news. We asked three. A few from our list are below, if you want to try writing your own lie before you peek.
         </p>
 
         <div style={{ display: 'grid', gap: 16, margin: '28px 0 36px' }}>
@@ -474,12 +467,12 @@ const HighcampGameNight = () => (
         </div>
 
         <p style={p}>
-          The lies people came up with were better than some of the truths. The winners took home gifts from our partners.
+          The winners took home gifts from our partners.
         </p>
 
         <h2 style={h2Style}>Thank you</h2>
         <p style={p}>
-          Thank you to Highcamp for the roof and the fire. Thank you to every brand that sent gifts. And thank you to the 70-plus of you who paid, put on pajamas, and sat out in the cold with us to play board games. This one's going to be hard to top.
+          Thank you to Highcamp for the roof and the fire, and to every brand that sent gifts. Most of all, thank you to the 70-plus of you who paid, put on pajamas and sat out in the cold with us to play board games.
         </p>
         <Photo
           src="/highcamp/winners.jpg"
