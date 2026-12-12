@@ -82,7 +82,7 @@ const TundikhElHow = () => {
           >
             <iframe
               className="w-full h-full"
-              src="https://drive.google.com/file/d/1TdYXJFCyP2mrr9zSUOmOFdj7bRrK7Gps/preview"
+              src="https://drive.google.com/file/d/1pBTjvnTjoPG_tlOfpJYwtyPfDkTi5nTJ/preview"
               title="How to play Race to Tundikhel: instruction video"
               allow="autoplay"
               allowFullScreen
