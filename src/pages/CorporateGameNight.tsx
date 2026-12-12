@@ -27,7 +27,7 @@ const games = [
     description: "Think Ludo but psychological. Less luck, more mind games and chaos.",
     category: "Mind Games",
     bestFor: "Thinkers",
-    videoUrl: "https://drive.google.com/file/d/1TdYXJFCyP2mrr9zSUOmOFdj7bRrK7Gps/view?usp=drive_link",
+    videoUrl: "https://drive.google.com/file/d/1pBTjvnTjoPG_tlOfpJYwtyPfDkTi5nTJ/view?usp=sharing",
   },
   {
     name: "Danger Danger",
