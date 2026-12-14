@@ -6,7 +6,7 @@ import Footer from '../components/Footer';
 // ── LAUNCH CAMPAIGN: update these by hand ──
 // Copies sold so far. Every copy sold = one lap of Tundikhel we run.
 const SALES_COUNT = 8;
-// Last moment to order: Saturday 19 Dec 2026, 11:59:59 PM Nepal time (UTC+5:45).
+// Lap count closes (the game stays on sale after this): Saturday 19 Dec 2026, 11:59:59 PM Nepal time (UTC+5:45).
 const LAST_ORDER = new Date('2026-12-19T23:59:59+05:45').getTime();
 
 const PRICE = 'Rs. 1,980';
@@ -150,7 +150,7 @@ const Tundikhel = () => {
             <h2 className="font-extrabold leading-tight mb-3" style={{ fontSize: 'clamp(26px, 4vw, 40px)', letterSpacing: '-0.01em' }}>
               You buy one game. We run one lap of Tundikhel.
             </h2>
-            <p className="text-lg mb-8">The more you buy, the more we suffer. This ends on Saturday.</p>
+            <p className="text-lg mb-8">The more you buy, the more we suffer. We stop adding laps on Saturday.</p>
 
             <div className="mb-10">
               <div className="font-black leading-none tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(80px, 16vw, 144px)' }}>
@@ -162,10 +162,10 @@ const Tundikhel = () => {
             </div>
 
             <div className="text-sm font-bold uppercase tracking-widest mb-3" style={{ letterSpacing: '0.12em' }}>
-              Time left to buy
+              Time left to add laps
             </div>
             <Countdown />
-            <p className="text-sm mt-3 mb-9" style={{ color: '#3a3225' }}>Last order: Saturday, 19 December, 11:59 PM, Nepal time</p>
+            <p className="text-sm mt-3 mb-9" style={{ color: '#3a3225' }}>Laps stop counting on Saturday, 19 December, 11:59 PM, Nepal time</p>
 
             <DmButton dark />
           </div>
