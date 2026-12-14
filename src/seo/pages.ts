@@ -146,8 +146,8 @@ export const PAGES: PageMeta[] = [
     path: '/tundikhel',
     title: 'Race to Tundikhel: A New Nepali Board Game | Tumlet',
     description:
-      'Race to Tundikhel is a new Nepali board game from Tumlet. No dice, no luck: just micro-driver chaos through the streets of Kathmandu. Coming soon.',
-    image: `${SITE_URL}/tundikhel/hero-art.png`,
+      'Race to Tundikhel is a Nepali board game by Tumlet. It costs Rs. 1,980. DM us on Instagram to buy one. You race buses through Kathmandu, with no dice and no luck.',
+    image: `${SITE_URL}/tundikhel/hero-art-og.jpg`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'Game',
@@ -155,7 +155,7 @@ export const PAGES: PageMeta[] = [
       description:
         'A Nepali board game where players race micro-buses through the streets of Kathmandu to reach Tundikhel first. No dice: pure bluff and battery management.',
       url: `${SITE_URL}/tundikhel/`,
-      image: `${SITE_URL}/tundikhel/hero-art.png`,
+      image: `${SITE_URL}/tundikhel/hero-art-og.jpg`,
       numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 6 },
       typicalAgeRange: '10+',
       creator: ORG,
