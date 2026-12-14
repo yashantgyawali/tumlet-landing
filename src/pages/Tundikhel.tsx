@@ -84,8 +84,41 @@ const Tundikhel = () => {
 
       <main className="flex-1">
 
+        {/* ── LAUNCH CHALLENGE ── */}
+        <section className="max-w-[860px] mx-auto px-6 pt-8 md:pt-14 mb-16">
+          <div
+            className="text-center px-6 sm:px-10 py-12 rounded-[20px]"
+            style={{ background: '#F3B952', border: `3px solid ${INK}`, boxShadow: `12px 12px 0 ${INK}` }}
+          >
+            <div className="text-xs font-bold uppercase tracking-widest mb-3" style={{ fontFamily: "'Outfit', sans-serif", letterSpacing: '0.16em' }}>
+              Our launch run
+            </div>
+            <h2 className="font-extrabold leading-tight mb-3" style={{ fontSize: 'clamp(26px, 4vw, 40px)', letterSpacing: '-0.01em' }}>
+              You buy one game. We run one lap of Tundikhel.
+            </h2>
+            <p className="text-lg mb-8">The more you buy, the more we suffer. We stop adding laps on Saturday.</p>
+
+            <div className="mb-10">
+              <div className="font-black leading-none tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(80px, 16vw, 144px)' }}>
+                {SALES_COUNT}
+              </div>
+              <div className="text-lg font-bold uppercase tracking-wider" style={{ letterSpacing: '0.08em' }}>
+                {SALES_COUNT === 1 ? 'game sold, so 1 lap to run' : `games sold, so ${SALES_COUNT} laps to run`}
+              </div>
+            </div>
+
+            <div className="text-sm font-bold uppercase tracking-widest mb-3" style={{ letterSpacing: '0.12em' }}>
+              Time left to add laps
+            </div>
+            <Countdown />
+            <p className="text-sm mt-3 mb-9" style={{ color: '#3a3225' }}>Laps stop counting on Saturday, 19 December, 11:59 PM, Nepal time</p>
+
+            <DmButton dark />
+          </div>
+        </section>
+
         {/* ── HERO ── */}
-        <section className="max-w-[1280px] mx-auto px-6 md:px-12 pt-8 md:pt-14 mb-16">
+        <section className="max-w-[1280px] mx-auto px-6 md:px-12 mb-24">
           <div className="relative rounded-[20px] overflow-hidden border-4" style={{ background: '#EDF5DD', borderColor: GREEN }}>
             <div style={{ background: '#BDE0B8' }}>
               <img
@@ -135,39 +168,6 @@ const Tundikhel = () => {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* ── LAUNCH CHALLENGE ── */}
-        <section className="max-w-[860px] mx-auto px-6 mb-24">
-          <div
-            className="text-center px-6 sm:px-10 py-12 rounded-[20px]"
-            style={{ background: '#F3B952', border: `3px solid ${INK}`, boxShadow: `12px 12px 0 ${INK}` }}
-          >
-            <div className="text-xs font-bold uppercase tracking-widest mb-3" style={{ fontFamily: "'Outfit', sans-serif", letterSpacing: '0.16em' }}>
-              Our launch run
-            </div>
-            <h2 className="font-extrabold leading-tight mb-3" style={{ fontSize: 'clamp(26px, 4vw, 40px)', letterSpacing: '-0.01em' }}>
-              You buy one game. We run one lap of Tundikhel.
-            </h2>
-            <p className="text-lg mb-8">The more you buy, the more we suffer. We stop adding laps on Saturday.</p>
-
-            <div className="mb-10">
-              <div className="font-black leading-none tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(80px, 16vw, 144px)' }}>
-                {SALES_COUNT}
-              </div>
-              <div className="text-lg font-bold uppercase tracking-wider" style={{ letterSpacing: '0.08em' }}>
-                {SALES_COUNT === 1 ? 'game sold, so 1 lap to run' : `games sold, so ${SALES_COUNT} laps to run`}
-              </div>
-            </div>
-
-            <div className="text-sm font-bold uppercase tracking-widest mb-3" style={{ letterSpacing: '0.12em' }}>
-              Time left to add laps
-            </div>
-            <Countdown />
-            <p className="text-sm mt-3 mb-9" style={{ color: '#3a3225' }}>Laps stop counting on Saturday, 19 December, 11:59 PM, Nepal time</p>
-
-            <DmButton dark />
           </div>
         </section>
 
