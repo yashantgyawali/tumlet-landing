@@ -126,8 +126,8 @@ const Tundikhel = () => {
             <div className="grid grid-cols-3 border-t-2" style={{ background: '#FAF1E4', borderColor: GREEN }}>
               {[
                 { num: '2-6', lbl: 'drivers' },
-                { num: '0', lbl: 'dice' },
-                { num: '15m', lbl: 'a round' },
+                { num: '16m', lbl: 'a round' },
+                { num: '8+', lbl: 'ages' },
               ].map(({ num, lbl }, i) => (
                 <div key={lbl} className="py-5 text-center" style={{ borderRight: i < 2 ? `2px solid ${GREEN}` : undefined }}>
                   <div className="font-extrabold text-3xl leading-none" style={{ fontFamily: "'Outfit', sans-serif", color: GREEN }}>{num}</div>
