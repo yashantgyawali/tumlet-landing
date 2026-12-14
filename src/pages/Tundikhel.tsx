@@ -1,150 +1,136 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
-const PRINCIPLES = [
-  {
-    num: '01',
-    title: 'Familiar world first',
-    body: 'Players should recognize the setting before they learn the rules: microbuses, traffic, potholes, landmarks. It should feel like a real place.',
-  },
-  {
-    num: '02',
-    title: 'Control over chance',
-    body: 'Players should feel responsible for their moves. The board is chaotic, but the decisions are yours.',
-  },
-  {
-    num: '03',
-    title: 'Fast and replayable',
-    body: 'The game is quick to learn and quick to play, with enough interaction to keep every round tense.',
-  },
-];
+// ── LAUNCH CAMPAIGN: update these by hand ──
+// Copies sold so far. Every copy sold = one lap of Tundikhel we run.
+const SALES_COUNT = 3;
+// Last moment to order: Saturday 19 Dec 2026, 11:59:59 PM Nepal time (UTC+5:45).
+const LAST_ORDER = new Date('2026-12-19T23:59:59+05:45').getTime();
 
-const STEPS = [
-  {
-    icon: '1',
-    title: 'Pick your charge.',
-    body: 'Each player chooses a card in secret. Higher numbers move you farther. Lower numbers help you stay flexible.',
-  },
-  {
-    icon: '2',
-    title: 'Reveal at the same time.',
-    body: 'If two players choose the same number, they both stay where they are. If not, everyone moves based on their card.',
-  },
-  {
-    icon: '3',
-    title: 'Resolve the road.',
-    body: 'Landing on certain spaces triggers events. You might get a boost, hit a pothole, or get blocked.',
-  },
-  {
-    icon: '4',
-    title: 'Complete one loop to win.',
-    body: 'First player to go around Tundikhel wins.',
-  },
-];
+const PRICE = 'Rs. 1,980';
+const DM_URL = 'https://ig.me/m/tumlet.boardgames';
+
+const GREEN = '#1F5F3A';
+const INK = '#130D01';
+
+function timeLeft(now: number) {
+  const ms = Math.max(0, LAST_ORDER - now);
+  const s = Math.floor(ms / 1000);
+  return {
+    done: ms === 0,
+    parts: [
+      { v: Math.floor(s / 86400), l: 'days' },
+      { v: Math.floor((s % 86400) / 3600), l: 'hrs' },
+      { v: Math.floor((s % 3600) / 60), l: 'min' },
+      { v: s % 60, l: 'sec' },
+    ],
+  };
+}
+
+// Renders dashes on the server (the page is pre-rendered), then ticks in the browser.
+function Countdown() {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const t = now === null ? null : timeLeft(now);
+  if (t?.done) {
+    return <div className="font-extrabold text-3xl" style={{ color: INK }}>Time is up. Now we run!</div>;
+  }
+  const parts = t?.parts ?? ['days', 'hrs', 'min', 'sec'].map(l => ({ v: null as number | null, l }));
+  return (
+    <div className="flex justify-center gap-2 sm:gap-3">
+      {parts.map(({ v, l }) => (
+        <div key={l} className="rounded-xl px-3 sm:px-4 py-3 min-w-[64px] sm:min-w-[80px]" style={{ background: '#fff', border: `2px solid ${INK}` }}>
+          <div className="font-extrabold text-3xl sm:text-4xl leading-none tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", color: INK }}>
+            {v === null ? '--' : String(v).padStart(2, '0')}
+          </div>
+          <div className="text-xs font-semibold uppercase tracking-wider mt-1.5" style={{ color: '#6B6B6B' }}>{l}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const DmButton = ({ dark = false }: { dark?: boolean }) => (
+  <a
+    href={DM_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-3 text-white font-semibold text-lg px-10 py-4 rounded-xl cursor-pointer transition-all duration-200 whitespace-nowrap"
+    style={{
+      fontFamily: "'Baloo 2', sans-serif",
+      background: dark ? INK : '#2D7A4F',
+      boxShadow: `8px 8px 0px ${dark ? '#F16147' : '#F3B952'}`,
+      transform: 'rotate(-0.88deg)',
+    }}
+    onMouseEnter={e => (e.currentTarget.style.transform = 'rotate(-0.88deg) translate(-4px,-4px)')}
+    onMouseLeave={e => (e.currentTarget.style.transform = 'rotate(-0.88deg)')}
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="white"/></svg>
+    DM us to buy
+  </a>
+);
 
 const Tundikhel = () => {
-
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: '#ffffff', color: '#130D01', fontFamily: "'Baloo 2', system-ui, sans-serif" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: '#ffffff', color: INK, fontFamily: "'Baloo 2', system-ui, sans-serif" }}>
       <Navbar />
 
       <main className="flex-1">
 
         {/* ── HERO ── */}
-        <section className="max-w-[1280px] mx-auto px-6 md:px-12 pt-8 md:pt-14 mb-20">
-          <div
-            className="relative rounded-[20px] overflow-hidden border-4"
-            style={{ background: '#EDF5DD', borderColor: '#1F5F3A' }}
-          >
-            {/* Coming badge */}
-            <span
-              className="absolute top-6 left-6 z-10 font-bold text-sm uppercase tracking-widest px-4 py-2 rounded-full border-2"
-              style={{
-                background: '#F3B952',
-                color: '#130D01',
-                borderColor: '#130D01',
-                transform: 'rotate(-3deg)',
-                boxShadow: '4px 4px 0 #130D01',
-                letterSpacing: '0.08em',
-              }}
-            >
-              Coming Soon · 2026
-            </span>
-
-            {/* Hero art */}
+        <section className="max-w-[1280px] mx-auto px-6 md:px-12 pt-8 md:pt-14 mb-16">
+          <div className="relative rounded-[20px] overflow-hidden border-4" style={{ background: '#EDF5DD', borderColor: GREEN }}>
             <div style={{ background: '#BDE0B8' }}>
               <img
-                src="/tundikhel/hero-art.png"
+                src="/tundikhel/hero-art.webp"
+                srcSet="/tundikhel/hero-art-1200.webp 1200w, /tundikhel/hero-art.webp 2000w"
+                sizes="(min-width: 1280px) 1184px, 100vw"
+                width={2000}
+                height={1469}
                 alt="Race to Tundikhel: micro-driver racing through Kathmandu, with Dharahara tower in the background, electric microbuses dodging cones and potholes"
-                className="w-full block"
+                className="w-full h-auto block"
+                {...{ fetchpriority: "high" }}
               />
             </div>
 
-            {/* Hero copy */}
             <div className="px-8 md:px-16 pt-10 pb-14 text-center">
-              <span
-                className="inline-block text-sm font-medium px-4 py-1 rounded-full border mb-7"
-                style={{
-                  fontFamily: "'Outfit', system-ui, monospace",
-                  background: '#FAF1E4',
-                  color: '#1F5F3A',
-                  borderColor: '#1F5F3A',
-                  borderWidth: '1.5px',
-                }}
-              >
-                tumlet.com/tundikhel
-              </span>
-
               <h1
-                className="font-extrabold mb-5 leading-tight"
-                style={{ fontFamily: "'Baloo 2', sans-serif", color: '#1F5F3A', fontSize: 'clamp(28px, 5vw, 56px)', letterSpacing: '-0.01em' }}
+                className="font-extrabold mb-4 leading-tight"
+                style={{ color: GREEN, fontSize: 'clamp(32px, 5vw, 60px)', letterSpacing: '-0.01em' }}
               >
-                Race to Tundikhel: A new Nepali board game from Tumlet
+                Race to Tundikhel
               </h1>
 
-              <p className="text-xl max-w-2xl mx-auto mb-9 leading-relaxed" style={{ color: '#2a3a2a' }}>
-                A bus race through the streets of Kathmandu. There are no dice and no luck, only you, your battery, and the worst traffic in the world.{' '}
-                <em style={{ color: '#2D7A4F', fontWeight: 600 }}>Race to Tundikhel</em> is the next game from Tumlet, and this page is an early look.
+              <div className="font-extrabold leading-none mb-2" style={{ fontFamily: "'Outfit', sans-serif", color: INK, fontSize: 'clamp(44px, 7vw, 72px)' }}>
+                {PRICE}
+              </div>
+              <p className="text-lg mb-9" style={{ color: '#2a3a2a' }}>
+                To buy one, send us a DM on Instagram.
               </p>
 
               <div className="flex justify-center items-center gap-8 flex-wrap">
-                <a
-                  href="https://www.instagram.com/tumlet.boardgames/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-white font-medium px-12 py-4 rounded-xl cursor-pointer transition-all duration-200 whitespace-nowrap"
-                  style={{
-                    fontFamily: "'Baloo 2', sans-serif",
-                    background: '#2D7A4F',
-                    boxShadow: '8px 8px 0px #F3B952',
-                    transform: 'rotate(-0.88deg)',
-                  }}
-                  onMouseEnter={e => (e.currentTarget.style.transform = 'rotate(-0.88deg) translate(-4px,-4px)')}
-                  onMouseLeave={e => (e.currentTarget.style.transform = 'rotate(-0.88deg)')}
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="white"/></svg>
-                  Follow for launch
-                </a>
-                <a href="#story" className="underline font-medium text-base" style={{ color: '#1F5F3A' }}>
-                  Read the story →
-                </a>
+                <DmButton />
+                <Link to="/tundikhel-how" className="underline font-medium text-base" style={{ color: GREEN }}>
+                  How to play →
+                </Link>
               </div>
             </div>
 
-            {/* Stats bar */}
-            <div className="grid grid-cols-3 border-t-2" style={{ background: '#FAF1E4', borderColor: '#1F5F3A' }}>
+            <div className="grid grid-cols-3 border-t-2" style={{ background: '#FAF1E4', borderColor: GREEN }}>
               {[
                 { num: '2-6', lbl: 'drivers' },
                 { num: '0', lbl: 'dice' },
                 { num: '15m', lbl: 'a round' },
               ].map(({ num, lbl }, i) => (
-                <div
-                  key={lbl}
-                  className="py-5 text-center"
-                  style={{ borderRight: i < 2 ? `2px solid #1F5F3A` : undefined }}
-                >
-                  <div className="font-extrabold text-3xl leading-none" style={{ fontFamily: "'Outfit', sans-serif", color: '#1F5F3A' }}>{num}</div>
+                <div key={lbl} className="py-5 text-center" style={{ borderRight: i < 2 ? `2px solid ${GREEN}` : undefined }}>
+                  <div className="font-extrabold text-3xl leading-none" style={{ fontFamily: "'Outfit', sans-serif", color: GREEN }}>{num}</div>
                   <div className="text-sm font-semibold uppercase tracking-wider mt-1.5" style={{ color: '#6B6B6B', letterSpacing: '0.04em' }}>{lbl}</div>
                 </div>
               ))}
@@ -152,266 +138,36 @@ const Tundikhel = () => {
           </div>
         </section>
 
-        {/* ── STORY ── */}
-        <article id="story" className="max-w-[760px] mx-auto px-6 mb-24">
-          <span
-            className="inline-block text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6"
-            style={{ fontFamily: "'Outfit', sans-serif", color: '#2D7A4F', background: '#EDF5DD', letterSpacing: '0.18em' }}
+        {/* ── LAUNCH CHALLENGE ── */}
+        <section className="max-w-[860px] mx-auto px-6 mb-24">
+          <div
+            className="text-center px-6 sm:px-10 py-12 rounded-[20px]"
+            style={{ background: '#F3B952', border: `3px solid ${INK}`, boxShadow: `12px 12px 0 ${INK}` }}
           >
-            The story
-          </span>
-          <h2
-            className="font-extrabold mb-6 leading-tight"
-            style={{ fontFamily: "'Baloo 2', sans-serif", color: '#1F5F3A', fontSize: 'clamp(32px, 5vw, 52px)', letterSpacing: '-0.01em' }}
-          >
-            Race to Tundikhel
-          </h2>
-
-          {[
-            <>We started with one rule: every Nepali should recognize the world instantly.</>,
-            <>The traffic, the potholes, the cows blocking the road, the smell of momo from a side gully, the conductor leaning out shouting "Ratnapark!"</>,
-            <>That everyday Kathmandu experience became the setting.</>,
-            <>So we chose a simple goal: race to Tundikhel.</>,
-            <>Everyone has been stuck on that route at some point, honking and waiting and moving inch by inch. We turned that shared experience into a game you can actually win.</>,
-          ].map((content, i) => (
-            <p key={i} className="text-lg leading-relaxed mb-5" style={{ color: '#2a241a' }}>{content}</p>
-          ))}
-
-          <h3 className="font-extrabold text-3xl mb-5 mt-10 leading-tight" style={{ color: '#1F5F3A' }}>
-            What makes it different
-          </h3>
-
-          {[
-            <><strong style={{ color: '#1F5F3A' }}>No dice. No luck.</strong><br />Every move is a decision. You choose how far to go and when to push or hold back. If something goes wrong, it's because of the choices on the table, not chance.</>,
-            <><strong style={{ color: '#1F5F3A' }}>Simple to learn.</strong><br />The goal is clear: complete one loop around Tundikhel and win. Most players understand the rules in a few minutes.</>,
-            <><strong style={{ color: '#1F5F3A' }}>Depth comes from players.</strong><br />The strategy is in reading the other players, timing your moves, and managing your cards, not in memorizing rules.</>,
-          ].map((content, i) => (
-            <p key={i} className="text-lg leading-relaxed mb-5" style={{ color: '#2a241a' }}>{content}</p>
-          ))}
-
-          <p className="mt-9 text-lg leading-relaxed" style={{ color: '#2a241a' }}>
-            We are still playtesting and refining, but this is the core of the game.
-          </p>
-        </article>
-
-        {/* ── PRINCIPLES ── */}
-        <section className="max-w-[1180px] mx-auto px-6 mb-24">
-          <div className="text-center mb-12">
-            <span
-              className="inline-block text-xs font-bold uppercase tracking-widest mb-3"
-              style={{ fontFamily: "'Outfit', sans-serif", color: '#2D7A4F', letterSpacing: '0.18em' }}
-            >
-              What we focused on
-            </span>
-            <h2
-              className="font-extrabold leading-tight"
-              style={{ fontFamily: "'Baloo 2', sans-serif", color: '#1F5F3A', fontSize: 'clamp(32px, 4vw, 48px)', letterSpacing: '-0.01em' }}
-            >
-              What we focused on
+            <div className="text-xs font-bold uppercase tracking-widest mb-3" style={{ fontFamily: "'Outfit', sans-serif", letterSpacing: '0.16em' }}>
+              Our launch run
+            </div>
+            <h2 className="font-extrabold leading-tight mb-3" style={{ fontSize: 'clamp(26px, 4vw, 40px)', letterSpacing: '-0.01em' }}>
+              You buy one game. We run one lap of Tundikhel.
             </h2>
-          </div>
+            <p className="text-lg mb-8">The more you buy, the more we suffer. This ends on Saturday.</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PRINCIPLES.map(({ num, title, body }) => (
-              <div
-                key={num}
-                className="rounded-2xl p-8 transition-transform duration-200 cursor-default"
-                style={{
-                  background: '#FAF1E4',
-                  border: '3px solid #1F5F3A',
-                  boxShadow: '8px 8px 0 #1F5F3A',
-                }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.transform = 'translate(-2px,-2px)';
-                  (e.currentTarget as HTMLElement).style.boxShadow = '10px 10px 0 #1F5F3A';
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.transform = '';
-                  (e.currentTarget as HTMLElement).style.boxShadow = '8px 8px 0 #1F5F3A';
-                }}
-              >
-                <div
-                  className="font-black leading-none mb-4"
-                  style={{ fontFamily: "'Outfit', sans-serif", fontSize: 64, color: '#2D7A4F' }}
-                >
-                  {num}
-                </div>
-                <h3
-                  className="font-bold text-2xl mb-3 leading-tight"
-                  style={{ fontFamily: "'Baloo 2', sans-serif", color: '#1F5F3A' }}
-                >
-                  {title}
-                </h3>
-                <p className="text-base leading-relaxed" style={{ color: '#3a3225' }}>{body}</p>
+            <div className="mb-10">
+              <div className="font-black leading-none tabular-nums" style={{ fontFamily: "'Outfit', sans-serif", fontSize: 'clamp(80px, 16vw, 144px)' }}>
+                {SALES_COUNT}
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── GAME PEEK ── */}
-        <section className="py-20 mb-24 relative overflow-hidden" style={{ background: '#1F5F3A', color: 'white' }}>
-          {/* dot texture */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(255,255,255,0.04) 1px, transparent 1px), radial-gradient(circle at 70% 70%, rgba(255,255,255,0.04) 1px, transparent 1px)',
-              backgroundSize: '40px 40px, 60px 60px',
-            }}
-          />
-          <div className="max-w-[1180px] mx-auto px-6 relative">
-            <div className="text-center mb-14">
-              <span
-                className="inline-block text-xs font-bold uppercase tracking-widest mb-3"
-                style={{ fontFamily: "'Outfit', sans-serif", color: '#F3B952', letterSpacing: '0.18em' }}
-              >
-                A peek inside the box
-              </span>
-              <h2
-                className="font-extrabold leading-tight"
-                style={{ fontFamily: "'Baloo 2', sans-serif", fontSize: 'clamp(32px, 5vw, 56px)', letterSpacing: '-0.01em' }}
-              >
-                What you'll be holding.
-              </h2>
-              <p className="text-lg mt-3 max-w-lg mx-auto" style={{ color: '#C8E2B4' }}>
-                Battery cards, road cards, micro-drivers, and a board that looks like Kathmandu after a strike.
-              </p>
+              <div className="text-lg font-bold uppercase tracking-wider" style={{ letterSpacing: '0.08em' }}>
+                {SALES_COUNT === 1 ? 'game sold, so 1 lap to run' : `games sold, so ${SALES_COUNT} laps to run`}
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
-              {[
-                {
-                  src: '/tundikhel/cards-set.png',
-                  alt: 'Race to Tundikhel road cards: positive, negative, and neutral events including Khaldo Filled, Cows on Road, Sawari, Dharahara, and All Ahead +1',
-                  title: 'Road cards',
-                  desc: 'Positive, negative, and neutral events: Sawari, cows, Khaldo, Bharaldo and other Nepali traffic moments.',
-                  pill: '~30 cards',
-                },
-                {
-                  src: '/tundikhel/battery-charger.png',
-                  alt: 'Battery and charger tokens: six-sided dial showing 1 through 6',
-                  title: 'Battery dials',
-                  desc: 'This is where the bluffing happens. Pick your charge, hide your hand, and reveal at the same time.',
-                  pill: '1 per driver',
-                },
-              ].map(({ src, alt, title, desc, pill }) => (
-                <div key={title} className="rounded-2xl overflow-hidden" style={{ background: 'rgba(255,255,255,0.05)', border: '2px solid rgba(255,255,255,0.18)' }}>
-                  <div className="flex items-center justify-center" style={{ background: '#1a1a1a', aspectRatio: '4/3' }}>
-                    <img src={src} alt={alt} className="object-contain" style={{ maxWidth: '92%', maxHeight: '92%' }} />
-                  </div>
-                  <div className="px-6 py-5 flex items-center justify-between gap-4 flex-wrap">
-                    <div>
-                      <h4 className="font-bold text-xl leading-tight" style={{ fontFamily: "'Baloo 2', sans-serif" }}>{title}</h4>
-                      <p className="text-sm mt-1" style={{ color: '#C8E2B4' }}>{desc}</p>
-                    </div>
-                    <span
-                      className="text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full flex-shrink-0"
-                      style={{ fontFamily: "'Outfit', sans-serif", color: '#F3B952', border: '1.5px solid #F3B952', letterSpacing: '0.08em' }}
-                    >
-                      {pill}
-                    </span>
-                  </div>
-                </div>
-              ))}
+            <div className="text-sm font-bold uppercase tracking-widest mb-3" style={{ letterSpacing: '0.12em' }}>
+              Time left to buy
             </div>
-          </div>
-        </section>
+            <Countdown />
+            <p className="text-sm mt-3 mb-9" style={{ color: '#3a3225' }}>Last order: Saturday, 19 December, 11:59 PM, Nepal time</p>
 
-        {/* ── HOW IT WORKS ── */}
-        <section className="max-w-[1180px] mx-auto px-6 mb-24">
-          <div className="text-center mb-12">
-            <span
-              className="inline-block text-xs font-bold uppercase tracking-widest mb-3"
-              style={{ fontFamily: "'Outfit', sans-serif", color: '#2D7A4F', letterSpacing: '0.18em' }}
-            >
-              How the game works
-            </span>
-            <h2
-              className="font-extrabold leading-tight"
-              style={{ fontFamily: "'Baloo 2', sans-serif", color: '#1F5F3A', fontSize: 'clamp(32px, 4vw, 48px)', letterSpacing: '-0.01em' }}
-            >
-              How the game works
-            </h2>
-          </div>
-
-          <div
-            className="rounded-2xl overflow-hidden"
-            style={{ border: '3px solid #1F5F3A', background: '#FAF1E4', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}
-          >
-            {STEPS.map(({ icon, title, body }, i) => {
-              return (
-                <div
-                  key={i}
-                  className="flex gap-5 items-start p-8"
-                  style={{
-                    borderRight: '2px solid #1F5F3A',
-                    borderBottom: '2px solid #1F5F3A',
-                  }}
-                >
-                  <div
-                    className="flex-shrink-0 flex items-center justify-center font-extrabold text-xl rounded-xl"
-                    style={{
-                      width: 56, height: 56,
-                      fontFamily: "'Outfit', sans-serif",
-                      background: '#C8E2B4',
-                      border: '2px solid #1F5F3A',
-                      color: '#1F5F3A',
-                    }}
-                  >
-                    {icon}
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-xl mb-1.5 leading-tight" style={{ fontFamily: "'Baloo 2', sans-serif", color: '#1F5F3A' }}>{title}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: '#3a3225' }}>{body}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ── SIGNUP CTA ── */}
-        <section className="max-w-[760px] mx-auto px-6 mb-24">
-          <div
-            className="text-center px-8 py-14 rounded-[20px]"
-            style={{
-              background: '#F3B952',
-              border: '3px solid #130D01',
-              boxShadow: '12px 12px 0 #130D01',
-              transform: 'rotate(-0.5deg)',
-            }}
-          >
-            <div
-              className="text-xs font-bold uppercase tracking-widest mb-4"
-              style={{ fontFamily: "'Outfit', sans-serif", color: '#130D01', letterSpacing: '0.16em' }}
-            >
-              Get on the list
-            </div>
-            <h2
-              className="font-extrabold leading-tight mb-4"
-              style={{ fontFamily: "'Baloo 2', sans-serif", color: '#130D01', fontSize: 'clamp(28px, 4vw, 44px)', letterSpacing: '-0.01em' }}
-            >
-              Be first to know when <em>Race to Tundikhel</em> ships.
-            </h2>
-            <p className="text-lg leading-relaxed mb-7" style={{ color: '#130D01' }}>
-              We're using the same approach as Bluff Momo: small batches, hand-packed, and signed copies for the first run. Follow us on Instagram to get in line early.
-            </p>
-            <a
-              href="https://www.instagram.com/tumlet.boardgames/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 text-white font-medium px-12 py-4 rounded-xl cursor-pointer transition-all duration-200 whitespace-nowrap"
-              style={{
-                fontFamily: "'Baloo 2', sans-serif",
-                background: '#130D01',
-                boxShadow: '8px 8px 0px #F16147',
-                transform: 'rotate(-0.88deg)',
-              }}
-              onMouseEnter={e => (e.currentTarget.style.transform = 'rotate(-0.88deg) translate(-4px,-4px)')}
-              onMouseLeave={e => (e.currentTarget.style.transform = 'rotate(-0.88deg)')}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="white"/></svg>
-              Follow @tumlet.boardgames
-            </a>
+            <DmButton dark />
           </div>
         </section>
 
