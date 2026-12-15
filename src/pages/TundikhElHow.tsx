@@ -1,6 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
+
+const YOUTUBE_ID = 'Iq1bMlNuQQc';
 
 const STEPS = [
   {
@@ -27,6 +29,7 @@ const STEPS = [
 
 const TundikhElHow = () => {
   const rulesRef = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: '#ffffff', color: '#130D01', fontFamily: "'Baloo 2', system-ui, sans-serif" }}>
@@ -80,13 +83,39 @@ const TundikhElHow = () => {
             className="rounded-2xl overflow-hidden"
             style={{ border: '3px solid #1F5F3A', boxShadow: '8px 8px 0 #F3B952', aspectRatio: '16/9' }}
           >
-            <iframe
-              className="w-full h-full"
-              src="https://drive.google.com/file/d/1pBTjvnTjoPG_tlOfpJYwtyPfDkTi5nTJ/preview"
-              title="How to play Race to Tundikhel: instruction video"
-              allow="autoplay"
-              allowFullScreen
-            />
+            {playing ? (
+              <iframe
+                className="w-full h-full"
+                src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?autoplay=1&rel=0`}
+                title="How to play Race to Tundikhel: instruction video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPlaying(true)}
+                className="relative w-full h-full block group"
+                aria-label="Play the how to play Race to Tundikhel video"
+              >
+                <img
+                  src={`https://i.ytimg.com/vi/${YOUTUBE_ID}/maxresdefault.jpg`}
+                  alt="How to play Race to Tundikhel video thumbnail"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <span className="absolute inset-0 flex items-center justify-center">
+                  <span
+                    className="flex items-center justify-center rounded-full transition-transform group-hover:scale-110"
+                    style={{ width: 84, height: 84, background: '#1F5F3A', boxShadow: '4px 4px 0 #F3B952' }}
+                  >
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" style={{ marginLeft: 4 }}>
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
+            )}
           </div>
         </div>
 
