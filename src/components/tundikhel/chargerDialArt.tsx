@@ -102,13 +102,13 @@ export function ChargerArt({ color = '#F5ACC5' }: { color?: string }) {
   );
 }
 
-// The clear plastic snap button: a female cap and a male post.
+// The clear plastic snap button: a socket and a plug.
 const CLEAR = 'rgba(214,236,255,0.55)';
 const CLEAR_SIDE = 'rgba(170,205,235,0.6)';
 const EDGE = 'rgba(70,105,140,0.9)';
 
-/** Female cap in the 3D view. Origin: centre of its bottom face. */
-export function FemaleSnapIso() {
+/** Socket in the 3D view. Origin: centre of its bottom face. */
+export function SocketIso() {
   return (
     <g>
       <path d="M -42 -24 L -42 0 A 42 19 0 0 0 42 0 L 42 -24 Z" fill={CLEAR_SIDE} stroke={EDGE} strokeWidth={3} />
@@ -119,8 +119,8 @@ export function FemaleSnapIso() {
   );
 }
 
-/** Male post in the 3D view. Origin: centre of its base's top face. */
-export function MaleSnapIso() {
+/** Plug in the 3D view. Origin: centre of its base's top face. */
+export function PlugIso() {
   return (
     <g>
       <path d="M -42 0 L -42 9 A 42 19 0 0 0 42 9 L 42 0 Z" fill={CLEAR_SIDE} stroke={EDGE} strokeWidth={3} />
@@ -132,8 +132,8 @@ export function MaleSnapIso() {
   );
 }
 
-/** Female cap seen from the front, centred on 0,0. */
-export function FemaleSnapTop({ r = 34 }: { r?: number }) {
+/** Socket seen from the front, centred on 0,0. */
+export function SocketTop({ r = 34 }: { r?: number }) {
   return (
     <g>
       <circle r={r} fill={CLEAR} stroke={EDGE} strokeWidth={3} />

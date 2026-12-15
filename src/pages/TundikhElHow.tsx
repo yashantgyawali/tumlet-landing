@@ -72,7 +72,7 @@ const TundikhElHow = () => {
         </div>
 
         <Dialog open={dialOpen} onOpenChange={setDialOpen}>
-          <DialogContent className="w-[95vw] max-w-[95vw] md:w-[min(920px,95vw)] md:max-w-[920px] max-h-[96vh] overflow-y-auto p-4 sm:p-6 rounded-2xl">
+          <DialogContent className="w-[95vw] max-w-[95vw] md:w-[min(1040px,95vw)] md:max-w-[1040px] max-h-[96vh] overflow-y-auto p-4 sm:p-6 rounded-2xl">
             <DialogTitle className="sr-only">How to set up the Charger dial</DialogTitle>
             <ChargerDialSetup onDone={() => setDialOpen(false)} />
           </DialogContent>
