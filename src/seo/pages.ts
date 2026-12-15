@@ -157,7 +157,7 @@ export const PAGES: PageMeta[] = [
       url: `${SITE_URL}/tundikhel/`,
       image: `${SITE_URL}/tundikhel/hero-art-og.jpg`,
       numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 6 },
-      typicalAgeRange: '10+',
+      typicalAgeRange: '8+',
       creator: ORG,
       gameLocation: { '@type': 'Place', name: 'Tundikhel, Kathmandu, Nepal' },
     },
