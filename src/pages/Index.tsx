@@ -35,6 +35,7 @@ const Index = () => {
             ctaColorClass="color-red"
             youtubeEmbedUrl='https://www.youtube.com/embed/di6Ek8Nf4mQ?si=QPyyUvBOyPjzArWc'
             h1Title="Bluff momo - Board game for Nepali adults"
+            priceText="Rs. 1,490 · Out of stock right now"
             secondaryLink={{
               text: "Learn who we are",
               href: "/about/"

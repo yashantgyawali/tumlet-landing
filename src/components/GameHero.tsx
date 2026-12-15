@@ -27,6 +27,8 @@ interface GameHeroProps {
   textColorClass?: string;
   youtubeEmbedUrl?: string;
   h1Title?: string;
+  /** Price and stock line shown above the order button. */
+  priceText?: string;
   secondaryLink?: {
     text: string;
     href: string;
@@ -51,6 +53,7 @@ const GameHero: React.FC<GameHeroProps> = ({
   ctaColorClass = '',
   textColorClass = '',
   h1Title,
+  priceText,
   secondaryLink,
 }) => {
   // Check if link is external
@@ -84,6 +87,10 @@ const GameHero: React.FC<GameHeroProps> = ({
           {description}
         </div>
         
+        {priceText && (
+          <p className="text-center text-xl font-semibold text-tumlet-text -mb-4">{priceText}</p>
+        )}
+
         <div className="flex flex-row items-center gap-8">
           {isExternalLink ? (
             <a href={ctaLink} target="_blank" rel="noopener noreferrer">
