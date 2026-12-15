@@ -60,21 +60,12 @@ const TundikhElHow = () => {
 
         {/* ── HEADING ── */}
         <div className="max-w-3xl mx-auto mb-8 text-center">
-          <span
-            className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4"
-            style={{ fontFamily: "'Outfit', sans-serif", color: '#2D7A4F', background: '#EDF5DD', letterSpacing: '0.16em' }}
-          >
-            tumlet.com/tundikhel-how
-          </span>
           <h1
             className="font-extrabold leading-tight mb-3"
             style={{ fontFamily: "'Baloo 2', sans-serif", color: '#1F5F3A', fontSize: 'clamp(26px, 5vw, 48px)', letterSpacing: '-0.01em' }}
           >
             How to Play Race to Tundikhel
           </h1>
-          <p className="text-lg leading-relaxed" style={{ color: '#3a3225' }}>
-            Watch the video below, which is the fastest way to learn. A quick rules reference follows further down.
-          </p>
         </div>
 
         {/* ── VIDEO ── */}
