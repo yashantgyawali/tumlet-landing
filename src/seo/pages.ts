@@ -9,6 +9,68 @@ import { SITE_URL, type PageMeta } from './head';
 const ORG = { '@type': 'Organization', name: 'Tumlet', url: SITE_URL } as const;
 const FREE = { '@type': 'Offer', price: '0', priceCurrency: 'USD' } as const;
 
+type Availability = 'InStock' | 'OutOfStock';
+
+// Product markup for the games we sell. Google only shows price and stock in
+// results when they match what the page itself shows, so keep these in step
+// with the visible price on each page.
+function productJsonLd(p: {
+  path: string;
+  name: string;
+  description: string;
+  images: string[];
+  priceNpr: number;
+  availability: Availability;
+  minPlayers: number;
+  maxPlayers: number;
+  minAge: number;
+  sku?: string;
+  weightKg?: number;
+}) {
+  const url = `${SITE_URL}${p.path}/`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['Product', 'Game'],
+    '@id': `${url}#product`,
+    name: p.name,
+    description: p.description,
+    url,
+    image: p.images,
+    ...(p.sku ? { sku: p.sku } : {}),
+    brand: { '@type': 'Brand', name: 'Tumlet' },
+    manufacturer: ORG,
+    category: 'Toys & Games > Games > Board Games',
+    numberOfPlayers: { '@type': 'QuantitativeValue', minValue: p.minPlayers, maxValue: p.maxPlayers },
+    typicalAgeRange: `${p.minAge}+`,
+    audience: { '@type': 'PeopleAudience', suggestedMinAge: p.minAge },
+    ...(p.weightKg
+      ? { weight: { '@type': 'QuantitativeValue', value: p.weightKg, unitCode: 'KGM' } }
+      : {}),
+    offers: {
+      '@type': 'Offer',
+      url,
+      price: String(p.priceNpr),
+      priceCurrency: 'NPR',
+      availability: `https://schema.org/${p.availability}`,
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: ORG,
+    },
+  };
+}
+
+function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${item.path}/`,
+    })),
+  };
+}
+
 export const PAGES: PageMeta[] = [
   {
     path: '/',
@@ -16,6 +78,8 @@ export const PAGES: PageMeta[] = [
     description:
       'Tumlet makes games for young Nepali adults. Play with friends, bring back childhood memories, and have fun.',
     image: `${SITE_URL}/unfurl.png`,
+    // The homepage stays a "website" for link previews even though it sells Bluff Momo.
+    type: 'website',
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -37,7 +101,20 @@ export const PAGES: PageMeta[] = [
         name: 'Tumlet',
         url: `${SITE_URL}/`,
       },
+      productJsonLd({
+        path: '',
+        name: 'Bluff Momo',
+        description:
+          'Bluff momo is a card game set on the streets of Kathmandu, where you bluff, deceive, and outsmart your friends to steal the most momo and poison your way to victory.',
+        images: [`${SITE_URL}/char-combined.webp`, `${SITE_URL}/bluff-momo-logo.png`],
+        priceNpr: 1490,
+        availability: 'OutOfStock',
+        minPlayers: 2,
+        maxPlayers: 6,
+        minAge: 13,
+      }),
     ],
+    product: { priceNpr: 1490, availability: 'out of stock' },
     sitemap: { lastmod: '2026-05-20', changefreq: 'weekly', priority: 1.0 },
   },
   {
@@ -148,19 +225,31 @@ export const PAGES: PageMeta[] = [
     description:
       'Race to Tundikhel is a Nepali board game by Tumlet. It costs Rs. 1,980. DM us on Instagram to buy one. You race buses through Kathmandu, with no dice and no luck.',
     image: `${SITE_URL}/tundikhel/hero-art-og.jpg`,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'Game',
-      name: 'Race to Tundikhel',
-      description:
-        'A Nepali board game where players race micro-buses through the streets of Kathmandu to reach Tundikhel first. No dice: pure bluff and battery management.',
-      url: `${SITE_URL}/tundikhel/`,
-      image: `${SITE_URL}/tundikhel/hero-art-og.jpg`,
-      numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 6 },
-      typicalAgeRange: '8+',
-      creator: ORG,
-      gameLocation: { '@type': 'Place', name: 'Tundikhel, Kathmandu, Nepal' },
-    },
+    jsonLd: [
+      productJsonLd({
+        path: '/tundikhel',
+        name: 'Race to Tundikhel',
+        description:
+          'A Nepali board game where players race micro-buses through the streets of Kathmandu to reach Tundikhel first. No dice: pure bluff and battery management.',
+        images: [
+          `${SITE_URL}/tundikhel/hero-art-og.jpg`,
+          `${SITE_URL}/tundikhel/cards-set.png`,
+          `${SITE_URL}/tundikhel/rules-spread.png`,
+        ],
+        priceNpr: 1980,
+        availability: 'InStock',
+        minPlayers: 2,
+        maxPlayers: 6,
+        minAge: 8,
+        sku: 'RT 001',
+        weightKg: 0.5,
+      }),
+      breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Race to Tundikhel', path: '/tundikhel' },
+      ]),
+    ],
+    product: { priceNpr: 1980, availability: 'in stock' },
     sitemap: { lastmod: '2026-05-20', changefreq: 'monthly', priority: 0.7 },
   },
   {

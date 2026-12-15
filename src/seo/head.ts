@@ -30,6 +30,8 @@ export interface PageMeta {
   /** ISO date, for articles. */
   publishedTime?: string;
   jsonLd?: JsonLd | JsonLd[];
+  /** For pages that sell a product: adds the price and stock tags link previews read. */
+  product?: { priceNpr: number; availability: 'in stock' | 'out of stock' };
   sitemap?: {
     /** Leave the page out of sitemap.xml even though it can be indexed. */
     exclude?: boolean;
@@ -69,6 +71,9 @@ const MANAGED_KEYS = [
   'og:url',
   'og:image',
   'article:published_time',
+  'product:price:amount',
+  'product:price:currency',
+  'product:availability',
   'twitter:card',
   'twitter:title',
   'twitter:description',
@@ -79,7 +84,7 @@ const MANAGED_KEYS = [
 function selectorFor(key: string): string {
   if (key === 'canonical') return 'link[rel="canonical"]';
   if (key === 'jsonld') return 'script#page-jsonld';
-  if (key.startsWith('og:') || key.startsWith('article:')) return `meta[property="${key}"]`;
+  if (key.startsWith('og:') || key.startsWith('article:') || key.startsWith('product:')) return `meta[property="${key}"]`;
   return `meta[name="${key}"]`;
 }
 
@@ -99,15 +104,22 @@ export function headTags(meta: PageMeta): HeadTag[] {
     { key: 'title', tag: 'title', text: meta.title },
     { key: 'description', tag: 'meta', attrs: { name: 'description', content: meta.description } },
   ];
-  if (meta.noindex) {
-    tags.push({ key: 'robots', tag: 'meta', attrs: { name: 'robots', content: 'noindex' } });
-  }
+  // Indexable pages allow large image previews, so Google can show product photos.
+  tags.push({
+    key: 'robots',
+    tag: 'meta',
+    attrs: { name: 'robots', content: meta.noindex ? 'noindex' : 'index, follow, max-image-preview:large' },
+  });
   if (withCanonical) {
     tags.push({ key: 'canonical', tag: 'link', attrs: { rel: 'canonical', href: url } });
   }
   tags.push(
     { key: 'og:site_name', tag: 'meta', attrs: { property: 'og:site_name', content: SITE_NAME } },
-    { key: 'og:type', tag: 'meta', attrs: { property: 'og:type', content: meta.type ?? 'website' } },
+    {
+      key: 'og:type',
+      tag: 'meta',
+      attrs: { property: 'og:type', content: meta.type ?? (meta.product ? 'product' : 'website') },
+    },
     { key: 'og:title', tag: 'meta', attrs: { property: 'og:title', content: socialTitle } },
     { key: 'og:description', tag: 'meta', attrs: { property: 'og:description', content: socialDescription } },
   );
@@ -121,6 +133,13 @@ export function headTags(meta: PageMeta): HeadTag[] {
       tag: 'meta',
       attrs: { property: 'article:published_time', content: meta.publishedTime },
     });
+  }
+  if (meta.product) {
+    tags.push(
+      { key: 'product:price:amount', tag: 'meta', attrs: { property: 'product:price:amount', content: String(meta.product.priceNpr) } },
+      { key: 'product:price:currency', tag: 'meta', attrs: { property: 'product:price:currency', content: 'NPR' } },
+      { key: 'product:availability', tag: 'meta', attrs: { property: 'product:availability', content: meta.product.availability } },
+    );
   }
   tags.push(
     { key: 'twitter:card', tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
