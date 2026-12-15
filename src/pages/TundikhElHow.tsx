@@ -1,6 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
+import ChargerDialSetup from '../components/tundikhel/ChargerDialSetup';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const YOUTUBE_ID = 'Iq1bMlNuQQc';
 
@@ -28,8 +30,8 @@ const STEPS = [
 ];
 
 const TundikhElHow = () => {
-  const rulesRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [dialOpen, setDialOpen] = useState(false);
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: '#ffffff', color: '#130D01', fontFamily: "'Baloo 2', system-ui, sans-serif" }}>
@@ -40,8 +42,8 @@ const TundikhElHow = () => {
           <img className="w-[120px] md:w-[160px]" src="/tumlet-logo.png" alt="Tumlet Logo" />
         </Link>
         <button
-          onClick={() => rulesRef.current?.scrollIntoView({ behavior: 'smooth' })}
-          className="font-semibold text-sm px-5 py-2.5 rounded-xl border-2 transition-all duration-150"
+          onClick={() => setDialOpen(true)}
+          className="font-semibold text-sm px-4 sm:px-5 py-2.5 rounded-xl border-2 whitespace-nowrap transition-all duration-150"
           style={{ fontFamily: "'Outfit', sans-serif", borderColor: '#1F5F3A', color: '#1F5F3A', background: 'transparent' }}
           onMouseEnter={e => {
             (e.currentTarget as HTMLElement).style.background = '#1F5F3A';
@@ -52,7 +54,8 @@ const TundikhElHow = () => {
             (e.currentTarget as HTMLElement).style.color = '#1F5F3A';
           }}
         >
-          Rules Reference
+          <span className="sm:hidden">Charger dial setup</span>
+          <span className="hidden sm:inline">How to set up the Charger dial</span>
         </button>
       </nav>
 
@@ -67,6 +70,13 @@ const TundikhElHow = () => {
             How to Play Race to Tundikhel
           </h1>
         </div>
+
+        <Dialog open={dialOpen} onOpenChange={setDialOpen}>
+          <DialogContent className="w-[95vw] max-w-[95vw] md:w-[min(920px,95vw)] md:max-w-[920px] max-h-[96vh] overflow-y-auto p-4 sm:p-6 rounded-2xl">
+            <DialogTitle className="sr-only">How to set up the Charger dial</DialogTitle>
+            <ChargerDialSetup onDone={() => setDialOpen(false)} />
+          </DialogContent>
+        </Dialog>
 
         {/* ── VIDEO ── */}
         <div className="max-w-4xl mx-auto mb-16">
@@ -111,7 +121,7 @@ const TundikhElHow = () => {
         </div>
 
         {/* ── HOW TO PLAY ── */}
-        <div ref={rulesRef} className="max-w-5xl mx-auto mb-16">
+        <div className="max-w-5xl mx-auto mb-16">
           <div className="mb-8 text-center">
             <span
               className="inline-block text-xs font-bold uppercase tracking-widest mb-3"

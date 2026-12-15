@@ -191,3 +191,24 @@
     display: none;
   }
 }
+
+/* Charger dial walkthrough on /tundikhel-how */
+@keyframes dial-burst {
+  from { transform: scale(0.4); opacity: 1; }
+  to { transform: scale(2.2); opacity: 0; }
+}
+@keyframes dial-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes dial-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(12deg); }
+}
+.dial-burst { transform-box: fill-box; transform-origin: center; animation: dial-burst 600ms ease-out forwards; }
+.dial-pop { transform-box: fill-box; transform-origin: center; animation: dial-pop 450ms ease-out; }
+.dial-wiggle { animation: dial-wiggle 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .dial-burst, .dial-pop, .dial-wiggle { animation: none; }
+}
