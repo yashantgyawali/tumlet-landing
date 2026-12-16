@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 
 // ── LAUNCH CAMPAIGN: update these by hand ──
 // Copies sold so far. Every copy sold = one lap of Tundikhel we run.
-const SALES_COUNT = 10;
+const SALES_COUNT = 14;
 // Lap count closes (the game stays on sale after this): Saturday 19 Dec 2026, 11:59:59 PM Nepal time (UTC+5:45).
 const LAST_ORDER = new Date('2026-12-19T23:59:59+05:45').getTime();
 
