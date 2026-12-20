@@ -16,6 +16,8 @@ export type BlogPost = {
   featured?: boolean;
   tags?: string[];
   coverImage?: string;
+  /** Link-preview image (1200x630 JPG). Falls back to coverImage. */
+  ogImage?: string;
   images?: string[];
   component?: React.ComponentType;
 }; 
