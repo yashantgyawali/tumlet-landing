@@ -352,7 +352,7 @@ const PAGE_LIST: PageMeta[] = [
     title: '70 People in Pajamas on a Freezing Rooftop | Tumlet',
     description:
       'Our coziest game night yet: 70+ players in pajamas on the Highcamp rooftop in Jhamsikhel, with a bonfire, live BBQ, hot rum punch and Fibbage.',
-    image: `${SITE_URL}/highcamp-december-2026-thumb.jpg`,
+    image: `${SITE_URL}/og/game-night-highcamp-december-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-12-04', changefreq: 'monthly', priority: 0.7 },
   },
@@ -361,7 +361,7 @@ const PAGE_LIST: PageMeta[] = [
     title: 'Nostalgic Game Night · KCAL, Nov 2026 | Tumlet',
     description:
       'KCAL x Tumlet in Kupondole: a night of games Nepali kids played in the early 2000s, from chungi to a Name Place Animal Thing final.',
-    image: `${SITE_URL}/kcal-november-2026-thumb.png`,
+    image: `${SITE_URL}/og/game-night-kcal-november-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.7 },
   },
@@ -370,7 +370,7 @@ const PAGE_LIST: PageMeta[] = [
     title: 'We Took It to The Lab · The Lab, Nov 2026 | Tumlet',
     description:
       '65+ players at The Lab, a cocktail and vinyl bar in Labim Mall. Our biggest game night yet, Poker Momo came back, and Magical Athlete won the crowd.',
-    image: `${SITE_URL}/the-lab-november-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-the-lab-november-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.7 },
   },
@@ -379,7 +379,7 @@ const PAGE_LIST: PageMeta[] = [
     title: 'They Designed Us a Menu · Surface, Oct 2026 | Tumlet',
     description:
       'Around 60 players at Surface Coffee & Co, Baneshwor, right before Dashain. Surface designed us a menu, and the final came down to coin tosses and Falas.',
-    image: `${SITE_URL}/surface-october-2026-thumb.png`,
+    image: `${SITE_URL}/og/game-night-surface-october-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-10-07', changefreq: 'monthly', priority: 0.7 },
   },
@@ -388,7 +388,7 @@ const PAGE_LIST: PageMeta[] = [
     title: 'Feels Like Narnia · Tangerine, Sep 2026 | Tumlet',
     description:
       'Around 60 players packed into Tangerine Brunch & Bar in Bakhundole, our least-advertised game night yet. Guess the Price got a twist, Skull won the room.',
-    image: `${SITE_URL}/tangerine-september-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-tangerine-september-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-09-10', changefreq: 'monthly', priority: 0.7 },
   },
@@ -397,7 +397,7 @@ const PAGE_LIST: PageMeta[] = [
     title: 'Best Chocolate Cake · Dhokaima Cafe, Aug 2026 | Tumlet',
     description:
       'Around 60 players filled Dhokaima Cafe beside Patan Dhoka for our last game night before the tournament. Bluff Momo took every table, Tundikhel debuted.',
-    image: `${SITE_URL}/dhokaima-august-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-dhokaima-august-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-08-16', changefreq: 'monthly', priority: 0.7 },
   },
@@ -406,7 +406,7 @@ const PAGE_LIST: PageMeta[] = [
     title: "The Whole Roof Was Ours · Terry's, July 2026 | Tumlet",
     description:
       "Our biggest turnout yet: 50+ players took over Terry's rooftop for Saboteur, Bluff Momo and the debut of Momo Psychi, our new bidding game.",
-    image: `${SITE_URL}/terrys-july-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-terrys-july-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-07-04', changefreq: 'monthly', priority: 0.7 },
   },
@@ -415,7 +415,7 @@ const PAGE_LIST: PageMeta[] = [
     title: "The Door That Isn't a Door · Misfits, Jun 2026 | Tumlet",
     description:
       '40+ players, a door that is not quite a door, and our new game Almosttt Misfit. A recap of Tumlet Game Night at Misfits Kathmandu, June 2026.',
-    image: `${SITE_URL}/misfits-june-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-misfits-june-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-06-21', changefreq: 'monthly', priority: 0.7 },
   },
@@ -424,7 +424,7 @@ const PAGE_LIST: PageMeta[] = [
     title: 'Heart of Jhamsikhel · Watering Hole, May 2026 | Tumlet',
     description:
       'Our highest attendance yet: 35+ players, new faces, Bluff Momo all night, and a Catan group that never played Catan, at The Watering Hole, Jhamsikhel.',
-    image: `${SITE_URL}/watering-hole-may-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-watering-hole-may-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-06-21', changefreq: 'monthly', priority: 0.7 },
   },
@@ -433,7 +433,7 @@ const PAGE_LIST: PageMeta[] = [
     title: 'Hidden Gem in Thamel · Five10, Apr 2026 | Tumlet',
     description:
       'Matcha, momo, and a Tumlet-style Beast Games tournament at Five10 Thamel. A recap of the most intense Bluff Momo final we have seen, April 1, 2026.',
-    image: `${SITE_URL}/five10-april-2026-thumb.png`,
+    image: `${SITE_URL}/og/game-night-five10-april-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-06-21', changefreq: 'monthly', priority: 0.7 },
   },
@@ -442,7 +442,7 @@ const PAGE_LIST: PageMeta[] = [
     title: 'Coffee and Chaos · Better Coffee, Feb 2026 | Tumlet',
     description:
       "Game night at a coffee shop? At Better Coffee Sanepa it worked: Skull, Codenames, CATAN and our first Beast-style tournament on Valentine's Day.",
-    image: `${SITE_URL}/bettercoffee-february-2026-thumb.png`,
+    image: `${SITE_URL}/og/game-night-bettercoffee-february-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-06-21', changefreq: 'monthly', priority: 0.7 },
   },

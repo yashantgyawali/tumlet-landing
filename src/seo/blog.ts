@@ -14,7 +14,8 @@ export function blogPostMeta(post: BlogPost): PageMeta {
   const suffixed = `${post.title} | Tumlet Blog`;
   const title = post.seoTitle ?? (suffixed.length <= MAX_TITLE ? suffixed : post.title);
   const description = post.seoDescription ?? post.excerpt;
-  const image = post.coverImage ? `${SITE_URL}${post.coverImage}` : DEFAULT_IMAGE;
+  const preview = post.ogImage ?? post.coverImage;
+  const image = preview ? `${SITE_URL}${preview}` : DEFAULT_IMAGE;
   const modified = post.updatedAt ?? post.publishedAt;
 
   return {
