@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import GameHero from '../components/GameHero';
 import Footer from '../components/Footer';
+import { DESCRIPTION, PRICE_TEXT, STOCK_TEXT } from '../data/bluffMomo';
 
 const Index = () => {
   const bluffMomoMeta = [
@@ -20,6 +21,8 @@ const Index = () => {
         <section className="container mx-auto px-4 md:px-12 pt-8 md:pt-14">
           <GameHero
             backgroundClass="bluff-background"
+            gameName="Bluff Momo"
+            gameHref="/bluff-momo/"
             logoSrc="/bluff-momo-logo.png"
             logoWidth={1795}
             logoHeight={863}
@@ -27,7 +30,7 @@ const Index = () => {
             imageWidth={1200}
             imageHeight={382}
             imageClass=" w-[145%] self-center rounded-2xl"
-            description="Bluff momo is a card game set on the streets of Kathmandu, where you bluff, deceive, and outsmart your friends to steal the most momo and poison your way to victory!"
+            description={DESCRIPTION}
             metaItems={bluffMomoMeta}
             ctaLink="https://www.instagram.com/tumlet.boardgames/"
             ctaText="DM us to order"
@@ -35,7 +38,7 @@ const Index = () => {
             ctaColorClass="color-red"
             youtubeEmbedUrl='https://www.youtube.com/embed/di6Ek8Nf4mQ?si=QPyyUvBOyPjzArWc'
             h1Title="Bluff momo - Board game for Nepali adults"
-            priceText="Rs. 1,490 · Out of stock right now"
+            priceText={`${PRICE_TEXT} · ${STOCK_TEXT}`}
             secondaryLink={{
               text: "Learn who we are",
               href: "/about/"

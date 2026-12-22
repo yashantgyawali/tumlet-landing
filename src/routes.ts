@@ -15,6 +15,7 @@ export interface AppRoute {
 
 export const ROUTES: AppRoute[] = [
   { path: '/', page: 'Index', load: () => import('./pages/Index') },
+  { path: '/bluff-momo', page: 'BluffMomoGame', load: () => import('./pages/BluffMomoGame') },
   { path: '/bluff-momo-rules', page: 'BluffMomo', load: () => import('./pages/BluffMomo') },
   { path: '/bluff-momo-manual', page: 'BluffMomoManual', load: () => import('./pages/BluffMomoManual') },
   // Unlisted: reachable by URL only, not linked anywhere, noindex and not in the sitemap

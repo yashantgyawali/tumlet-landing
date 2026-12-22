@@ -205,7 +205,7 @@ const HighcampGameNight = () => (
       {/* ── Back bar ── */}
       <div style={{ padding: '22px 0 0' }}>
         <Link
-          to="/game-night"
+          to="/game-night/"
           className="gn-back"
           style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 13,
@@ -368,7 +368,7 @@ const HighcampGameNight = () => (
         </p>
         <p style={p}>
           It was also a paid night, at Rs. 250 to get in. That's the second time we've charged entry (the first was our{' '}
-          <Link to="/game-night/kcal-november-2026" style={linkStyle}>Nostalgic Game Night at KCAL</Link>), but the first time for our regular monthly game night. We were nervous about it.
+          <Link to="/game-night/kcal-november-2026/" style={linkStyle}>Nostalgic Game Night at KCAL</Link>), but the first time for our regular monthly game night. We were nervous about it.
         </p>
         <p style={p}>
           We didn't need to be. Every single person was so supportive, and a lot of you said some version of "this deserves to be paid." That meant a lot. It also gave us what we needed to plan the night properly.
@@ -562,7 +562,7 @@ const HighcampGameNight = () => (
       {/* ── Footer link ── */}
       <div style={{ textAlign: 'center', marginTop: 44 }}>
         <Link
-          to="/game-night"
+          to="/game-night/"
           style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 14,
             color: '#F16147', textDecoration: 'underline', letterSpacing: '0.02em',

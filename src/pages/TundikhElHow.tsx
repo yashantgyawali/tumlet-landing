@@ -179,10 +179,11 @@ const TundikhElHow = () => {
               className="font-extrabold mb-3 leading-tight"
               style={{ fontFamily: "'Baloo 2', sans-serif", color: '#130D01', fontSize: 'clamp(22px, 3vw, 34px)', letterSpacing: '-0.01em' }}
             >
-              Follow us for launch updates
+              Get Race to Tundikhel
             </h2>
             <p className="text-base leading-relaxed mb-6" style={{ color: '#130D01' }}>
-              Race to Tundikhel is coming soon. Follow us on Instagram to hear when it ships.
+              Race to Tundikhel is out now for Rs. 1,980. DM us on Instagram to buy one, or{' '}
+              <Link to="/tundikhel/" className="underline font-semibold">see the game</Link>.
             </p>
             <a
               href="https://www.instagram.com/tumlet.boardgames/"

@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
 const PLAY_URL = 'https://ladbad.tumlet.com/';
-const PRACTICE_URL = 'https://ladbad.tumlet.com/practice/';
+const PRACTICE_URL = 'https://ladbad.tumlet.com/#practice';
 
 const CARD_BG = '#FDE07E';
 const BORDER = '#5A2416';
