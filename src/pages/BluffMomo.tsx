@@ -3,15 +3,8 @@ import { Link } from 'react-router-dom';
 import { BookOpen, ArrowRight } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { CHARACTERS, VIDEO_ID } from '../data/bluffMomo';
 
-interface CharacterInfo {
-  id: string;
-  name: string;
-  action: string;
-  blocks: string;
-}
-
-const VIDEO_ID = 'di6Ek8Nf4mQ';
 const SECTION = 'px-6 md:px-12 lg:px-24 max-w-5xl mx-auto';
 const H2 = 'font-baloo font-extrabold text-2xl md:text-3xl text-tumlet-text';
 const BODY = 'text-tumlet-text/80 leading-relaxed';
@@ -23,39 +16,6 @@ const BluffMomo = () => {
   const scrollToVideo = () => {
     videoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
-
-  const characters: CharacterInfo[] = [
-    {
-      id: 'hante',
-      name: 'हन्ते',
-      action: 'Take 3 momo from the middle pile in one move',
-      blocks: 'Nothing',
-    },
-    {
-      id: 'chor',
-      name: 'चोर',
-      action: 'Steal 2 momo from any player',
-      blocks: 'चोर\'s attempt to steal your momo',
-    },
-    {
-      id: 'bhattiko-dai',
-      name: 'भट्टीको दाई',
-      action: 'Use 3 momo to poison any player. They lose one card',
-      blocks: 'Nothing',
-    },
-    {
-      id: 'aama',
-      name: 'आमा',
-      action: 'None',
-      blocks: 'भट्टीको दाई\'s poison attempt',
-    },
-    {
-      id: 'mantri',
-      name: 'मन्त्री',
-      action: 'Force any player to show one of their cards, or draw a new card from the deck, look at it, and put back any 1 of your cards',
-      blocks: 'चोर\'s attempt to steal your momo, and मन्त्री\'s attempt to look at your card',
-    },
-  ];
 
   const basics = [
     ['Any', 'Take 1 momo from the middle', 'Cannot be blocked or challenged'],
@@ -91,6 +51,12 @@ const BluffMomo = () => {
             >
               Watch the tutorial
             </button>
+            <Link
+              to="/bluff-momo/"
+              className="font-outfit font-semibold underline underline-offset-4 text-tumlet-text hover:text-tumlet-primaryRed transition-colors"
+            >
+              Buy Bluff Momo
+            </Link>
           </div>
         </div>
 
@@ -170,7 +136,7 @@ const BluffMomo = () => {
                     <td className={`px-5 py-4 ${BODY}`}>{blocks}</td>
                   </tr>
                 ))}
-                {characters.map((char) => (
+                {CHARACTERS.map((char) => (
                   <tr key={char.id} className="border-t-2 border-tumlet-text/10">
                     <td className="px-5 py-4 font-bold whitespace-nowrap">{char.name}</td>
                     <td className={`px-5 py-4 ${BODY}`}>{char.action}</td>

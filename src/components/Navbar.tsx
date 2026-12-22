@@ -17,6 +17,19 @@ const Navbar: React.FC = () => {
       <div className="hidden md:flex gap-6 items-center">
         <div className="relative group">
           <button className="flex items-center gap-1 font-medium text-gray-800 hover:text-black cursor-pointer">
+            Our board games <ChevronDown size={16} />
+          </button>
+          <div className="absolute top-full left-0 mt-2 bg-white border rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 min-w-[180px]">
+            <Link to="/bluff-momo/" className="block px-4 py-2 hover:bg-gray-100">
+              Bluff Momo
+            </Link>
+            <Link to="/tundikhel/" className="block px-4 py-2 hover:bg-gray-100">
+              Race to Tundikhel
+            </Link>
+          </div>
+        </div>
+        <div className="relative group">
+          <button className="flex items-center gap-1 font-medium text-gray-800 hover:text-black cursor-pointer">
             Our online games <ChevronDown size={16} />
           </button>
           <div className="absolute top-full left-0 mt-2 bg-white border rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 min-w-[160px]">
@@ -81,6 +94,15 @@ const Navbar: React.FC = () => {
           </div>
           {/* Menu Content */}
           <div className="flex flex-col gap-6">
+            <div className="font-medium text-gray-800 text-lg px-4 py-3">
+              Our board games
+            </div>
+            <Link to="/bluff-momo/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
+              Bluff Momo
+            </Link>
+            <Link to="/tundikhel/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
+              Race to Tundikhel
+            </Link>
             <div className="font-medium text-gray-800 text-lg px-4 py-3">
               Our vibe
             </div>

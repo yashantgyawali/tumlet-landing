@@ -87,7 +87,7 @@ const SurfaceGameNight = () => {
         {/* ── Back bar ── */}
         <div style={{ padding: '22px 0 0' }}>
           <Link
-            to="/game-night"
+            to="/game-night/"
             className="gn-back"
             style={{
               fontFamily: "'Outfit', sans-serif",
@@ -351,7 +351,7 @@ const SurfaceGameNight = () => {
           <h2 style={h2Style}>Everything on the table</h2>
 
           <p style={{ marginBottom: 20 }}>
-            <Link to="/bluff-momo-rules" style={{ color: '#F16147', textDecoration: 'underline' }}>Bluff Momo</Link> was the game of the night. Here's everything that got played:
+            <Link to="/bluff-momo-rules/" style={{ color: '#F16147', textDecoration: 'underline' }}>Bluff Momo</Link> was the game of the night. Here's everything that got played:
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 20 }}>
             {gamesPlayed.map(game => (
@@ -551,7 +551,7 @@ const SurfaceGameNight = () => {
         {/* ── Footer link ── */}
         <div style={{ textAlign: 'center', marginTop: 44 }}>
           <Link
-            to="/game-night"
+            to="/game-night/"
             style={{
               fontFamily: "'Outfit', sans-serif",
               fontWeight: 700,

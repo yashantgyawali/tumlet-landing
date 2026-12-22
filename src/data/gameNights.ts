@@ -14,7 +14,7 @@ export type GameNightRecap = {
 export const pastNights: GameNightRecap[] = [
   {
     id: 'ev-highcamp-dec-2026',
-    href: '/game-night/highcamp-december-2026',
+    href: '/game-night/highcamp-december-2026/',
     publishedAt: '2026-12-04',
     readTime: '5 min read',
     isLink: true,
@@ -25,7 +25,7 @@ export const pastNights: GameNightRecap[] = [
   },
   {
     id: 'ev-kcal-nov-2026',
-    href: '/game-night/kcal-november-2026',
+    href: '/game-night/kcal-november-2026/',
     publishedAt: '2026-11-15',
     readTime: '5 min read',
     isLink: true,
@@ -36,7 +36,7 @@ export const pastNights: GameNightRecap[] = [
   },
   {
     id: 'ev-the-lab-nov-2026',
-    href: '/game-night/the-lab-november-2026',
+    href: '/game-night/the-lab-november-2026/',
     publishedAt: '2026-11-15',
     readTime: '3 min read',
     isLink: true,
@@ -47,7 +47,7 @@ export const pastNights: GameNightRecap[] = [
   },
   {
     id: 'ev-surface-oct-2026',
-    href: '/game-night/surface-october-2026',
+    href: '/game-night/surface-october-2026/',
     publishedAt: '2026-10-07',
     readTime: '3 min read',
     isLink: true,
@@ -58,7 +58,7 @@ export const pastNights: GameNightRecap[] = [
   },
   {
     id: 'ev-tangerine-sep-2026',
-    href: '/game-night/tangerine-september-2026',
+    href: '/game-night/tangerine-september-2026/',
     publishedAt: '2026-09-09',
     readTime: '3 min read',
     isLink: true,
@@ -69,7 +69,7 @@ export const pastNights: GameNightRecap[] = [
   },
   {
     id: 'ev-dhokaima-aug-2026',
-    href: '/game-night/dhokaima-august-2026',
+    href: '/game-night/dhokaima-august-2026/',
     publishedAt: '2026-08-14',
     readTime: '3 min read',
     isLink: true,
@@ -80,7 +80,7 @@ export const pastNights: GameNightRecap[] = [
   },
   {
     id: 'ev-terrys-jul-2026',
-    href: '/game-night/terrys-july-2026',
+    href: '/game-night/terrys-july-2026/',
     publishedAt: '2026-07-03',
     readTime: '3 min read',
     isLink: true,
@@ -91,7 +91,7 @@ export const pastNights: GameNightRecap[] = [
   },
   {
     id: 'ev-watering-hole-jun-2026',
-    href: '/game-night/watering-hole-may-2026',
+    href: '/game-night/watering-hole-may-2026/',
     publishedAt: '2026-05-08',
     readTime: '3 min read',
     isLink: true,
@@ -102,7 +102,7 @@ export const pastNights: GameNightRecap[] = [
   },
   {
     id: 'ev-misfits-jun-2026',
-    href: '/game-night/misfits-june-2026',
+    href: '/game-night/misfits-june-2026/',
     publishedAt: '2026-06-03',
     readTime: '3 min read',
     isLink: true,
@@ -113,7 +113,7 @@ export const pastNights: GameNightRecap[] = [
   },
   {
     id: 'ev-five10-apr-2026',
-    href: '/game-night/five10-april-2026',
+    href: '/game-night/five10-april-2026/',
     publishedAt: '2026-04-01',
     readTime: '4 min read',
     isLink: true,
@@ -124,7 +124,7 @@ export const pastNights: GameNightRecap[] = [
   },
   {
     id: 'ev-bettercoffee-feb-2026',
-    href: '/game-night/bettercoffee-february-2026',
+    href: '/game-night/bettercoffee-february-2026/',
     publishedAt: '2026-02-14',
     readTime: '5 min read',
     isLink: true,

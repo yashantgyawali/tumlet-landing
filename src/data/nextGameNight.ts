@@ -4,7 +4,7 @@
 // Only the date is set for January. Add the venue, time and fee here (and bring
 // back the details on the page) once they're decided.
 
-export const NEXT_GAME_NIGHT_PATH = '/game-night/next';
+export const NEXT_GAME_NIGHT_PATH = '/game-night/next/';
 
 export const WHATSAPP_INVITE = 'https://chat.whatsapp.com/HCy2Bf3v579CB1oKHtVqqE';
 
