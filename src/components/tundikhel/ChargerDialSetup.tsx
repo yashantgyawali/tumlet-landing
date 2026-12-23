@@ -154,13 +154,15 @@ function useWide() {
 
 type Props = {
   onDone?: () => void;
+  /** Text on the Done button, e.g. when Done also starts the instruction video. */
+  doneLabel?: string;
   /** Render a 1080 x 1920 story frame for recording, with no controls. */
   story?: boolean;
   /** Story mode: wait for window.__startDial() before playing. */
   waitForStart?: boolean;
 };
 
-export default function ChargerDialSetup({ onDone, story = false, waitForStart = false }: Props) {
+export default function ChargerDialSetup({ onDone, doneLabel = 'Done', story = false, waitForStart = false }: Props) {
   const wide = useWide();
   const L = story || !wide ? TALL : WIDE;
   const { assembled: ASSEMBLED, isoX: ISO_X, isoSnapY: ISO_SNAP_Y, exploded: EXPLODED, finalZoom: FINAL_ZOOM, buttonZoom: BUTTON_ZOOM } = L;
@@ -644,7 +646,7 @@ export default function ChargerDialSetup({ onDone, story = false, waitForStart =
           className="font-semibold text-sm px-5 py-2.5 rounded-xl text-white"
           style={{ fontFamily: "'Outfit', sans-serif", background: GREEN }}
         >
-          Done
+          {doneLabel}
         </button>
       </div>
       </div>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
 import ChargerDialSetup from '../components/tundikhel/ChargerDialSetup';
+import { ChargerArt, SocketTop, StarArt, CHARGER_PIVOT, STAR_PIVOT } from '../components/tundikhel/chargerDialArt';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const YOUTUBE_ID = 'Iq1bMlNuQQc';
@@ -32,6 +33,35 @@ const STEPS = [
 const TundikhElHow = () => {
   const [playing, setPlaying] = useState(false);
   const [dialOpen, setDialOpen] = useState(false);
+  // Play button flow: ask about the Charger dial first, then show the video.
+  const [askOpen, setAskOpen] = useState(false);
+  const [dialBeforeVideo, setDialBeforeVideo] = useState(false);
+
+  const openDialFromNav = () => {
+    setDialBeforeVideo(false);
+    setDialOpen(true);
+  };
+
+  const showDialThenVideo = () => {
+    setAskOpen(false);
+    setDialBeforeVideo(true);
+    setDialOpen(true);
+  };
+
+  const playVideo = () => {
+    setAskOpen(false);
+    setPlaying(true);
+  };
+
+  // Closing the walkthrough any way (Done, X, Esc) moves on to the video
+  // when it was opened from the play button.
+  const onDialOpenChange = (open: boolean) => {
+    setDialOpen(open);
+    if (!open && dialBeforeVideo) {
+      setDialBeforeVideo(false);
+      setPlaying(true);
+    }
+  };
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: '#ffffff', color: '#130D01', fontFamily: "'Baloo 2', system-ui, sans-serif" }}>
@@ -42,7 +72,7 @@ const TundikhElHow = () => {
           <img className="w-[120px] md:w-[160px]" src="/tumlet-logo.png" alt="Tumlet Logo" />
         </Link>
         <button
-          onClick={() => setDialOpen(true)}
+          onClick={openDialFromNav}
           className="font-semibold text-sm px-4 sm:px-5 py-2.5 rounded-xl border-2 whitespace-nowrap transition-all duration-150"
           style={{ fontFamily: "'Outfit', sans-serif", borderColor: '#1F5F3A', color: '#1F5F3A', background: 'transparent' }}
           onMouseEnter={e => {
@@ -71,10 +101,58 @@ const TundikhElHow = () => {
           </h1>
         </div>
 
-        <Dialog open={dialOpen} onOpenChange={setDialOpen}>
+        <Dialog open={dialOpen} onOpenChange={onDialOpenChange}>
           <DialogContent className="w-[95vw] max-w-[95vw] md:w-[min(1040px,95vw)] md:max-w-[1040px] max-h-[96vh] overflow-y-auto p-4 sm:p-6 rounded-2xl">
             <DialogTitle className="sr-only">How to set up the Charger dial</DialogTitle>
-            <ChargerDialSetup onDone={() => setDialOpen(false)} />
+            <ChargerDialSetup
+              onDone={() => onDialOpenChange(false)}
+              doneLabel={dialBeforeVideo ? 'Done, play the video' : 'Done'}
+            />
+          </DialogContent>
+        </Dialog>
+
+        {/* ── "Is your Charger dial ready?" before the video ── */}
+        <Dialog open={askOpen} onOpenChange={setAskOpen}>
+          <DialogContent
+            className="w-[92vw] max-w-[440px] p-6 sm:p-8 rounded-2xl text-center"
+            style={{ border: '3px solid #1F5F3A', boxShadow: '8px 8px 0 #F3B952' }}
+          >
+            <svg viewBox="-10 -10 645 914" className="mx-auto w-[120px] h-auto" aria-hidden="true">
+              <g transform={`translate(${CHARGER_PIVOT.x} ${CHARGER_PIVOT.y}) scale(0.92) translate(${-STAR_PIVOT.x} ${-STAR_PIVOT.y})`}>
+                <StarArt />
+              </g>
+              <ChargerArt />
+              <g transform={`translate(${CHARGER_PIVOT.x} ${CHARGER_PIVOT.y})`}>
+                <SocketTop />
+              </g>
+            </svg>
+            <DialogTitle
+              className="font-extrabold leading-tight mt-2"
+              style={{ fontFamily: "'Baloo 2', sans-serif", color: '#1F5F3A', fontSize: 28 }}
+            >
+              Wait! Is your Charger dial ready?
+            </DialogTitle>
+            <p className="mt-2 mb-6" style={{ fontFamily: "'Outfit', sans-serif", color: '#3a3225', fontSize: 16, lineHeight: 1.5 }}>
+              You'll need it from the very first turn. It takes 15 seconds to learn how to snap it together.
+            </p>
+            <div className="flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={showDialThenVideo}
+                className="font-semibold px-5 py-3 rounded-xl text-white"
+                style={{ fontFamily: "'Outfit', sans-serif", background: '#1F5F3A', boxShadow: '4px 4px 0 #F3B952' }}
+              >
+                Show me how first
+              </button>
+              <button
+                type="button"
+                onClick={playVideo}
+                className="font-semibold px-5 py-3 rounded-xl border-2"
+                style={{ fontFamily: "'Outfit', sans-serif", borderColor: '#1F5F3A', color: '#1F5F3A' }}
+              >
+                It's ready, play the video
+              </button>
+            </div>
           </DialogContent>
         </Dialog>
 
@@ -95,7 +173,7 @@ const TundikhElHow = () => {
             ) : (
               <button
                 type="button"
-                onClick={() => setPlaying(true)}
+                onClick={() => setAskOpen(true)}
                 className="relative w-full h-full block group"
                 aria-label="Play the how to play Race to Tundikhel video"
               >
