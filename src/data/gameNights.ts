@@ -13,6 +13,17 @@ export type GameNightRecap = {
 // Every past game night recap. Used on /game-night and listed on /blog.
 export const pastNights: GameNightRecap[] = [
   {
+    id: 'ev-ugly-christmas-dec-2026',
+    href: '/game-night/ugly-christmas-december-2026/',
+    publishedAt: '2026-12-26',
+    readTime: '5 min read',
+    isLink: true,
+    when: 'Dec 2026 · Sanepa',
+    title: 'Ugly sweaters, stolen gifts, and a Grinch who swapped them all',
+    desc: "Our Christmas collab with Board Game Nepal and Game Nights with Shak at Soh Sanepa. Four Christmas games, an ugly sweater contest, and a Secret Santa where you could steal.",
+    thumbnail: '/ugly-christmas-december-2026-thumb.webp',
+  },
+  {
     id: 'ev-highcamp-dec-2026',
     href: '/game-night/highcamp-december-2026/',
     publishedAt: '2026-12-04',

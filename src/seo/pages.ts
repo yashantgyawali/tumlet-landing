@@ -348,6 +348,15 @@ const PAGE_LIST: PageMeta[] = [
 
   // Game night recaps
   {
+    path: '/game-night/ugly-christmas-december-2026',
+    title: 'Ugly Christmas Game Night: Secret Santa With Power Ups | Tumlet',
+    description:
+      'Our Christmas collab with Board Game Nepal and Game Nights with Shak at Soh Sanepa: ugly sweaters, four Christmas games and a Secret Santa where you could steal.',
+    image: `${SITE_URL}/og/game-night-ugly-christmas-december-2026.jpg`,
+    type: 'article',
+    sitemap: { lastmod: '2026-12-26', changefreq: 'monthly', priority: 0.7 },
+  },
+  {
     path: '/game-night/highcamp-december-2026',
     title: '70 People in Pajamas on a Freezing Rooftop | Tumlet',
     description:
