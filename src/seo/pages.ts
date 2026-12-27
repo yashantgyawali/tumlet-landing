@@ -223,14 +223,14 @@ export const PAGES: PageMeta[] = [
     path: '/tundikhel',
     title: 'Race to Tundikhel: A New Nepali Board Game | Tumlet',
     description:
-      'Race to Tundikhel is a Nepali board game by Tumlet. It costs Rs. 1,980. DM us on Instagram to buy one. You race buses through Kathmandu, with no dice and no luck.',
+      'Buy Race to Tundikhel, the Nepali board game where you race an electric microbus one full loop around Tundikhel. Rs. 1,980, 2-6 players, ages 8+.',
     image: `${SITE_URL}/tundikhel/hero-art-og.jpg`,
     jsonLd: [
       productJsonLd({
         path: '/tundikhel',
         name: 'Race to Tundikhel',
         description:
-          'A Nepali board game where players race micro-buses through the streets of Kathmandu to reach Tundikhel first. No dice: pure bluff and battery management.',
+          'A Nepali board game where you take the role of an electric microbus driver trying to be the first to complete one full loop around Tundikhel. Along the way, you will encounter red lights, dhulo (clouds of dust), khaldo (potholes), and risky detours that can either push you ahead or slow you down.',
         images: [
           `${SITE_URL}/tundikhel/hero-art-og.jpg`,
           `${SITE_URL}/tundikhel/cards-set.png`,
@@ -250,7 +250,7 @@ export const PAGES: PageMeta[] = [
       ]),
     ],
     product: { priceNpr: 1980, availability: 'in stock' },
-    sitemap: { lastmod: '2026-05-20', changefreq: 'monthly', priority: 0.7 },
+    sitemap: { lastmod: '2026-12-27', changefreq: 'monthly', priority: 0.7 },
   },
   {
     path: '/tundikhel-how',
