@@ -490,7 +490,7 @@ export const PAGES: PageMeta[] = PAGE_LIST.map(withDefaults);
 
 export const NOT_FOUND_META: PageMeta = {
   path: '/404',
-  title: 'Page not found | Tumlet',
+  title: '404 page not found | Tumlet',
   description: "This page doesn't exist. Head back to Tumlet for Nepali board games, card games and free party games.",
   image: `${SITE_URL}/unfurl.png`,
   noindex: true,
