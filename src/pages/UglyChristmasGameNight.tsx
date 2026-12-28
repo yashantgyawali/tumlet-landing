@@ -169,7 +169,7 @@ const Logo = ({ santa }: { santa: Santa }) => (
 );
 
 const css = `
-  .ux { background: #FBF4E9; color: #130D01; font-family: 'Baloo 2', system-ui, sans-serif; overflow-x: clip; }
+  .ux { background: #FFFFFF; color: #130D01; font-family: 'Baloo 2', system-ui, sans-serif; overflow-x: clip; }
   .ux a { color: inherit; }
   .ux h1, .ux h2, .ux h3 { font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; }
 
@@ -234,7 +234,7 @@ const css = `
   .ux-santas h2 { font-size: clamp(34px, 5.4vw, 60px); }
   .ux-santas-intro { font-size: 20px; line-height: 1.5; max-width: 56ch; margin: 16px 0 36px; }
   .ux-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
-  .ux-card { background: #FBF4E9; border: 3px solid #130D01; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+  .ux-card { background: #FFFFFF; border: 3px solid #130D01; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
   .ux-card-media { aspect-ratio: 4 / 5; background: #130D01; border-bottom: 3px solid #130D01; overflow: hidden; }
   .ux-card-info { padding: 16px; display: flex; gap: 14px; align-items: flex-start; }
   .ux-card-info .ux-logo { width: 62px; flex: none; border-width: 2px; border-radius: 10px; }
