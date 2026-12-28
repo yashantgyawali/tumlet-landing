@@ -427,7 +427,7 @@ const GameNight = () => {
               <div style={{ fontFamily: "'Baloo 2', sans-serif", fontWeight: 800, fontSize: 24, margin: '12px 0 6px', color: '#130D01' }}>
                 {nextGameNight.title}
               </div>
-              <p style={{ fontSize: 15.5, color: '#3a3225', margin: '0 0 12px' }}>{nextGameNight.shortLabel} · {nextGameNight.venue}</p>
+              <p style={{ fontSize: 15.5, color: '#3a3225', margin: '0 0 12px' }}>{[nextGameNight.shortLabel, nextGameNight.venue].filter(Boolean).join(' · ')}</p>
               <span style={{ fontWeight: 700, color: '#F16147', fontSize: 15.5 }}>See the details →</span>
             </a>
           </div>

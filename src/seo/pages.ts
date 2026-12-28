@@ -330,11 +330,11 @@ const PAGE_LIST: PageMeta[] = [
     // The upcoming game night. Update along with src/data/nextGameNight.ts.
     // Bring back the Event structured data once there's a venue and a time.
     path: '/game-night/next',
-    title: 'Next Game Night: Wed, Jan 6, 2027 | Tumlet',
+    title: 'Next Game Night: January 2027 | Tumlet',
     description:
-      "Tumlet's next board game night is on Wednesday, January 6, 2027. We're still planning it. Join our WhatsApp community to hear about it first.",
+      "Tumlet's next board game night is in January 2027. We haven't fixed the date yet. Join our WhatsApp community to hear about it first.",
     image: `${SITE_URL}/game-night-1.jpg`,
-    sitemap: { lastmod: '2026-12-04', changefreq: 'weekly', priority: 0.8 },
+    sitemap: { lastmod: '2026-12-28', changefreq: 'weekly', priority: 0.8 },
   },
   {
     // lastmod is filled in at build time from the newest post or recap.
