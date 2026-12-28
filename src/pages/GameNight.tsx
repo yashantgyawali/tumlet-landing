@@ -100,7 +100,7 @@ const CtaButton = ({
         fontFamily: "'Baloo 2', sans-serif",
         fontWeight: 600,
         display: 'inline-flex',
-        transform: hovered ? 'rotate(-0.88deg) translate(-4px,-4px)' : 'rotate(-0.88deg)',
+        transform: hovered ? 'translate(-4px,-4px)' : 'none',
         padding: '16px 42px',
         justifyContent: 'center',
         alignItems: 'center',
@@ -441,7 +441,6 @@ const GameNight = () => {
             border: '3px solid #130D01', borderRadius: 20,
             padding: '48px 40px 52px',
             boxShadow: '10px 10px 0 #F16147',
-            transform: 'rotate(0.4deg)',
             textAlign: 'center',
           }}>
             <div style={{ marginBottom: 16 }}><EyebrowPill>For brands</EyebrowPill></div>

@@ -250,7 +250,6 @@ const TundikhElHow = () => {
               background: '#F3B952',
               border: '3px solid #130D01',
               boxShadow: '8px 8px 0 #130D01',
-              transform: 'rotate(-0.5deg)',
             }}
           >
             <h2
@@ -272,10 +271,10 @@ const TundikhElHow = () => {
                 fontFamily: "'Baloo 2', sans-serif",
                 background: '#130D01',
                 boxShadow: '6px 6px 0px #F16147',
-                transform: 'rotate(-0.88deg)',
+                transform: 'none',
               }}
-              onMouseEnter={e => (e.currentTarget.style.transform = 'rotate(-0.88deg) translate(-3px,-3px)')}
-              onMouseLeave={e => (e.currentTarget.style.transform = 'rotate(-0.88deg)')}
+              onMouseEnter={e => (e.currentTarget.style.transform = 'translate(-3px,-3px)')}
+              onMouseLeave={e => (e.currentTarget.style.transform = 'none')}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
                 <rect x="3" y="3" width="18" height="18" rx="5"/>

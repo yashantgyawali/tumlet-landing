@@ -3,6 +3,47 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Menu, X, ChevronDown } from 'lucide-react';
 
+type NavItem = { to: string; label: string };
+
+const BOARD_GAMES: NavItem[] = [
+  { to: '/bluff-momo/', label: 'Bluff Momo' },
+  { to: '/tundikhel/', label: 'Race to Tundikhel' },
+];
+const ONLINE_GAMES: NavItem[] = [
+  { to: '/ladbad/', label: 'Ladbad' },
+  { to: '/bichitra/', label: 'Bichitra' },
+  { to: '/ganthan/', label: 'Ganthan' },
+  { to: '/thug/', label: 'Thug' },
+  { to: '/wavelength/', label: 'Wavelength' },
+];
+const VIBE: NavItem[] = [
+  { to: '/about/', label: 'About us' },
+  { to: '/game-night/', label: 'Game nights' },
+];
+
+const NavLinks = ({ links }: { links: NavItem[] }) => (
+  <>
+    {links.map(({ to, label }) => (
+      <Link key={to} to={to} className="block px-4 py-2 whitespace-nowrap hover:bg-gray-100">
+        {label}
+      </Link>
+    ))}
+  </>
+);
+
+/** Opens on hover, on tap, and on keyboard focus. */
+const NavDropdown = ({ label, className = '', children }: { label: string; className?: string; children: React.ReactNode }) => (
+  <div className={`relative group ${className}`}>
+    <button className="flex items-center gap-1 font-medium text-gray-800 hover:text-black cursor-pointer whitespace-nowrap">
+      {label} <ChevronDown size={16} />
+    </button>
+    {/* Padding, not margin, so the menu stays open while the pointer crosses the gap. */}
+    <div className="absolute top-full left-0 pt-2 z-30 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100 transition-[opacity,visibility] duration-200">
+      <div className="bg-white border rounded-lg shadow-md overflow-hidden">{children}</div>
+    </div>
+  </div>
+);
+
 const Navbar: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -15,54 +56,28 @@ const Navbar: React.FC = () => {
 
       {/* Desktop Menu */}
       <div className="hidden md:flex gap-6 items-center">
-        <div className="relative group">
-          <button className="flex items-center gap-1 font-medium text-gray-800 hover:text-black cursor-pointer">
-            Our board games <ChevronDown size={16} />
-          </button>
-          <div className="absolute top-full left-0 mt-2 bg-white border rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 min-w-[180px]">
-            <Link to="/bluff-momo/" className="block px-4 py-2 hover:bg-gray-100">
-              Bluff Momo
-            </Link>
-            <Link to="/tundikhel/" className="block px-4 py-2 hover:bg-gray-100">
-              Race to Tundikhel
-            </Link>
+        {/* Tablets have no room for two games menus, so they share one with a divider. */}
+        <NavDropdown label="Our games" className="lg:hidden">
+          <div className="flex divide-x">
+            <div className="min-w-[180px]">
+              <p className="px-4 pt-3 pb-1 text-sm text-gray-500">Board games</p>
+              <NavLinks links={BOARD_GAMES} />
+            </div>
+            <div className="min-w-[160px]">
+              <p className="px-4 pt-3 pb-1 text-sm text-gray-500">Online games</p>
+              <NavLinks links={ONLINE_GAMES} />
+            </div>
           </div>
-        </div>
-        <div className="relative group">
-          <button className="flex items-center gap-1 font-medium text-gray-800 hover:text-black cursor-pointer">
-            Our online games <ChevronDown size={16} />
-          </button>
-          <div className="absolute top-full left-0 mt-2 bg-white border rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 min-w-[160px]">
-            <Link to="/ladbad/" className="block px-4 py-2 hover:bg-gray-100">
-              Ladbad
-            </Link>
-            <Link to="/bichitra/" className="block px-4 py-2 hover:bg-gray-100">
-              Bichitra
-            </Link>
-            <Link to="/ganthan/" className="block px-4 py-2 hover:bg-gray-100">
-              Ganthan
-            </Link>
-            <Link to="/thug/" className="block px-4 py-2 hover:bg-gray-100">
-              Thug
-            </Link>
-            <Link to="/wavelength/" className="block px-4 py-2 hover:bg-gray-100">
-              Wavelength
-            </Link>
-          </div>
-        </div>
-        <div className="relative group">
-          <button className="flex items-center gap-1 font-medium text-gray-800 hover:text-black cursor-pointer">
-            Our vibe <ChevronDown size={16} />
-          </button>
-          <div className="absolute top-full left-0 mt-2 bg-white border rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10 min-w-[160px]">
-            <Link to="/about/" className="block px-4 py-2 hover:bg-gray-100">
-              About us
-            </Link>
-            <Link to="/game-night/" className="block px-4 py-2 hover:bg-gray-100">
-              Game nights
-            </Link>
-          </div>
-        </div>
+        </NavDropdown>
+        <NavDropdown label="Our board games" className="hidden lg:block">
+          <div className="min-w-[180px]"><NavLinks links={BOARD_GAMES} /></div>
+        </NavDropdown>
+        <NavDropdown label="Our online games" className="hidden lg:block">
+          <div className="min-w-[160px]"><NavLinks links={ONLINE_GAMES} /></div>
+        </NavDropdown>
+        <NavDropdown label="Our vibe">
+          <div className="min-w-[160px]"><NavLinks links={VIBE} /></div>
+        </NavDropdown>
         <a href="https://www.instagram.com/tumlet.boardgames/" target="_blank" rel="noopener noreferrer" className='flex flex-row justify-center gap-4 items-center'>
           <Button className="nav-button">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -84,7 +99,7 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu - Full Screen Overlay */}
       {menuOpen && (
-        <div className="fixed inset-0 bg-white z-50 flex flex-col p-6 md:hidden min-h-screen">
+        <div className="fixed inset-0 bg-white z-50 p-6 md:hidden overflow-y-auto overscroll-contain">
           {/* Header with logo and close button */}
           <div className="flex justify-between items-center mb-8">
             <img className="w-[120px]" src="/tumlet-logo.png" alt="Tumlet Logo" width={967} height={266} />
@@ -93,46 +108,24 @@ const Navbar: React.FC = () => {
             </button>
           </div>
           {/* Menu Content */}
-          <div className="flex flex-col gap-6">
-            <div className="font-medium text-gray-800 text-lg px-4 py-3">
-              Our board games
-            </div>
-            <Link to="/bluff-momo/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
-              Bluff Momo
-            </Link>
-            <Link to="/tundikhel/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
-              Race to Tundikhel
-            </Link>
-            <div className="font-medium text-gray-800 text-lg px-4 py-3">
-              Our vibe
-            </div>
-            <Link to="/about/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
-              About us
-            </Link>
-            <Link to="/game-night/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
-              Game nights
-            </Link>
-            <div className="font-medium text-gray-800 text-lg px-4 py-3">
-              Our online games
-            </div>
-            <Link to="/ladbad/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
-              Ladbad
-            </Link>
-            <Link to="/bichitra/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
-              Bichitra
-            </Link>
-            <Link to="/ganthan/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
-              Ganthan
-            </Link>
-            <Link to="/thug/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
-              Thug
-            </Link>
-            <Link to="/wavelength/" className="px-4 py-3 hover:bg-gray-100 rounded-lg text-lg pl-10">
-            Wavelength
-            </Link>
+          <div className="flex flex-col gap-5">
+            {[
+              { heading: 'Our board games', links: BOARD_GAMES },
+              { heading: 'Our vibe', links: VIBE },
+              { heading: 'Our online games', links: ONLINE_GAMES },
+            ].map(({ heading, links }) => (
+              <div key={heading}>
+                <div className="font-medium text-gray-800 text-lg px-4 py-2">{heading}</div>
+                {links.map(({ to, label }) => (
+                  <Link key={to} to={to} onClick={() => setMenuOpen(false)} className="block pr-4 pl-10 py-2.5 hover:bg-gray-100 rounded-lg text-lg">
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            ))}
           </div>
-          
-          <a href="https://www.instagram.com/tumlet.boardgames/" target="_blank" rel="noopener noreferrer" className="mt-8">
+
+          <a href="https://www.instagram.com/tumlet.boardgames/" target="_blank" rel="noopener noreferrer" className="block mt-8 pb-4">
             <Button className="w-full nav-button text-lg py-4">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M10.4243 8.70936C10.6613 8.58259 10.8197 8.46395 10.8197 8.46395C10.9276 8.39518 11.0356 8.36819 11.2442 8.28709C11.3942 8.17048 11.6265 8.22422 11.8022 8.19819C11.9829 8.17142 12.2166 8.17571 12.3964 8.19819C12.5948 8.22299 12.7932 8.21 12.9918 8.23562C13.3165 8.27752 13.6403 8.3031 13.9673 8.31867C14.0538 8.32279 14.166 8.29775 14.2492 8.32452C14.3208 8.34754 14.3843 8.39449 14.4551 8.42044C14.6101 8.47721 14.7388 8.50814 14.8645 8.62514C14.9678 8.7213 15.049 8.83592 15.1289 8.95149C15.284 9.176 15.4112 9.39706 15.5184 9.64864C15.6303 9.9115 15.8143 10.1831 15.8459 10.4674C15.8569 10.5665 15.893 10.6627 15.9032 10.7622C15.9167 10.894 15.9079 11.0299 15.9079 11.1623C15.9079 11.7724 15.6344 12.3444 15.3909 12.8899C15.2744 13.1509 15.1164 13.3772 14.9511 13.6093C14.8886 13.6969 14.8524 13.7959 14.7908 13.8807C14.6144 14.1233 14.437 14.3698 14.2656 14.6153C13.9985 14.9979 13.6895 15.4059 13.2655 15.6247C13.0785 15.7212 12.8995 15.7101 12.6959 15.7101C12.4703 15.7101 12.257 15.7076 12.0338 15.668C11.499 15.5731 10.9812 15.3751 10.4664 15.2153C10.2926 15.1614 10.097 15.0904 9.94936 14.9837C9.69902 14.8029 9.43677 14.6393 9.1867 14.4585C8.91359 14.2611 8.59202 14.0648 8.45446 13.7427C8.31278 13.4108 8.11255 13.0917 8.09769 12.7203C8.08541 12.4133 8.09973 12.1324 8.17022 11.8348C8.25903 11.4599 8.42962 11.0966 8.47083 10.7107C8.48853 10.545 8.53953 10.5298 8.65565 10.4136C8.80461 10.2647 8.93358 10.1139 9.06271 9.94809C9.19784 9.77457 9.35474 9.61606 9.50603 9.45681C9.60439 9.35328 9.68276 9.2356 9.79028 9.14098C9.98389 8.97061 10.1954 8.83178 10.4243 8.70936Z" stroke="white" strokeWidth="0.6" strokeLinecap="round"/>

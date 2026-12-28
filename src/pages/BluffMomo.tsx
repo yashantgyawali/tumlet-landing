@@ -62,7 +62,7 @@ const BluffMomo = () => {
 
         {/* Video */}
         <div className={`${SECTION} mt-14`} ref={videoRef}>
-          <div className="border-[3px] border-[#130D01] rounded-2xl shadow-[8px_8px_0_#130D01] overflow-hidden -rotate-[0.5deg]">
+          <div className="border-[3px] border-[#130D01] rounded-2xl shadow-[8px_8px_0_#130D01] overflow-hidden">
             {playing ? (
               <iframe
                 className="w-full aspect-video block"

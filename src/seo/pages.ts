@@ -89,7 +89,7 @@ const PAGE_LIST: PageMeta[] = [
         publisher: { '@id': ORG['@id'] },
       },
     ],
-    sitemap: { lastmod: '2026-12-22', changefreq: 'weekly', priority: 1.0 },
+    sitemap: { lastmod: '2026-12-28', changefreq: 'weekly', priority: 1.0 },
   },
   {
     path: '/about',
@@ -129,7 +129,7 @@ const PAGE_LIST: PageMeta[] = [
       ]),
     ],
     product: { priceNpr: 1490, availability: 'out of stock' },
-    sitemap: { lastmod: '2026-12-22', changefreq: 'weekly', priority: 0.9 },
+    sitemap: { lastmod: '2026-12-28', changefreq: 'weekly', priority: 0.9 },
   },
   {
     path: '/bluff-momo-rules',
@@ -234,14 +234,14 @@ const PAGE_LIST: PageMeta[] = [
     path: '/tundikhel',
     title: 'Race to Tundikhel: Buy the Nepali Board Game | Tumlet',
     description:
-      'Buy Race to Tundikhel, the Nepali bus-racing board game by Tumlet. Rs. 1,980, for 2-6 players, ages 8+. No dice, no luck. DM us to order.',
+      'Buy Race to Tundikhel, the Nepali board game where you race an electric microbus one full loop around Tundikhel. Rs. 1,980, 2-6 players, ages 8+.',
     image: `${SITE_URL}/tundikhel/hero-art-og.jpg`,
     jsonLd: [
       productJsonLd({
         path: '/tundikhel',
         name: 'Race to Tundikhel',
         description:
-          'A Nepali board game where players race micro-buses through the streets of Kathmandu to reach Tundikhel first. No dice: pure bluff and battery management.',
+          'A Nepali board game where you take the role of an electric microbus driver trying to be the first to complete one full loop around Tundikhel. Along the way, you will encounter red lights, dhulo (clouds of dust), khaldo (potholes), and risky detours that can either push you ahead or slow you down.',
         images: [
           `${SITE_URL}/tundikhel/hero-art-og.jpg`,
           `${SITE_URL}/tundikhel/cards-set.png`,
@@ -261,7 +261,7 @@ const PAGE_LIST: PageMeta[] = [
       ]),
     ],
     product: { priceNpr: 1980, availability: 'in stock' },
-    sitemap: { lastmod: '2026-12-22', changefreq: 'weekly', priority: 0.9 },
+    sitemap: { lastmod: '2026-12-28', changefreq: 'weekly', priority: 0.9 },
   },
   {
     path: '/tundikhel-how',

@@ -1,51 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
-import GameHero from '../components/GameHero';
+import HomeGames from '../components/HomeGames';
 import Footer from '../components/Footer';
-import { DESCRIPTION, PRICE_TEXT, STOCK_TEXT } from '../data/bluffMomo';
 
 const Index = () => {
-  const bluffMomoMeta = [
-    { icon: "/player.svg", text: "2-6 players" },
-    { icon: "/age.svg", text: "age 13+" },
-    { icon: "/time.svg", text: "11 minutes" }
-  ];
-
-
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
       
       <main className="flex-1">
-        <section className="container mx-auto px-4 md:px-12 pt-8 md:pt-14">
-          <GameHero
-            backgroundClass="bluff-background"
-            gameName="Bluff Momo"
-            gameHref="/bluff-momo/"
-            logoSrc="/bluff-momo-logo.png"
-            logoWidth={1795}
-            logoHeight={863}
-            imageSrc="/char-combined.webp"
-            imageWidth={1200}
-            imageHeight={382}
-            imageClass=" w-[145%] self-center rounded-2xl"
-            description={DESCRIPTION}
-            metaItems={bluffMomoMeta}
-            ctaLink="https://www.instagram.com/tumlet.boardgames/"
-            ctaText="DM us to order"
-            ctaIcon="/insta-draw-white.svg"
-            ctaColorClass="color-red"
-            youtubeEmbedUrl='https://www.youtube.com/embed/di6Ek8Nf4mQ?si=QPyyUvBOyPjzArWc'
-            h1Title="Bluff momo - Board game for Nepali adults"
-            priceText={`${PRICE_TEXT} · ${STOCK_TEXT}`}
-            secondaryLink={{
-              text: "Learn who we are",
-              href: "/about/"
-            }}
-          />
-        </section>
-        
+        {/* The page's main heading for search engines and screen readers. Each game below is an h2. */}
+        <h1 className="sr-only">Nepali board games and card games by Tumlet</h1>
+        <HomeGames />
+
         <section className="container mx-auto px-4 md:px-12 mt-12 mb-16">
           <div className="text-center">
             <p className="text-lg md:text-xl text-gray-700 mb-4">

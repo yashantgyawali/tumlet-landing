@@ -74,10 +74,10 @@ const Thug = () => {
                 fontSize: '1.1rem',
                 background: ACCENT,
                 boxShadow: `8px 8px 0px ${YELLOW}`,
-                transform: 'rotate(-0.88deg)',
+                transform: 'none',
               }}
-              onMouseEnter={e => (e.currentTarget.style.transform = 'rotate(-0.88deg) translate(-4px,-4px)')}
-              onMouseLeave={e => (e.currentTarget.style.transform = 'rotate(-0.88deg)')}
+              onMouseEnter={e => (e.currentTarget.style.transform = 'translate(-4px,-4px)')}
+              onMouseLeave={e => (e.currentTarget.style.transform = 'none')}
             >
               Find the Thug →
             </a>
@@ -261,7 +261,6 @@ const Thug = () => {
               background: YELLOW,
               border: `3px solid ${INK}`,
               boxShadow: `12px 12px 0 ${INK}`,
-              transform: 'rotate(-0.5deg)',
             }}
           >
             <div
@@ -288,11 +287,11 @@ const Thug = () => {
                 fontFamily: "'Baloo 2', sans-serif",
                 background: '#130D01',
                 boxShadow: `8px 8px 0px ${ACCENT}`,
-                transform: 'rotate(-0.88deg)',
+                transform: 'none',
                 fontSize: '1.05rem',
               }}
-              onMouseEnter={e => (e.currentTarget.style.transform = 'rotate(-0.88deg) translate(-4px,-4px)')}
-              onMouseLeave={e => (e.currentTarget.style.transform = 'rotate(-0.88deg)')}
+              onMouseEnter={e => (e.currentTarget.style.transform = 'translate(-4px,-4px)')}
+              onMouseLeave={e => (e.currentTarget.style.transform = 'none')}
             >
               Find the Thug
             </a>
