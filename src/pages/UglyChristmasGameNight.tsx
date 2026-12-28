@@ -540,9 +540,6 @@ const UglyChristmasGameNight = () => (
           <ul className="ux-cards">
             {santas.map(s => <SantaCard key={s.name} santa={s} />)}
           </ul>
-          <p style={{ fontSize: 18, margin: '28px 0 0' }}>
-            We also threw one of Nachahine’s board games and a copy of <Link to="/tundikhel/">Race to Tundikhel</Link> on the pile.
-          </p>
         </div>
       </section>
 
