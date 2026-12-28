@@ -137,7 +137,7 @@ const BetterCoffeeGameNight = () => {
 
         <div style={{ padding: '22px 0 0' }}>
           <Link
-            to="/game-night"
+            to="/game-night/"
             className="gn-back"
             style={{
               fontFamily: "'Outfit', sans-serif",
@@ -519,7 +519,7 @@ const BetterCoffeeGameNight = () => {
 
         <div style={{ textAlign: 'center', marginTop: 44 }}>
           <Link
-            to="/game-night"
+            to="/game-night/"
             style={{
               fontFamily: "'Outfit', sans-serif",
               fontWeight: 700,

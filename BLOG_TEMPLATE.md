@@ -15,6 +15,7 @@ author: Yashant
 readTime: 5 min read
 category: Board Games
 coverImage: /blogs/your-new-post-slug/hero.png
+ogImage: /og/blog-your-new-post-slug.jpg  # link preview: 1200x630 JPG under 300KB, falls back to coverImage
 featured: false
 tags: ['Board Games', 'Nepal']
 # Optional:

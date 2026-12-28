@@ -24,7 +24,7 @@ const NextGameNight = () => (
       {/* ── Back bar ── */}
       <div style={{ padding: '22px 0 0' }}>
         <Link
-          to="/game-night"
+          to="/game-night/"
           className="gn-back"
           style={{
             fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: 13,
@@ -93,7 +93,7 @@ const NextGameNight = () => (
 
       <p style={{ textAlign: 'center', fontSize: 17, color: '#3a3225', margin: '48px auto 0', maxWidth: 560 }}>
         Missed December?{' '}
-        <Link to="/game-night/highcamp-december-2026" style={{ color: '#F16147', textDecoration: 'underline' }}>
+        <Link to="/game-night/highcamp-december-2026/" style={{ color: '#F16147', textDecoration: 'underline' }}>
           Read how 70 of us played in pajamas on a freezing rooftop
         </Link>.
       </p>

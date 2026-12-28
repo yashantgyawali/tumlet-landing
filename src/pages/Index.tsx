@@ -10,6 +10,8 @@ const Index = () => {
       <Navbar />
       
       <main className="flex-1">
+        {/* The page's main heading for search engines and screen readers. Each game below is an h2. */}
+        <h1 className="sr-only">Nepali board games and card games by Tumlet</h1>
         <HomeGames />
 
         <section className="container mx-auto px-4 md:px-12 mt-12 mb-16">

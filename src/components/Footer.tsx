@@ -45,12 +45,13 @@ const Footer: React.FC = () => {
               Our games
             </div>
             {[
+              { label: 'Bluff Momo', to: '/bluff-momo/' },
+              { label: 'Race to Tundikhel', to: '/tundikhel/' },
               { label: 'Ladbad', to: '/ladbad/' },
               { label: 'Bichitra', to: '/bichitra/' },
               { label: 'Ganthan', to: '/ganthan/' },
               { label: 'Thug', to: '/thug/' },
               { label: 'Wavelength', to: '/wavelength/' },
-              { label: 'Race to Tundikhel', to: '/tundikhel/' },
             ].map(({ label, to, href }) =>
               to ? (
                 <Link key={label} to={to} style={{ display: 'block', color: '#130D01', fontSize: 15, fontWeight: 500, marginBottom: 10, textDecoration: 'none', opacity: 0.8, transition: 'opacity 0.2s' }}
@@ -78,6 +79,8 @@ const Footer: React.FC = () => {
             {[
               { label: 'About us', to: '/about/' },
               { label: 'Blog', to: '/blog/' },
+              { label: 'Bluff Momo rules', to: '/bluff-momo-rules/' },
+              { label: 'How to play Race to Tundikhel', to: '/tundikhel-how/' },
               { label: 'Game nights', to: '/game-night/' },
               { label: 'Corporate game nights', to: '/corporate-game-night/' },
             ].map(({ label, to }) => (

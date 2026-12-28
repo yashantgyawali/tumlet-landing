@@ -1,4 +1,5 @@
-import { SITE_URL, type PageMeta } from './head';
+import { pastNights } from '../data/gameNights';
+import { DEFAULT_IMAGE, ORGANIZATION, SITE_URL, articleJsonLd, normalizePath, type PageMeta } from './head';
 
 // Title, description, preview image, structured data and sitemap settings for
 // every page except blog posts (those come from each post's frontmatter, see
@@ -6,7 +7,7 @@ import { SITE_URL, type PageMeta } from './head';
 // sitemap.xml and the 404 page, and the browser reads it to update the head on
 // client-side navigation. Add new pages here and in src/routes.ts.
 
-const ORG = { '@type': 'Organization', name: 'Tumlet', url: SITE_URL } as const;
+const ORG = ORGANIZATION;
 const FREE = { '@type': 'Offer', price: '0', priceCurrency: 'USD' } as const;
 
 type Availability = 'InStock' | 'OutOfStock';
@@ -71,59 +72,64 @@ function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-export const PAGES: PageMeta[] = [
+const PAGE_LIST: PageMeta[] = [
   {
     path: '/',
     title: 'Tumlet: Nepali Board Games, Card Games & Free Party Games',
     description:
-      'Tumlet makes games for young Nepali adults. Play with friends, bring back childhood memories, and have fun.',
+      'Tumlet makes Nepali board games and card games, including Bluff Momo and Race to Tundikhel, plus free party games to play with friends.',
     image: `${SITE_URL}/unfurl.png`,
-    // The homepage stays a "website" for link previews even though it sells Bluff Momo.
-    type: 'website',
     jsonLd: [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'Tumlet',
-        description: 'Nepali board game company spreading playfulness across Nepal',
-        url: `${SITE_URL}/`,
-        logo: `${SITE_URL}/tumlet-logo.png`,
-        sameAs: [
-          'https://www.instagram.com/tumlet.boardgames/',
-          'https://www.youtube.com/@tumlet.boardgames',
-        ],
-        foundingDate: '2022',
-        foundingLocation: { '@type': 'Place', name: 'Kathmandu, Nepal' },
-      },
+      { '@context': 'https://schema.org', ...ORG },
       {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'Tumlet',
         url: `${SITE_URL}/`,
+        publisher: { '@id': ORG['@id'] },
       },
+    ],
+    sitemap: { lastmod: '2026-12-28', changefreq: 'weekly', priority: 1.0 },
+  },
+  {
+    path: '/about',
+    title: 'About Us | Tumlet - Nepali board game company',
+    description:
+      'Tumlet is a Nepali board game company from Kathmandu. Read our story, meet the people behind Bluff Momo, and see why we make games for Nepal.',
+    image: `${SITE_URL}/tumlet-logo.png`,
+    sitemap: { lastmod: '2026-05-20', changefreq: 'monthly', priority: 0.8 },
+  },
+  {
+    path: '/bluff-momo',
+    title: 'Bluff Momo: Nepali Bluffing Card Game, Rs. 1,490 | Tumlet',
+    description:
+      'Bluff Momo is a Nepali card game of bluffing, stealing momo and poisoning your friends. Rs. 1,490, for 2-6 players, ages 13+. See stock and how to order.',
+    image: `${SITE_URL}/bluff-momo/og.jpg`,
+    jsonLd: [
+      // Back in stock? Change availability here, `product` below, and STOCK_TEXT in src/data/bluffMomo.ts.
       productJsonLd({
-        path: '',
+        path: '/bluff-momo',
         name: 'Bluff Momo',
         description:
           'Bluff momo is a card game set on the streets of Kathmandu, where you bluff, deceive, and outsmart your friends to steal the most momo and poison your way to victory.',
-        images: [`${SITE_URL}/char-combined.webp`, `${SITE_URL}/bluff-momo-logo.png`],
+        images: [
+          `${SITE_URL}/blogs/best-souvenirs-nepal/bluff-momo.jpg`,
+          `${SITE_URL}/bluff-momo/og.jpg`,
+          `${SITE_URL}/char-combined.webp`,
+        ],
         priceNpr: 1490,
         availability: 'OutOfStock',
         minPlayers: 2,
         maxPlayers: 6,
         minAge: 13,
       }),
+      breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Bluff Momo', path: '/bluff-momo' },
+      ]),
     ],
     product: { priceNpr: 1490, availability: 'out of stock' },
-    sitemap: { lastmod: '2026-05-20', changefreq: 'weekly', priority: 1.0 },
-  },
-  {
-    path: '/about',
-    title: 'About Us | Tumlet - Nepali board game company',
-    description:
-      'Tumlet is a Nepali board game company. Read our story and why we make games for Nepal.',
-    image: `${SITE_URL}/tumlet-logo.png`,
-    sitemap: { lastmod: '2026-05-20', changefreq: 'monthly', priority: 0.8 },
+    sitemap: { lastmod: '2026-12-28', changefreq: 'weekly', priority: 0.9 },
   },
   {
     path: '/bluff-momo-rules',
@@ -131,6 +137,8 @@ export const PAGES: PageMeta[] = [
     description:
       "Learn how to play Bluff Momo, the Nepali bluffing card game by Tumlet. Watch the gameplay video and look up each character's actions and blocks.",
     image: `${SITE_URL}/unfurl.png`,
+    type: 'article',
+    publishedTime: '2025-05-01',
     sitemap: { lastmod: '2026-10-22', changefreq: 'monthly', priority: 0.7 },
   },
   {
@@ -139,6 +147,8 @@ export const PAGES: PageMeta[] = [
     description:
       'A plain-English, page-by-page guide to Bluff Momo: setup, turns, characters, bluffing, poison, and a quick reference sheet.',
     image: `${SITE_URL}/unfurl.png`,
+    type: 'article',
+    publishedTime: '2026-08-10',
     sitemap: { lastmod: '2026-11-24', changefreq: 'monthly', priority: 0.7 },
   },
   {
@@ -206,7 +216,8 @@ export const PAGES: PageMeta[] = [
     image: `${SITE_URL}/tumlet-logo.png`,
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'WebApplication',
+      // VideoGame is the type that allows numberOfPlayers.
+      '@type': ['WebApplication', 'VideoGame'],
       name: 'Thug',
       description:
         'A free social deduction game for Nepali friend groups. One person gets a different word and must bluff their way through.',
@@ -221,7 +232,7 @@ export const PAGES: PageMeta[] = [
   },
   {
     path: '/tundikhel',
-    title: 'Race to Tundikhel: A New Nepali Board Game | Tumlet',
+    title: 'Race to Tundikhel: Buy the Nepali Board Game | Tumlet',
     description:
       'Buy Race to Tundikhel, the Nepali board game where you race an electric microbus one full loop around Tundikhel. Rs. 1,980, 2-6 players, ages 8+.',
     image: `${SITE_URL}/tundikhel/hero-art-og.jpg`,
@@ -250,7 +261,7 @@ export const PAGES: PageMeta[] = [
       ]),
     ],
     product: { priceNpr: 1980, availability: 'in stock' },
-    sitemap: { lastmod: '2026-12-27', changefreq: 'monthly', priority: 0.7 },
+    sitemap: { lastmod: '2026-12-28', changefreq: 'weekly', priority: 0.9 },
   },
   {
     path: '/tundikhel-how',
@@ -258,7 +269,9 @@ export const PAGES: PageMeta[] = [
     description:
       'Watch the instruction video and learn how to play Race to Tundikhel, the Nepali board game by Tumlet. No dice, no luck, just bluff and battery.',
     image: `${SITE_URL}/unfurl.png`,
-    sitemap: { lastmod: '2026-05-25', changefreq: 'monthly', priority: 0.7 },
+    type: 'article',
+    publishedTime: '2026-05-25',
+    sitemap: { lastmod: '2026-12-22', changefreq: 'monthly', priority: 0.7 },
   },
   {
     path: '/wavelength',
@@ -328,18 +341,27 @@ export const PAGES: PageMeta[] = [
     path: '/blog',
     title: "Tumlet Blog | Stories from Nepal's board game scene",
     description:
-      'Stories about Nepali games and play. Read about board game culture in Nepal and beyond.',
+      'Stories about Nepali games and play: how we design our board games, recaps of our Kathmandu game nights, and board game culture in Nepal.',
     image: `${SITE_URL}/unfurl.png`,
     sitemap: { changefreq: 'weekly', priority: 0.9 },
   },
 
   // Game night recaps
   {
+    path: '/game-night/ugly-christmas-december-2026',
+    title: 'Ugly Christmas Game Night: Secret Santa With Power Ups | Tumlet',
+    description:
+      'Our Christmas collab with Board Game Nepal and Game Nights with Shak at Soh Sanepa: ugly sweaters, four Christmas games and a Secret Santa where you could steal.',
+    image: `${SITE_URL}/og/game-night-ugly-christmas-december-2026.jpg`,
+    type: 'article',
+    sitemap: { lastmod: '2026-12-26', changefreq: 'monthly', priority: 0.7 },
+  },
+  {
     path: '/game-night/highcamp-december-2026',
     title: '70 People in Pajamas on a Freezing Rooftop | Tumlet',
     description:
-      'Our coziest game night yet: 70+ players in pajamas on the Highcamp rooftop in Jhamsikhel, with a bonfire, live BBQ, hot rum punch, a silent Guess the Price and Fibbage.',
-    image: `${SITE_URL}/highcamp-december-2026-thumb.jpg`,
+      'Our coziest game night yet: 70+ players in pajamas on the Highcamp rooftop in Jhamsikhel, with a bonfire, live BBQ, hot rum punch and Fibbage.',
+    image: `${SITE_URL}/og/game-night-highcamp-december-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-12-04', changefreq: 'monthly', priority: 0.7 },
   },
@@ -347,8 +369,8 @@ export const PAGES: PageMeta[] = [
     path: '/game-night/kcal-november-2026',
     title: 'Nostalgic Game Night · KCAL, Nov 2026 | Tumlet',
     description:
-      'KCAL x Tumlet in Kupondole: a game night built on games Nepali kids played in the early 2000s, from Guess the Price and chungi to a Name Place Animal Thing final.',
-    image: `${SITE_URL}/kcal-november-2026-thumb.png`,
+      'KCAL x Tumlet in Kupondole: a night of games Nepali kids played in the early 2000s, from chungi to a Name Place Animal Thing final.',
+    image: `${SITE_URL}/og/game-night-kcal-november-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.7 },
   },
@@ -357,7 +379,7 @@ export const PAGES: PageMeta[] = [
     title: 'We Took It to The Lab · The Lab, Nov 2026 | Tumlet',
     description:
       '65+ players at The Lab, a cocktail and vinyl bar in Labim Mall. Our biggest game night yet, Poker Momo came back, and Magical Athlete won the crowd.',
-    image: `${SITE_URL}/the-lab-november-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-the-lab-november-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-11-15', changefreq: 'monthly', priority: 0.7 },
   },
@@ -366,7 +388,7 @@ export const PAGES: PageMeta[] = [
     title: 'They Designed Us a Menu · Surface, Oct 2026 | Tumlet',
     description:
       'Around 60 players at Surface Coffee & Co, Baneshwor, right before Dashain. Surface designed us a menu, and the final came down to coin tosses and Falas.',
-    image: `${SITE_URL}/surface-october-2026-thumb.png`,
+    image: `${SITE_URL}/og/game-night-surface-october-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-10-07', changefreq: 'monthly', priority: 0.7 },
   },
@@ -375,7 +397,7 @@ export const PAGES: PageMeta[] = [
     title: 'Feels Like Narnia · Tangerine, Sep 2026 | Tumlet',
     description:
       'Around 60 players packed into Tangerine Brunch & Bar in Bakhundole, our least-advertised game night yet. Guess the Price got a twist, Skull won the room.',
-    image: `${SITE_URL}/tangerine-september-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-tangerine-september-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-09-10', changefreq: 'monthly', priority: 0.7 },
   },
@@ -384,7 +406,7 @@ export const PAGES: PageMeta[] = [
     title: 'Best Chocolate Cake · Dhokaima Cafe, Aug 2026 | Tumlet',
     description:
       'Around 60 players filled Dhokaima Cafe beside Patan Dhoka for our last game night before the tournament. Bluff Momo took every table, Tundikhel debuted.',
-    image: `${SITE_URL}/dhokaima-august-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-dhokaima-august-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-08-16', changefreq: 'monthly', priority: 0.7 },
   },
@@ -393,7 +415,7 @@ export const PAGES: PageMeta[] = [
     title: "The Whole Roof Was Ours · Terry's, July 2026 | Tumlet",
     description:
       "Our biggest turnout yet: 50+ players took over Terry's rooftop for Saboteur, Bluff Momo and the debut of Momo Psychi, our new bidding game.",
-    image: `${SITE_URL}/terrys-july-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-terrys-july-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-07-04', changefreq: 'monthly', priority: 0.7 },
   },
@@ -402,7 +424,7 @@ export const PAGES: PageMeta[] = [
     title: "The Door That Isn't a Door · Misfits, Jun 2026 | Tumlet",
     description:
       '40+ players, a door that is not quite a door, and our new game Almosttt Misfit. A recap of Tumlet Game Night at Misfits Kathmandu, June 2026.',
-    image: `${SITE_URL}/misfits-june-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-misfits-june-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-06-21', changefreq: 'monthly', priority: 0.7 },
   },
@@ -411,7 +433,7 @@ export const PAGES: PageMeta[] = [
     title: 'Heart of Jhamsikhel · Watering Hole, May 2026 | Tumlet',
     description:
       'Our highest attendance yet: 35+ players, new faces, Bluff Momo all night, and a Catan group that never played Catan, at The Watering Hole, Jhamsikhel.',
-    image: `${SITE_URL}/watering-hole-may-2026-thumb.webp`,
+    image: `${SITE_URL}/og/game-night-watering-hole-may-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-06-21', changefreq: 'monthly', priority: 0.7 },
   },
@@ -420,7 +442,7 @@ export const PAGES: PageMeta[] = [
     title: 'Hidden Gem in Thamel · Five10, Apr 2026 | Tumlet',
     description:
       'Matcha, momo, and a Tumlet-style Beast Games tournament at Five10 Thamel. A recap of the most intense Bluff Momo final we have seen, April 1, 2026.',
-    image: `${SITE_URL}/five10-april-2026-thumb.png`,
+    image: `${SITE_URL}/og/game-night-five10-april-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-06-21', changefreq: 'monthly', priority: 0.7 },
   },
@@ -429,11 +451,42 @@ export const PAGES: PageMeta[] = [
     title: 'Coffee and Chaos · Better Coffee, Feb 2026 | Tumlet',
     description:
       "Game night at a coffee shop? At Better Coffee Sanepa it worked: Skull, Codenames, CATAN and our first Beast-style tournament on Valentine's Day.",
-    image: `${SITE_URL}/bettercoffee-february-2026-thumb.png`,
+    image: `${SITE_URL}/og/game-night-bettercoffee-february-2026.jpg`,
     type: 'article',
     sitemap: { lastmod: '2026-06-21', changefreq: 'monthly', priority: 0.7 },
   },
 ];
+
+const NIGHT_PUBLISHED = new Map(pastNights.map((n) => [normalizePath(n.href), n.publishedAt]));
+
+// Fill in the structured data a page doesn't set itself: Article (with dates)
+// for recaps and guides, and the Organization everywhere else.
+function withDefaults(meta: PageMeta): PageMeta {
+  if (meta.type === 'article') {
+    const nightDate = NIGHT_PUBLISHED.get(meta.path);
+    const published = meta.publishedTime ?? nightDate;
+    if (!published) throw new Error(`${meta.path} is an article with no publish date.`);
+    const lastmod = meta.sitemap?.lastmod ?? published;
+    const modified = lastmod > published ? lastmod : published;
+    return {
+      ...meta,
+      publishedTime: published,
+      modifiedTime: modified,
+      jsonLd: meta.jsonLd ?? articleJsonLd({
+        path: meta.path,
+        headline: meta.title.replace(/ \| Tumlet$/, ''),
+        description: meta.description,
+        image: meta.image ?? DEFAULT_IMAGE,
+        author: nightDate ? 'Yashant' : undefined, // the byline shown on /blog
+        published,
+        modified,
+      }),
+    };
+  }
+  return meta.jsonLd ? meta : { ...meta, jsonLd: { '@context': 'https://schema.org', ...ORG } };
+}
+
+export const PAGES: PageMeta[] = PAGE_LIST.map(withDefaults);
 
 export const NOT_FOUND_META: PageMeta = {
   path: '/404',

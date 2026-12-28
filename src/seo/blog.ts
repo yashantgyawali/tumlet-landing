@@ -1,5 +1,5 @@
 import type { BlogPost } from '../blogs/types';
-import { DEFAULT_IMAGE, SITE_URL, canonicalUrl, type PageMeta } from './head';
+import { DEFAULT_IMAGE, SITE_URL, articleJsonLd, type PageMeta } from './head';
 
 const MAX_TITLE = 60;
 
@@ -14,7 +14,8 @@ export function blogPostMeta(post: BlogPost): PageMeta {
   const suffixed = `${post.title} | Tumlet Blog`;
   const title = post.seoTitle ?? (suffixed.length <= MAX_TITLE ? suffixed : post.title);
   const description = post.seoDescription ?? post.excerpt;
-  const image = post.coverImage ? `${SITE_URL}${post.coverImage}` : DEFAULT_IMAGE;
+  const preview = post.ogImage ?? post.coverImage;
+  const image = preview ? `${SITE_URL}${preview}` : DEFAULT_IMAGE;
   const modified = post.updatedAt ?? post.publishedAt;
 
   return {
@@ -24,24 +25,18 @@ export function blogPostMeta(post: BlogPost): PageMeta {
     image,
     type: 'article',
     publishedTime: post.publishedAt,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
+    modifiedTime: modified,
+    jsonLd: articleJsonLd({
+      type: 'BlogPosting',
+      path,
       headline: post.title,
       description,
       image,
-      author: { '@type': 'Person', name: post.author },
-      datePublished: post.publishedAt,
-      dateModified: modified,
-      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl(path) },
-      url: canonicalUrl(path),
-      publisher: {
-        '@type': 'Organization',
-        name: 'Tumlet',
-        logo: { '@type': 'ImageObject', url: `${SITE_URL}/tumlet-logo.png` },
-      },
-      ...(post.tags?.length ? { keywords: post.tags.join(', ') } : {}),
-    },
+      author: post.author,
+      published: post.publishedAt,
+      modified,
+      keywords: post.tags?.join(', '),
+    }),
     sitemap: { lastmod: modified, changefreq: 'monthly', priority: 0.7 },
   };
 }

@@ -158,7 +158,7 @@ const KcalGameNight = () => {
         {/* ── Back bar ── */}
         <div style={{ padding: '22px 0 0' }}>
           <Link
-            to="/game-night"
+            to="/game-night/"
             className="gn-back"
             style={{
               fontFamily: "'Outfit', sans-serif",
@@ -348,7 +348,7 @@ const KcalGameNight = () => {
             People started coming in at 1:00 PM, and we sat them down with board games. First up was Knarr. Our favorite game master, Shaq from <a href={SHAQ_URL} {...ext} style={linkStyle}>Game Nights With Shaq</a>, explained the rules maybe four times, once for every new player who joined their table.
           </p>
           <p style={p}>
-            That's Not a Hat had people grabbing their heads and laughing out loud. The Secret Hitler table kept accusing and defending each other at the top of their lungs. Another table was all bluffs and challenges over <Link to="/bluff-momo-rules" style={linkStyle}>Bluff Momo</Link>. One group sat down on the floor mat and <Link to="/tundikhel" style={linkStyle}>raced to Tundikhel</Link>, and right outside, another loud group was singing (in the weirdest tones, of course) while playing Firiri.
+            That's Not a Hat had people grabbing their heads and laughing out loud. The Secret Hitler table kept accusing and defending each other at the top of their lungs. Another table was all bluffs and challenges over <Link to="/bluff-momo-rules/" style={linkStyle}>Bluff Momo</Link>. One group sat down on the floor mat and <Link to="/tundikhel/" style={linkStyle}>raced to Tundikhel</Link>, and right outside, another loud group was singing (in the weirdest tones, of course) while playing Firiri.
           </p>
           <p style={p}>
             Then there was Love Letter, Excalibur, Catan, Codenames, and a few more I honestly can't remember. Every game we own got played.
@@ -424,7 +424,7 @@ const KcalGameNight = () => {
 
           <h3 style={h3Style}>Game 4: Machha Machha Bhyaguta</h3>
           <p style={p}>
-            This one was Sarina's idea. We're a company that made a bluffing game, so we wanted some bluffing in the mix. We put a picture of a machha in one empty <Link to="/bluff-momo-rules" style={linkStyle}>Bluff Momo</Link> box and a bhyaguta in the other. Player 1 peeked inside one box and decided to keep it or switch. Then player 2 got the final say: keep the box in front of them, or switch.
+            This one was Sarina's idea. We're a company that made a bluffing game, so we wanted some bluffing in the mix. We put a picture of a machha in one empty <Link to="/bluff-momo-rules/" style={linkStyle}>Bluff Momo</Link> box and a bhyaguta in the other. Player 1 peeked inside one box and decided to keep it or switch. Then player 2 got the final say: keep the box in front of them, or switch.
           </p>
           <p style={p}>
             It was so intense. And it got us exactly the three players we needed for the finale.
@@ -627,7 +627,7 @@ const KcalGameNight = () => {
         {/* ── Footer link ── */}
         <div style={{ textAlign: 'center', marginTop: 44 }}>
           <Link
-            to="/game-night"
+            to="/game-night/"
             style={{
               fontFamily: "'Outfit', sans-serif",
               fontWeight: 700,

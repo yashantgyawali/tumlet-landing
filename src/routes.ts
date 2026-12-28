@@ -15,6 +15,7 @@ export interface AppRoute {
 
 export const ROUTES: AppRoute[] = [
   { path: '/', page: 'Index', load: () => import('./pages/Index') },
+  { path: '/bluff-momo', page: 'BluffMomoGame', load: () => import('./pages/BluffMomoGame') },
   { path: '/bluff-momo-rules', page: 'BluffMomo', load: () => import('./pages/BluffMomo') },
   { path: '/bluff-momo-manual', page: 'BluffMomoManual', load: () => import('./pages/BluffMomoManual') },
   // Unlisted: reachable by URL only, not linked anywhere, noindex and not in the sitemap
@@ -42,6 +43,7 @@ export const ROUTES: AppRoute[] = [
   { path: '/game-night/surface-october-2026', page: 'SurfaceGameNight', load: () => import('./pages/SurfaceGameNight') },
   { path: '/game-night/the-lab-november-2026', page: 'TheLabGameNight', load: () => import('./pages/TheLabGameNight') },
   { path: '/game-night/highcamp-december-2026', page: 'HighcampGameNight', load: () => import('./pages/HighcampGameNight') },
+  { path: '/game-night/ugly-christmas-december-2026', page: 'UglyChristmasGameNight', load: () => import('./pages/UglyChristmasGameNight') },
   { path: '/game-night/kcal-november-2026', page: 'KcalGameNight', load: () => import('./pages/KcalGameNight') },
   // Keep the catch-all last.
   { path: '*', page: 'NotFound', load: () => import('./pages/NotFound') },

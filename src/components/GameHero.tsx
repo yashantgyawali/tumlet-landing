@@ -11,6 +11,10 @@ interface GameMetaItem {
 
 interface GameHeroProps {
   backgroundClass: string;
+  /** Used for image alt text. */
+  gameName: string;
+  /** The game's own page. The logo links to it. */
+  gameHref?: string;
   logoSrc: string;
   logoWidth?: number;
   logoHeight?: number;
@@ -37,6 +41,8 @@ interface GameHeroProps {
 
 const GameHero: React.FC<GameHeroProps> = ({
   backgroundClass,
+  gameName,
+  gameHref,
   logoSrc,
   logoWidth,
   logoHeight,
@@ -60,18 +66,20 @@ const GameHero: React.FC<GameHeroProps> = ({
   const isExternalLink = ctaLink.startsWith('http');
   const youtubeId = youtubeEmbedUrl?.match(/youtube\.com\/embed\/([\w-]{11})/)?.[1];
 
+  const logo = <img className="w-[224px]" src={logoSrc} alt={gameName} width={logoWidth} height={logoHeight} />;
+
   return (
     <div className="w-full">
       <div className={`flex flex-col items-center gap-12 p-6 sm:p-12 md:p-24 rounded-2xl border-0 sm:border-4 ${backgroundClass}`}>
       
-        <img className="w-[224px]" src={logoSrc} alt="Game Logo" width={logoWidth} height={logoHeight} />
-        <img className={imageClass} src={imageSrc} alt="Game Cards" width={imageWidth} height={imageHeight} />
+        {gameHref ? <Link to={gameHref}>{logo}</Link> : logo}
+        <img className={imageClass} src={imageSrc} alt={`${gameName} characters`} width={imageWidth} height={imageHeight} />
 
         {metaItems.length > 0 && (
           <div className="flex flex-wrap justify-center gap-6 sm:gap-12 -mt-12">
             {metaItems.map((item, index) => (
               <div key={index} className="flex flex-col sm:flex-row items-center gap-2">
-                <img className="w-8 sm:w-auto" src={item.icon} alt="Icon" width={51} height={50} />
+                <img className="w-8 sm:w-auto" src={item.icon} alt="" width={51} height={50} />
                 <span className="text-base">{item.text}</span>
               </div>
             ))}
@@ -95,14 +103,14 @@ const GameHero: React.FC<GameHeroProps> = ({
           {isExternalLink ? (
             <a href={ctaLink} target="_blank" rel="noopener noreferrer">
               <Button className={`cta-button ${ctaColorClass}`}>
-                <img className="icon" src={ctaIcon} alt="Icon" /> 
+                <img className="icon" src={ctaIcon} alt="" /> 
                 {ctaText}
               </Button>
             </a>
           ) : (
             <Link to={ctaLink}>
               <button className={`cta-button ${ctaColorClass}`}>
-                <img className="icon" src={ctaIcon} alt="Icon" /> 
+                <img className="icon" src={ctaIcon} alt="" /> 
                 {ctaText}
               </button>
             </Link>

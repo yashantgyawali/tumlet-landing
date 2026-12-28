@@ -12,6 +12,53 @@ export const DEFAULT_IMAGE = `${SITE_URL}/unfurl.png`;
 
 export type JsonLd = Record<string, unknown>;
 
+/** The company, as structured data. Used on every page, so search engines see one complete Organization. */
+export const ORGANIZATION = {
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  description: 'Nepali board game company spreading playfulness across Nepal',
+  url: `${SITE_URL}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE_URL}/tumlet-logo.png`, width: 967, height: 266 },
+  email: 'tumletgames@gmail.com',
+  sameAs: [
+    'https://www.instagram.com/tumlet.boardgames/',
+    'https://www.youtube.com/@tumlet.boardgames',
+  ],
+  foundingDate: '2022',
+  foundingLocation: { '@type': 'Place', name: 'Kathmandu, Nepal' },
+} as const;
+
+/** Article structured data, for blog posts, game night recaps and how-to-play guides. */
+export function articleJsonLd(a: {
+  type?: 'Article' | 'BlogPosting';
+  path: string;
+  headline: string;
+  description: string;
+  image: string;
+  /** A person's name. Left out, the article is credited to Tumlet. */
+  author?: string;
+  published: string;
+  modified: string;
+  keywords?: string;
+}): JsonLd {
+  const url = canonicalUrl(a.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': a.type ?? 'Article',
+    headline: a.headline,
+    description: a.description,
+    image: a.image,
+    author: a.author ? { '@type': 'Person', name: a.author, url: canonicalUrl('/about') } : ORGANIZATION,
+    datePublished: a.published,
+    dateModified: a.modified,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    url,
+    publisher: ORGANIZATION,
+    ...(a.keywords ? { keywords: a.keywords } : {}),
+  };
+}
+
 export interface PageMeta {
   /** Route path without a trailing slash, e.g. "/about" ("/" for the homepage). */
   path: string;
@@ -29,6 +76,8 @@ export interface PageMeta {
   canonical?: boolean;
   /** ISO date, for articles. */
   publishedTime?: string;
+  /** ISO date of the last meaningful edit, for articles. */
+  modifiedTime?: string;
   jsonLd?: JsonLd | JsonLd[];
   /** For pages that sell a product: adds the price and stock tags link previews read. */
   product?: { priceNpr: number; availability: 'in stock' | 'out of stock' };
@@ -71,6 +120,7 @@ const MANAGED_KEYS = [
   'og:url',
   'og:image',
   'article:published_time',
+  'article:modified_time',
   'product:price:amount',
   'product:price:currency',
   'product:availability',
@@ -132,6 +182,13 @@ export function headTags(meta: PageMeta): HeadTag[] {
       key: 'article:published_time',
       tag: 'meta',
       attrs: { property: 'article:published_time', content: meta.publishedTime },
+    });
+  }
+  if (meta.modifiedTime) {
+    tags.push({
+      key: 'article:modified_time',
+      tag: 'meta',
+      attrs: { property: 'article:modified_time', content: meta.modifiedTime },
     });
   }
   if (meta.product) {

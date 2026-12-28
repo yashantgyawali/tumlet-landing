@@ -72,7 +72,7 @@ const TheLabGameNight = () => {
         {/* ── Back bar ── */}
         <div style={{ padding: '22px 0 0' }}>
           <Link
-            to="/game-night"
+            to="/game-night/"
             className="gn-back"
             style={{
               fontFamily: "'Outfit', sans-serif",
@@ -296,7 +296,7 @@ const TheLabGameNight = () => {
             ))}
           </div>
           <p style={{ marginBottom: 20 }}>
-            New to <Link to="/bluff-momo-rules" style={linkStyle}>Bluff Momo</Link> or <Link to="/tundikhel" style={linkStyle}>Race to Tundikhel</Link>? Both are ours, and the rules are up on the site.
+            New to <Link to="/bluff-momo-rules/" style={linkStyle}>Bluff Momo</Link> or <Link to="/tundikhel/" style={linkStyle}>Race to Tundikhel</Link>? Both are ours, and the rules are up on the site.
           </p>
 
           <h2 style={h2Style}>We brought back Poker Momo</h2>
@@ -459,7 +459,7 @@ const TheLabGameNight = () => {
         {/* ── Footer link ── */}
         <div style={{ textAlign: 'center', marginTop: 44 }}>
           <Link
-            to="/game-night"
+            to="/game-night/"
             style={{
               fontFamily: "'Outfit', sans-serif",
               fontWeight: 700,
