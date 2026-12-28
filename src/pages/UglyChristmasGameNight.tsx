@@ -378,44 +378,16 @@ const UglyChristmasGameNight = () => (
 
       <div className="ux-body">
         <p className="ux-lead">
-          On Christmas Day we threw a game night with an ugly sweater contest and a Secret Santa. The twist: if you liked someone else’s gift, you could steal it.
+          We’d wanted to do a game night with <a href={BOARD_GAME_NEPAL_URL} {...ext}>Board Game Nepal</a> and <a href={ig('gamenightswithshaq')} {...ext}>Game Nights with Shaq</a> for a while. So when Ujjwal asked if we’d throw an ugly sweater Christmas party with him, we were in.
         </p>
         <p>
-          The idea came from Ujjwal at <a href={BOARD_GAME_NEPAL_URL} {...ext}>Board Game Nepal</a>, who wanted to do an ugly sweater party. We planned the rest with him and Shakil from <a href={ig('gamenightswithshaq')} {...ext}>Game Nights with Shaq</a>, and hosted it at <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>.
+          We did want it to be a little different, though. December is full of parties where you bring a gift, swap it and go home. We wanted the whole night to be a game, and we wanted to treat our community to something really nice.
         </p>
         <p>
-          We hung a Santa hat from a string in the courtyard, just above head height. People spent the evening jumping up to get their head in it and taking photos underneath.
-        </p>
-      </div>
-
-      <Strip
-        items={[
-          { clip: 'hat-friends', alt: 'Two friends jumping under a hanging Santa hat, then hugging' },
-          { clip: 'hat-lights', alt: 'A guest in a sweater covered in green tinsel and lights posing under the Santa hat' },
-          { photo: 'tree-sweater', alt: 'Two guests under the Santa hat, one with a whole Christmas tree built into a sweater' },
-        ]}
-        caption="Guests with the hanging Santa hat."
-      />
-
-      <div className="ux-body">
-        <h2>Bring nothing. Trust no one.</h2>
-        <p>
-          You didn’t have to bring a gift. We had a whole floor of them, worth more than Rs 85,000, and everyone was going home with one. The only question was which one, and whether you’d still be holding it five minutes later.
+          So here was the twist. You didn’t have to bring a gift, and you were guaranteed to leave with one. Brands gave every gift in our Secret Santa, more than Rs 85,000 worth. But if you wanted a better shot at the good ones, you had to play for power ups.
         </p>
         <p>
-          That’s where the power ups came in. You earned them all night by winning games and mingling.
-        </p>
-      </div>
-
-      <div className="ux-powers">
-        {powerCards.map(c => (
-          <img key={c.file} src={`${DIR}/art/${c.file}.webp`} alt={c.alt} width={697} height={1030} loading="lazy" />
-        ))}
-      </div>
-
-      <div className="ux-body">
-        <p style={{ marginTop: 36 }}>
-          And then there was the Grinch. It let you swap the gifts of two other people. Not yours. You gained nothing. You just wanted to watch.
+          On Christmas Day, the three of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>.
         </p>
       </div>
 
@@ -446,6 +418,58 @@ const UglyChristmasGameNight = () => (
         ]}
         caption="Three paying guests’ worth of jar cakes. One cat, no ticket."
       />
+
+      <div className="ux-body">
+        <p>
+          We also hung a Santa hat from a string in the courtyard, just above head height. People spent the evening jumping up to get their head in it and taking photos underneath.
+        </p>
+      </div>
+
+      <Strip
+        items={[
+          { clip: 'hat-friends', alt: 'Two friends jumping under a hanging Santa hat, then hugging' },
+          { clip: 'hat-lights', alt: 'A guest in a sweater covered in green tinsel and lights posing under the Santa hat' },
+          { photo: 'tree-sweater', alt: 'Two guests under the Santa hat, one with a whole Christmas tree built into a sweater' },
+        ]}
+        caption="Guests with the hanging Santa hat."
+      />
+
+      <div className="ux-body">
+        <p>
+          And the sweaters. People really went for it. We judged them later in the night, but this is the lineup we were up against.
+        </p>
+      </div>
+
+
+      <section className="ux-sweaters">
+        <h3>The lineup</h3>
+        <ul>
+          {sweaters.map((alt, i) => (
+            <li key={alt}>
+              <img src={`${DIR}/sweaters/${String(i + 1).padStart(2, '0')}.webp`} alt={alt} width={480} height={640} loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="ux-body">
+        <h2>Four Grinches with pockets full of power ups</h2>
+        <p>
+          All through the warm-up, the four of us hosting played Grinch. We walked around, picked people at random, made them play a quick game against us, and handed out power cards.
+        </p>
+      </div>
+
+      <div className="ux-powers">
+        {powerCards.map(c => (
+          <img key={c.file} src={`${DIR}/art/${c.file}.webp`} alt={c.alt} width={697} height={1030} loading="lazy" />
+        ))}
+      </div>
+
+      <div className="ux-body">
+        <p style={{ marginTop: 36 }}>
+          And then there was the Grinch card. It let you swap the gifts of two other people. Not yours. You gained nothing. You just wanted to watch.
+        </p>
+      </div>
 
       <div className="ux-body">
         <h2>Then we made them compete</h2>
@@ -502,16 +526,6 @@ const UglyChristmasGameNight = () => (
         caption="Left: a champion, fully lit. Right: also trying very hard."
       />
 
-      <section className="ux-sweaters">
-        <h3>The competition</h3>
-        <ul>
-          {sweaters.map((alt, i) => (
-            <li key={alt}>
-              <img src={`${DIR}/sweaters/${String(i + 1).padStart(2, '0')}.webp`} alt={alt} width={480} height={640} loading="lazy" />
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <div className="ux-body">
         <h2>And then, crime</h2>
