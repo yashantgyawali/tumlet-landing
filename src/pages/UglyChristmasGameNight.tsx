@@ -378,13 +378,13 @@ const UglyChristmasGameNight = () => (
 
       <div className="ux-body">
         <p className="ux-lead">
-          Every company in the world does Secret Santa. You pick a name, you panic-buy a mug, everyone claps. We make board games, so we let people steal the mug.
+          On Christmas Day we threw a game night with an ugly sweater contest and a Secret Santa. The twist: if you liked someone else’s gift, you could steal it.
         </p>
         <p>
-          It started with Ujjwal from <a href={BOARD_GAME_NEPAL_URL} {...ext}>Board Game Nepal</a> throwing out two words: “ugly sweater”. We kept bouncing ideas off it with him and Shakil from <a href={ig('gamenightswithshaq')} {...ext}>Game Nights with Shaq</a>, and nobody in the room was responsible enough to stop us. So on Christmas Day we took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>.
+          The idea came from Ujjwal at <a href={BOARD_GAME_NEPAL_URL} {...ext}>Board Game Nepal</a>, who wanted to do an ugly sweater party. We planned the rest with him and Shakil from <a href={ig('gamenightswithshaq')} {...ext}>Game Nights with Shaq</a>, and hosted it at <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>.
         </p>
         <p>
-          We also hung one Santa hat in the courtyard. Nobody could walk past it like a normal person.
+          We hung a Santa hat from a string in the courtyard, just above head height. People spent the evening jumping up to get their head in it and taking photos underneath.
         </p>
       </div>
 
@@ -394,7 +394,7 @@ const UglyChristmasGameNight = () => (
           { clip: 'hat-lights', alt: 'A guest in a sweater covered in green tinsel and lights posing under the Santa hat' },
           { photo: 'tree-sweater', alt: 'Two guests under the Santa hat, one with a whole Christmas tree built into a sweater' },
         ]}
-        caption="The hat, and the people it did this to."
+        caption="Guests with the hanging Santa hat."
       />
 
       <div className="ux-body">
