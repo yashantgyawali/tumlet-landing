@@ -45,6 +45,8 @@ const CHARGER_SCALE = 0.8;
 const STAR_SCALE = CHARGER_SCALE * 0.92;
 const ISO_KY = 0.5;      // vertical squash that tilts each piece back in 3D
 const ISO_THICK = 12;    // card thickness in 3D
+// The pieces take 900ms to press together; "Snap!" pops as they land.
+const SNAP_LAND = '850ms';
 
 // Where each scene sits on the stage. The same animation is laid out for a
 // tall 9:16 stage (phones and story video) and a wide 16:9 stage.
@@ -502,8 +504,8 @@ export default function ChargerDialSetup({ onDone, doneLabel = 'Done', story = f
           {/* "Snap!" burst */}
           {step === 2 && snapped && (
             <g pointerEvents="none" style={{ transform: `translate(${ISO_X}px, ${ISO_SNAP_Y}px)` }}>
-              <circle r={70} fill="none" stroke={YELLOW} strokeWidth={8} className="dial-burst" />
-              <text y={snapTextY} textAnchor="middle" fontSize={68} fontWeight={800} fill={GREEN} className="dial-pop" style={{ fontFamily: "'Baloo 2', sans-serif" }}>
+              <circle r={70} fill="none" stroke={YELLOW} strokeWidth={8} className="dial-burst" style={{ animationDelay: SNAP_LAND, animationFillMode: 'both' }} />
+              <text y={snapTextY} textAnchor="middle" fontSize={68} fontWeight={800} fill={GREEN} className="dial-pop" style={{ fontFamily: "'Baloo 2', sans-serif", animationDelay: SNAP_LAND, animationFillMode: 'both' }}>
                 Snap!
               </text>
             </g>

@@ -117,12 +117,12 @@ const Footer: React.FC = () => {
                 padding: '10px 20px',
                 borderRadius: 10,
                 boxShadow: '4px 4px 0 #F3B952',
-                transform: 'rotate(-0.88deg)',
+                transform: 'none',
                 textDecoration: 'none',
                 transition: 'transform 0.2s',
               }}
-              onMouseEnter={e => (e.currentTarget.style.transform = 'rotate(-0.88deg) translate(-2px,-2px)')}
-              onMouseLeave={e => (e.currentTarget.style.transform = 'rotate(-0.88deg)')}
+              onMouseEnter={e => (e.currentTarget.style.transform = 'translate(-2px,-2px)')}
+              onMouseLeave={e => (e.currentTarget.style.transform = 'none')}
             >
               Say Heyyyyyyyy! →
             </a>

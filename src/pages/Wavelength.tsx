@@ -131,7 +131,7 @@ const Wavelength: React.FC = () => {
           .needle-spin { transform-box: fill-box; transform-origin: bottom center; animation: wl-settle 2.4s cubic-bezier(.2,.9,.2,1) 0.3s both; }
         }
         .wl-btn { transition: transform 0.2s ease, box-shadow 0.15s ease; }
-        .wl-btn:hover { transform: rotate(-0.88deg) translate(-4px, -4px) !important; }
+        .wl-btn:hover { transform: translate(-4px, -4px) !important; }
         .wl-clue-bubble::after {
           content: ""; position: absolute; bottom: -11px; left: 26px;
           border-left: 11px solid transparent; border-right: 0 solid transparent;
@@ -189,7 +189,7 @@ const Wavelength: React.FC = () => {
                 fontSize: '1.1rem',
                 background: ACCENT,
                 boxShadow: `8px 8px 0px ${YELLOW}`,
-                transform: 'rotate(-0.88deg)',
+                transform: 'none',
               }}
             >
               Play Wavelength free →
@@ -389,7 +389,6 @@ const Wavelength: React.FC = () => {
               background: YELLOW,
               border: `3px solid ${INK}`,
               boxShadow: `12px 12px 0 ${INK}`,
-              transform: 'rotate(-0.5deg)',
             }}
           >
             <div
@@ -417,7 +416,7 @@ const Wavelength: React.FC = () => {
                 fontSize: '1.1rem',
                 background: INK,
                 boxShadow: `8px 8px 0px ${ACCENT}`,
-                transform: 'rotate(-0.88deg)',
+                transform: 'none',
               }}
             >
               Play Wavelength free →

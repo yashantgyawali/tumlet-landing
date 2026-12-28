@@ -59,10 +59,10 @@ const Bichitra = () => {
                 fontSize: '1.1rem',
                 background: '#F16147',
                 boxShadow: '8px 8px 0px #F3B952',
-                transform: 'rotate(-0.88deg)',
+                transform: 'none',
               }}
-              onMouseEnter={e => (e.currentTarget.style.transform = 'rotate(-0.88deg) translate(-4px,-4px)')}
-              onMouseLeave={e => (e.currentTarget.style.transform = 'rotate(-0.88deg)')}
+              onMouseEnter={e => (e.currentTarget.style.transform = 'translate(-4px,-4px)')}
+              onMouseLeave={e => (e.currentTarget.style.transform = 'none')}
             >
               Play Bichitra free →
             </a>
@@ -175,7 +175,7 @@ const Bichitra = () => {
         {/* ── CTA CARD ── */}
         <section className="max-w-[760px] mx-auto mb-24 px-6">
           <div
-            style={{ background: '#F3B952', border: '3px solid #130D01', boxShadow: '12px 12px 0 #130D01', transform: 'rotate(-0.5deg)' }}
+            style={{ background: '#F3B952', border: '3px solid #130D01', boxShadow: '12px 12px 0 #130D01' }}
             className="text-center px-8 py-14 rounded-[20px]"
           >
             <div
@@ -203,10 +203,10 @@ const Bichitra = () => {
                 fontSize: '1.1rem',
                 background: '#130D01',
                 boxShadow: '8px 8px 0px #F16147',
-                transform: 'rotate(-0.88deg)',
+                transform: 'none',
               }}
-              onMouseEnter={e => (e.currentTarget.style.transform = 'rotate(-0.88deg) translate(-4px,-4px)')}
-              onMouseLeave={e => (e.currentTarget.style.transform = 'rotate(-0.88deg)')}
+              onMouseEnter={e => (e.currentTarget.style.transform = 'translate(-4px,-4px)')}
+              onMouseLeave={e => (e.currentTarget.style.transform = 'none')}
             >
               Play Bichitra free →
             </a>

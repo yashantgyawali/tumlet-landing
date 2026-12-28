@@ -268,7 +268,7 @@ const CorporateGameNight = () => {
               borderRadius: 12,
               border: 'none',
               boxShadow: '8px 8px 0 #F3B952',
-              transform: ctaHovered ? 'rotate(-0.88deg) translate(-3px,-3px)' : 'rotate(-0.88deg)',
+              transform: ctaHovered ? 'translate(-3px,-3px)' : 'none',
               cursor: 'pointer',
               transition: 'all 0.2s',
             }}
@@ -598,7 +598,6 @@ const CorporateGameNight = () => {
             background: '#F3B952',
             border: '3px solid #130D01',
             boxShadow: '12px 12px 0 #130D01',
-            transform: 'rotate(-0.5deg)',
             borderRadius: 20,
             textAlign: 'center',
             padding: '48px 32px',
@@ -648,7 +647,7 @@ const CorporateGameNight = () => {
                 borderRadius: 12,
                 border: 'none',
                 boxShadow: '8px 8px 0 #F16147',
-                transform: ctaBottomHovered ? 'rotate(-0.88deg) translateY(-4px)' : 'rotate(-0.88deg)',
+                transform: ctaBottomHovered ? 'translateY(-4px)' : 'none',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
               }}

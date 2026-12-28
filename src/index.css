@@ -109,7 +109,7 @@
 
 @layer components {
   .nav-button {
-    @apply font-baloo  bg-[#F16147] flex -rotate-[0.88deg] px-16 py-4 justify-center bg-[#F16147] items-center gap-3 cursor-pointer rounded-xl border border-tumlet-yellow shadow-[8px_8px_0px_0px_#F3B952] transition-all duration-300;
+    @apply font-baloo  bg-[#F16147] flex px-16 py-4 justify-center bg-[#F16147] items-center gap-3 cursor-pointer rounded-xl border border-tumlet-yellow shadow-[8px_8px_0px_0px_#F3B952] transition-all duration-300;
   }
   
   .nav-button:hover {
@@ -121,7 +121,7 @@
   }
 
   .cta-button {
-    @apply text-white font-baloo flex -rotate-[0.88deg] px-16 py-4 justify-center items-center gap-3 rounded-xl cursor-pointer transition-all duration-200;
+    @apply text-white font-baloo flex px-16 py-4 justify-center items-center gap-3 rounded-xl cursor-pointer transition-all duration-200;
   }
   
   .cta-button:hover {
