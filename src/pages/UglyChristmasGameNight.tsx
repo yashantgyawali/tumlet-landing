@@ -198,6 +198,8 @@ const css = `
   .ux-body h2 { font-size: clamp(30px, 4.4vw, 44px); color: #130D01; margin: 72px 0 18px; }
   .ux-body p { margin: 0 0 20px; }
   .ux-body a { color: #B9261F; text-decoration: underline; }
+  .ux-body .ux-time + h2 { margin-top: 12px; }
+  .ux-time { display: block; width: fit-content; margin: 72px 0 0; padding: 4px 14px; border-radius: 999px; background: #130D01; color: #FBF4E9; font: 700 14px 'Outfit', sans-serif; letter-spacing: .02em; }
   .ux-lead { font-size: 23px; line-height: 1.5; font-weight: 600; color: #130D01; padding-top: 56px; }
 
   .ux-strip-wrap { max-width: 1000px; margin: 40px auto 48px; padding: 0 24px; }
@@ -387,7 +389,7 @@ const UglyChristmasGameNight = () => (
           So here was the twist. You didn’t have to bring a gift, and you were guaranteed to leave with one. Brands gave every gift in our Secret Santa, more than Rs 85,000 worth. But if you wanted a better shot at the good ones, you had to play for power ups.
         </p>
         <p>
-          On Christmas Day, the three of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>.
+          On Christmas Day, the three of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>. The night ran in three parts: a warm-up from 5:30 to 7, team games from 7 to 9, and from 9 to 10, the sweater winner and the Secret Santa.
         </p>
       </div>
 
@@ -401,6 +403,7 @@ const UglyChristmasGameNight = () => (
       />
 
       <div className="ux-body">
+        <span className="ux-time">5:30 to 7 PM</span>
         <h2>First, the warm-up</h2>
         <p>
           From 5:30 to 7 we brought out every board game we own. One big group was lying to each other in Excalibur, another was lying to each other in Secret Hitler, and a third was playing <Link to="/tundikhel/">Race to Tundikhel</Link>, which we loved seeing.
@@ -436,7 +439,7 @@ const UglyChristmasGameNight = () => (
 
       <div className="ux-body">
         <p>
-          And the sweaters. People really went for it. We judged them later in the night, but this is the lineup we were up against.
+          And the sweaters. People really went for it. We announced the winner at 9, but this is the lineup we were up against.
         </p>
       </div>
 
@@ -472,6 +475,7 @@ const UglyChristmasGameNight = () => (
       </div>
 
       <div className="ux-body">
+        <span className="ux-time">7 to 9 PM</span>
         <h2>Then we made them compete</h2>
         <p>
           At 7 we asked everyone to form teams of 6. We got 8 teams, a few of them with 7 people, because apparently we make games and can’t count. Four Christmas games, all invented or mangled for the night.
@@ -512,9 +516,10 @@ const UglyChristmasGameNight = () => (
       />
 
       <div className="ux-body">
+        <span className="ux-time">9 to 10 PM</span>
         <h2>The ugliest sweater in Sanepa</h2>
         <p>
-          Right before Secret Santa, we judged the sweaters. Avipsha Pokhrel showed up in one covered in lights, with a switch on the sleeve to turn the whole thing on and off like a Christmas tree. It won by a single vote, and took home some power ups for it.
+          At 9, right before Secret Santa, we announced the sweater winner. Avipsha Pokhrel showed up in one covered in lights, with a switch on the sleeve to turn the whole thing on and off like a Christmas tree. It won by a single vote, and took home some power ups for it.
         </p>
       </div>
 
