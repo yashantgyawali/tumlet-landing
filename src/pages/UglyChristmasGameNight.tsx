@@ -540,7 +540,7 @@ const UglyChristmasGameNight = () => (
           Now the part everyone was waiting for. People could finally use their power ups, so you could unwrap something you loved and lose it a minute later. The Monopoly Friends Edition got stolen so many times that it became the joke of the night.
         </p>
         <p>
-          Our own Race to Tundikhel was in there too, and nobody stole it. Not even once lol. I’m telling myself that whoever got it was holding on really tight.
+          Our own Race to Tundikhel was in there too, and nobody stole it. Not even once lol.
         </p>
       </div>
 
