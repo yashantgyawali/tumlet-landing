@@ -554,7 +554,7 @@ const UglyChristmasGameNight = () => (
         <div>
           <h2>The Santas who paid for the chaos</h2>
           <p className="ux-santas-intro">
-            Every person walked away with gifts worth far more than their Rs 1,000 ticket. These brands helped make that happen. Go say hi, follow them, buy their things.
+            Nobody went home without a gift, and these brands helped make that happen. Go say hi, follow them, buy their things.
           </p>
           <ul className="ux-cards">
             {santas.map(s => <SantaCard key={s.name} santa={s} />)}
