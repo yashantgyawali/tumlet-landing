@@ -414,7 +414,6 @@ const UglyChristmasGameNight = () => (
         items={[
           { photo: 'cocomi-trio', alt: 'Three friends in Christmas sweaters holding Cocomi jar cakes' },
           { photo: 'cat', alt: 'A tabby cat standing on the table, sniffing around an open game box' },
-          { photo: 'cat-selfie', alt: 'A blurry close-up of the cat’s face pushing into the camera' },
         ]}
         caption="Three paying guests’ worth of jar cakes. One cat, no ticket."
       />
