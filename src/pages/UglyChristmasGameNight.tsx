@@ -260,7 +260,7 @@ const css = `
   .ux-all-grid img { width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; border: 3px solid #130D01; border-radius: 12px; background: #E9DFCE; }
   .ux-all-grid .ux-wide { grid-column: span 2; aspect-ratio: auto; height: 0; min-height: 100%; }
 
-  .ux-cta { position: relative; background: #E0352F; color: #FBF4E9; border: 3px solid #130D01; border-radius: 22px; max-width: 972px; margin: 72px auto 0; padding: 52px 28px; text-align: center; }
+  .ux-cta { position: relative; background: #F16147; color: #FBF4E9; border: 3px solid #130D01; border-radius: 22px; max-width: 972px; margin: 72px auto 0; padding: 52px 28px; text-align: center; }
   .ux-cta h2 { font-size: clamp(28px, 4vw, 42px); }
   .ux-cta p { font-size: 18px; margin: 12px 0 26px; }
   .ux-btn { cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 10px; background: #F3B952; color: #130D01 !important; font-weight: 700; font-size: 17px; padding: 14px 30px; border-radius: 12px; border: 2.5px solid #130D01; text-decoration: none; }
