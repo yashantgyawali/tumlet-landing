@@ -271,8 +271,7 @@ const GameNight = () => {
           </blockquote>
 
           <p style={{ fontSize: 19, lineHeight: 1.7, color: '#2a241a', marginBottom: 22 }}>
-            The point was never to sell tickets. We want to spread playfulness among Nepali young adults and build a community that shows up for each other. There's a small entry fee now, because it helps us look after our games and bring new ones to the table. If the fee is ever the only thing stopping you, DM us.{' '}
-            <em style={{ fontStyle: 'italic', color: '#F16147', fontWeight: 600 }}>खेल्न आउनुस् न!</em>
+            The point was never to sell tickets. We want to spread playfulness among Nepali young adults and build a community that shows up for each other. There's a small entry fee now, because it helps us look after our games and bring new ones to the table. If the fee is ever the only thing stopping you, DM us.
           </p>
 
           <p style={{ marginTop: 36, color: '#130D01', fontWeight: 700, fontSize: 20, marginBottom: 0 }}>
