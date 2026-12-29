@@ -69,7 +69,7 @@ const christmasGames: { num: string; title: string; body: string; media: Media }
   {
     num: '4',
     title: 'The memory tree',
-    body: 'This one was my favorite. A few hours before the event we built a Christmas tree out of glasses in four colors. Teams got 20 seconds to look at it, and then they had to rebuild it from memory. The photo is our answer key, if you want to try it yourself.',
+    body: 'This one was my favorite. A few hours before the event we built a Christmas tree out of glasses in four colors. Teams got 20 seconds to look at it, and then they had to rebuild it from memory. The photo is our answer key.',
     media: { photo: 'memory-tree', alt: 'A hand holding the printed answer key: a Christmas tree made of red, purple, green and clear circles' },
   },
 ];
