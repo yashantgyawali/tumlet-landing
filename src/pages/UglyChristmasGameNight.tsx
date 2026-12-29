@@ -454,7 +454,7 @@ const UglyChristmasGameNight = () => (
       <div className="ux-body">
         <h2>Ujjwal, Shakil, Sarina and I were the Grinches</h2>
         <p>
-          While everyone was playing, the four of us walked around as Grinches. We picked people at random and made them play a quick game against us to win power cards. These are the ones we handed out.
+          While everyone was playing, the four of us went around as Grinches. We walked up to people and gave them random games and dares to win power ups. These are the cards we handed out.
         </p>
       </div>
 
