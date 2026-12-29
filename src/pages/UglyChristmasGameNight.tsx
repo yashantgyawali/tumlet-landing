@@ -353,7 +353,7 @@ const UglyChristmasGameNight = () => (
       <header className="ux-hero">
         <Link to="/game-night/" className="ux-back">← All game nights</Link>
         <img className="ux-title" src={`${DIR}/art/title.webp`} alt="Ugly Game Night" width={1000} height={577} />
-        <h1>Ugly Sweaters, Stolen Gifts, and a Grinch Who Swapped Them All</h1>
+        <h1>Ugly Sweaters, Stolen Gifts, and a Grinch Who Swapped Gifts</h1>
         <p className="ux-byline">Yashant Gyawali · 26 December 2026 · 5 min read</p>
         <img className="ux-face ux-santa" src={`${DIR}/art/santa.webp`} alt="" />
         <img className="ux-face ux-grinch" src={`${DIR}/art/grinch.webp`} alt="" />
@@ -363,7 +363,7 @@ const UglyChristmasGameNight = () => (
         <span>Christmas Day, 2026</span>
         <span>Soh Sanepa</span>
         <span>Rs. 1,000 entry</span>
-        <span>Rs. 85,000+ in gifts</span>
+        <span>Rs. 1 lakh+ in gifts</span>
         <span>Sweaters: ugly</span>
       </div>
 
@@ -386,10 +386,10 @@ const UglyChristmasGameNight = () => (
           We did want it to be a little different, though. December is full of parties where you bring a gift, swap it and go home. We wanted the whole night to be a game, and we wanted to treat our community to something really nice.
         </p>
         <p>
-          So here was the twist. You didn’t have to bring a gift, and you were guaranteed to leave with one. Brands gave more than Rs 85,000 worth of gifts for our Secret Santa. That was half the pile, and we bought the other half. But if you wanted a better shot at the good ones, you had to play for power ups.
+          So here was the twist. You didn’t have to bring a gift, and you were guaranteed to leave with one. Brands gave more than Rs 85,000 worth of gifts for our Secret Santa. We bought the rest ourselves, which took the total past Rs 1 lakh. But if you wanted a better shot at the good ones, you had to play for power ups.
         </p>
         <p>
-          On Christmas Day, the three of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>. The night ran in three parts: a warm-up from 5:30 to 7, team games from 7 to 9, and from 9 to 10, the sweater winner and the Secret Santa.
+          On Christmas Day, the four of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>. The night ran in three parts: a warm-up from 5:30 to 7, team games from 7 to 9, and from 9 to 10, the sweater winner and the Secret Santa.
         </p>
       </div>
 
@@ -408,16 +408,12 @@ const UglyChristmasGameNight = () => (
         <p>
           From 5:30 to 7 we brought out every board game we own. One big group was lying to each other in Excalibur, another was lying to each other in Secret Hitler, and a third was playing <Link to="/tundikhel/">Race to Tundikhel</Link>, which we loved seeing.
         </p>
-        <p>
-          Cocomi’s jar cakes went around. And one guest who had definitely not paid the Rs 1,000 entry walked straight across the table.
-        </p>
       </div>
 
       <Strip
         items={[
           { photo: 'cocomi-trio', alt: 'Three friends in Christmas sweaters holding Cocomi jar cakes' },
           { photo: 'cat', alt: 'A tabby cat standing on the table, sniffing around an open game box' },
-          { photo: 'cat-selfie', alt: 'A blurry close-up of the cat’s face pushing into the camera' },
         ]}
         caption="Three paying guests’ worth of jar cakes. One cat, no ticket."
       />
@@ -554,7 +550,7 @@ const UglyChristmasGameNight = () => (
         <div>
           <h2>The Santas who paid for the chaos</h2>
           <p className="ux-santas-intro">
-            Every person walked away with gifts worth far more than their Rs 1,000 ticket. These brands helped make that happen. Go say hi, follow them, buy their things.
+            Nobody went home without a gift, and these brands helped make that happen. Go say hi, follow them, buy their things.
           </p>
           <ul className="ux-cards">
             {santas.map(s => <SantaCard key={s.name} santa={s} />)}
