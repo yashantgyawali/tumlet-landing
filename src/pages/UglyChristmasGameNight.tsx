@@ -505,7 +505,7 @@ const UglyChristmasGameNight = () => (
           Before we counted the scores, we called up one person from each team and made them an offer. They could trade away as many of their team’s points as possible to get the Peek card for themselves. That meant they could pick any gift from the list, and we’d tell them which box it was in.
         </p>
         <p>
-          One player got it by trading away his team’s points, right in front of them. And somehow, his team still won. He went home with the Mystery Rooms Nepal voucher for a group of 6, so I really hope he’s taking them along.
+          One player from Ka Gang traded away 40 of his team’s points, right in front of them. And somehow, they still won by one point. He went home with the Mystery Rooms Nepal voucher for a group of 6, so I really hope he’s taking them along.
         </p>
       </div>
 
