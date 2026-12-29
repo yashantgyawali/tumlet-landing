@@ -474,7 +474,13 @@ const UglyChristmasGameNight = () => (
         <span className="ux-time">7 to 9 PM</span>
         <h2>Then we made them compete</h2>
         <p>
-          At 7 we asked everyone to form teams of 6. We got 8 teams, a few of them with 7 people, because apparently we make games and can’t count. Four Christmas games, all invented or mangled for the night.
+          At 7 we asked everyone to form teams of 6. We got 8 teams, a few of them with 7 people, because apparently we make games and can’t count.
+        </p>
+        <p>
+          On the scoreboard: Ka Gang, Grinch, Oink Oink, Hunter Hunter, Bluff King, 6 In A Krillion, #openforwork, and J Rakhda Ni Huncha.
+        </p>
+        <p>
+          Four Christmas games, all invented or mangled for the night.
         </p>
       </div>
 
