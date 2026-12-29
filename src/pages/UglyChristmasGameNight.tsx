@@ -380,7 +380,7 @@ const UglyChristmasGameNight = () => (
 
       <div className="ux-body">
         <p className="ux-lead">
-          We’d wanted to do a game night with <a href={BOARD_GAME_NEPAL_URL} {...ext}>Board Game Nepal</a> and <a href={ig('gamenightswithshaq')} {...ext}>Game Nights with Shaq</a> for a while. So when Ujjwal asked if we’d throw an ugly sweater Christmas party with him, we were in.
+          Sarina and I had wanted to do a game night with <a href={BOARD_GAME_NEPAL_URL} {...ext}>Board Game Nepal</a> and <a href={ig('gamenightswithshaq')} {...ext}>Game Nights with Shaq</a> for a while. So when Ujjwal from Board Game Nepal asked if we’d throw an ugly sweater Christmas party with him, we were in.
         </p>
         <p>
           December is full of parties where you bring a gift, swap it and go home, so we wanted ours to be a little different. We wanted the whole night to feel like a game, and we wanted to treat our community to something really nice.
@@ -389,7 +389,7 @@ const UglyChristmasGameNight = () => (
           So nobody had to bring a gift, and everyone was guaranteed to go home with one. Brands gave us more than Rs 85,000 worth of gifts for the Secret Santa, and we bought the rest ourselves, which took the total past Rs 1 lakh. If you wanted a better shot at the good ones, you had to win power ups during the night.
         </p>
         <p>
-          On Christmas Day, the four of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>. The night ran in three parts: a warm-up from 5:30 to 7, team games from 7 to 9, and from 9 to 10, the sweater winner and the Secret Santa.
+          On Christmas Day, the four of us (Ujjwal, Shakil, Sarina and I) took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>. The night ran in three parts: a warm-up from 5:30 to 7, team games from 7 to 9, and from 9 to 10, the sweater winner and the Secret Santa.
         </p>
       </div>
 
@@ -406,7 +406,7 @@ const UglyChristmasGameNight = () => (
         <span className="ux-time">5:30 to 7 PM</span>
         <h2>First, the warm-up</h2>
         <p>
-          We started at 5:30 by bringing out every board game we own. One big group was playing Excalibur and another was playing Secret Hitler, so there was a lot of lying going on. A third group was playing our own <Link to="/tundikhel/">Race to Tundikhel</Link>, which we loved seeing.
+          We started at 5:30 by bringing out every board game we own. One big group was playing Excalibur and another was playing Secret Hitler, so there was a lot of lying going on. A third group was playing <Link to="/tundikhel/">Race to Tundikhel</Link>, the game Sarina and I made, and I loved seeing that.
         </p>
       </div>
 
@@ -452,9 +452,9 @@ const UglyChristmasGameNight = () => (
       </section>
 
       <div className="ux-body">
-        <h2>The four of us were the Grinches</h2>
+        <h2>Ujjwal, Shakil, Sarina and I were the Grinches</h2>
         <p>
-          While everyone was playing, the four of us hosting walked around as Grinches. We picked people at random and made them play a quick game against us to win power cards. These are the ones we handed out.
+          While everyone was playing, the four of us walked around as Grinches. We picked people at random and made them play a quick game against us to win power cards. These are the ones we handed out.
         </p>
       </div>
 
@@ -505,7 +505,7 @@ const UglyChristmasGameNight = () => (
           Before we counted the scores, we called up one person from each team and made them an offer. If they gave up their whole team’s score, they’d get the Peek card for themselves. That meant they could pick any gift from the list, and we’d tell them which box it was in.
         </p>
         <p>
-          One player took it, right in front of his team. And somehow, his team still won. He went home with the Mystery Rooms Nepal voucher for a group of 6, so I hope he’s at least taking them along.
+          One player took it, right in front of his team. And somehow, his team still won. He went home with the Mystery Rooms Nepal voucher for a group of 6, so I really hope he’s taking them along.
         </p>
       </div>
 
@@ -521,7 +521,7 @@ const UglyChristmasGameNight = () => (
         <span className="ux-time">9 to 10 PM</span>
         <h2>The ugliest sweater in Sanepa</h2>
         <p>
-          At 9, right before Secret Santa, we announced the sweater winner. Avipsha Pokhrel showed up in one covered in lights, with a switch on the sleeve to turn the whole thing on and off like a Christmas tree. It won by a single vote, and Avipsha got some power ups for it. We have to admit, we asked for ugly sweaters, but it was the creative ones that got the votes.
+          At 9, right before Secret Santa, we announced the sweater winner. Avipsha Pokhrel showed up in one covered in lights, with a switch on the sleeve to turn the whole thing on and off like a Christmas tree. It won by a single vote, and Avipsha got some power ups for it. I have to admit, we asked for ugly sweaters, but it was the creative ones that got the votes.
         </p>
       </div>
 
@@ -540,7 +540,7 @@ const UglyChristmasGameNight = () => (
           Now the part everyone was waiting for. People could finally use their power ups, so you could unwrap something you loved and lose it a minute later. The Monopoly Friends Edition got stolen so many times that it became the joke of the night.
         </p>
         <p>
-          We put our own Race to Tundikhel in there too, and nobody stole it. Not even once lol. We’re telling ourselves that whoever got it was holding on really tight.
+          Our own Race to Tundikhel was in there too, and nobody stole it. Not even once lol. I’m telling myself that whoever got it was holding on really tight.
         </p>
       </div>
 
@@ -556,7 +556,7 @@ const UglyChristmasGameNight = () => (
         <div>
           <h2>The brands who were our Santas</h2>
           <p className="ux-santas-intro">
-            Nobody went home without a gift, and these brands helped make that happen. We appreciate them so, so much. Please go follow them and buy their things.
+            Nobody went home without a gift, and these brands helped make that happen. Sarina and I appreciate them so, so much. Please go follow them and buy their things.
           </p>
           <ul className="ux-cards">
             {santas.map(s => <SantaCard key={s.name} santa={s} />)}
@@ -566,7 +566,7 @@ const UglyChristmasGameNight = () => (
 
       <div className="ux-body">
         <h2>Thank you, you ugly people</h2>
-        <p>We didn’t do this alone:</p>
+        <p>Sarina and I didn’t do this alone:</p>
         <ul className="ux-hosts">
           <li>
             <img className="ux-logo" src={`${DIR}/logos/board-game-nepal.webp`} alt="" loading="lazy" />
@@ -585,7 +585,7 @@ const UglyChristmasGameNight = () => (
           And thank you to every volunteer who kept the night running.
         </p>
         <p>
-          And to everyone who came, we know Rs 1,000 isn’t cheap. It covered hot chocolate, sweet treats and a guaranteed gift, and we worked really hard on the rest of the night to make it worth it. Thank you for trusting us with it, and for dressing up that badly.
+          And to everyone who came, I know Rs 1,000 isn’t cheap. It covered hot chocolate, sweet treats and a guaranteed gift, and we worked really hard on the rest of the night to make it worth it. Thank you for trusting us with it, and for dressing up that badly.
         </p>
         <p>Merry Christmas from Sarina and me. See you very soon.</p>
       </div>
