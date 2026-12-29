@@ -353,7 +353,7 @@ const UglyChristmasGameNight = () => (
       <header className="ux-hero">
         <Link to="/game-night/" className="ux-back">← All game nights</Link>
         <img className="ux-title" src={`${DIR}/art/title.webp`} alt="Ugly Game Night" width={1000} height={577} />
-        <h1>Ugly Sweaters, Stolen Gifts, and a Grinch Who Swapped Them All</h1>
+        <h1>Ugly Sweaters, Stolen Gifts, and a Grinch Who Swapped Gifts</h1>
         <p className="ux-byline">Yashant Gyawali · 26 December 2026 · 5 min read</p>
         <img className="ux-face ux-santa" src={`${DIR}/art/santa.webp`} alt="" />
         <img className="ux-face ux-grinch" src={`${DIR}/art/grinch.webp`} alt="" />
@@ -389,7 +389,7 @@ const UglyChristmasGameNight = () => (
           So here was the twist. You didn’t have to bring a gift, and you were guaranteed to leave with one. Brands gave more than Rs 85,000 worth of gifts for our Secret Santa. We bought the rest ourselves, which took the total past Rs 1 lakh. But if you wanted a better shot at the good ones, you had to play for power ups.
         </p>
         <p>
-          On Christmas Day, the three of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>. The night ran in three parts: a warm-up from 5:30 to 7, team games from 7 to 9, and from 9 to 10, the sweater winner and the Secret Santa.
+          On Christmas Day, the four of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>. The night ran in three parts: a warm-up from 5:30 to 7, team games from 7 to 9, and from 9 to 10, the sweater winner and the Secret Santa.
         </p>
       </div>
 

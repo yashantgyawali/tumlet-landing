@@ -19,7 +19,7 @@ export const pastNights: GameNightRecap[] = [
     readTime: '5 min read',
     isLink: true,
     when: 'Dec 2026 · Sanepa',
-    title: 'Ugly sweaters, stolen gifts, and a Grinch who swapped them all',
+    title: 'Ugly sweaters, stolen gifts, and a Grinch who swapped gifts',
     desc: "Our Christmas collab with Board Game Nepal and Game Nights with Shaq at Soh Sanepa. Four Christmas games, an ugly sweater contest, and a Secret Santa where you could steal.",
     thumbnail: '/ugly-christmas-december-2026-thumb.webp',
   },
