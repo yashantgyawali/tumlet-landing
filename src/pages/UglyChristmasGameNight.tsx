@@ -408,9 +408,6 @@ const UglyChristmasGameNight = () => (
         <p>
           From 5:30 to 7 we brought out every board game we own. One big group was lying to each other in Excalibur, another was lying to each other in Secret Hitler, and a third was playing <Link to="/tundikhel/">Race to Tundikhel</Link>, which we loved seeing.
         </p>
-        <p>
-          Cocomi’s jar cakes went around. And one guest who had definitely not paid the Rs 1,000 entry walked straight across the table.
-        </p>
       </div>
 
       <Strip
