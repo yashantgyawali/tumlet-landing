@@ -502,10 +502,10 @@ const UglyChristmasGameNight = () => (
       <div className="ux-body">
         <h2>One last offer</h2>
         <p>
-          Before we counted the scores, we called up one person from each team and made them an offer. If they gave up their whole team’s score, they’d get the Peek card for themselves. That meant they could pick any gift from the list, and we’d tell them which box it was in.
+          Before we counted the scores, we called up one person from each team and made them an offer. They could trade away as many of their team’s points as possible to get the Peek card for themselves. That meant they could pick any gift from the list, and we’d tell them which box it was in.
         </p>
         <p>
-          One player took it, right in front of his team. And somehow, his team still won. He went home with the Mystery Rooms Nepal voucher for a group of 6, so I really hope he’s taking them along.
+          One player got it by trading away his team’s points, right in front of them. And somehow, his team still won. He went home with the Mystery Rooms Nepal voucher for a group of 6, so I really hope he’s taking them along.
         </p>
       </div>
 
