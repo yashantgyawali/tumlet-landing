@@ -363,7 +363,7 @@ const UglyChristmasGameNight = () => (
         <span>Christmas Day, 2026</span>
         <span>Soh Sanepa</span>
         <span>Rs. 1,000 entry</span>
-        <span>Rs. 85,000+ in gifts</span>
+        <span>Rs. 1 lakh+ in gifts</span>
         <span>Sweaters: ugly</span>
       </div>
 
@@ -386,7 +386,7 @@ const UglyChristmasGameNight = () => (
           We did want it to be a little different, though. December is full of parties where you bring a gift, swap it and go home. We wanted the whole night to be a game, and we wanted to treat our community to something really nice.
         </p>
         <p>
-          So here was the twist. You didn’t have to bring a gift, and you were guaranteed to leave with one. Brands gave more than Rs 85,000 worth of gifts for our Secret Santa. That was half the pile, and we bought the other half. But if you wanted a better shot at the good ones, you had to play for power ups.
+          So here was the twist. You didn’t have to bring a gift, and you were guaranteed to leave with one. Brands gave more than Rs 85,000 worth of gifts for our Secret Santa. We bought the rest ourselves, which took the total past Rs 1 lakh. But if you wanted a better shot at the good ones, you had to play for power ups.
         </p>
         <p>
           On Christmas Day, the three of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>. The night ran in three parts: a warm-up from 5:30 to 7, team games from 7 to 9, and from 9 to 10, the sweater winner and the Secret Santa.
