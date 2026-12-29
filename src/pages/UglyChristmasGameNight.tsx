@@ -386,7 +386,7 @@ const UglyChristmasGameNight = () => (
           We did want it to be a little different, though. December is full of parties where you bring a gift, swap it and go home. We wanted the whole night to be a game, and we wanted to treat our community to something really nice.
         </p>
         <p>
-          So here was the twist. You didn’t have to bring a gift, and you were guaranteed to leave with one. Brands gave every gift in our Secret Santa, more than Rs 85,000 worth. But if you wanted a better shot at the good ones, you had to play for power ups.
+          So here was the twist. You didn’t have to bring a gift, and you were guaranteed to leave with one. Brands gave more than Rs 85,000 worth of gifts for our Secret Santa. That was half the pile, and we bought the other half. But if you wanted a better shot at the good ones, you had to play for power ups.
         </p>
         <p>
           On Christmas Day, the three of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>. The night ran in three parts: a warm-up from 5:30 to 7, team games from 7 to 9, and from 9 to 10, the sweater winner and the Secret Santa.
@@ -554,7 +554,7 @@ const UglyChristmasGameNight = () => (
         <div>
           <h2>The Santas who paid for the chaos</h2>
           <p className="ux-santas-intro">
-            Every person walked away with gifts worth far more than their Rs 1,000 ticket. That’s because of these brands. Go say hi, follow them, buy their things.
+            Every person walked away with gifts worth far more than their Rs 1,000 ticket. These brands helped make that happen. Go say hi, follow them, buy their things.
           </p>
           <ul className="ux-cards">
             {santas.map(s => <SantaCard key={s.name} santa={s} />)}
