@@ -51,7 +51,7 @@ const christmasGames: { num: string; title: string; body: string; media: Media }
   {
     num: '1',
     title: 'Number calling',
-    body: 'One player from each team stood up. Anyone could yell the next number, starting from 1, and once you yelled it you got to sit down. If two people yelled at the same time, both were out. It sounds really easy, but it mostly ended up being eight people staring at each other, too scared to say anything.',
+    body: 'One player from each team stood up. Anyone could yell the next number, starting from 1, and once you yelled it you got to sit down. If two people yelled at the same time, both were out.',
     media: { photo: 'circle', alt: 'Players seated and standing in a circle in the courtyard under string lights' },
   },
   {
@@ -69,7 +69,7 @@ const christmasGames: { num: string; title: string; body: string; media: Media }
   {
     num: '4',
     title: 'The memory tree',
-    body: 'This one was my favorite. A few hours before the event we built a Christmas tree out of glasses in four colors. Teams got 20 seconds to look at it, and then they had to rebuild it from memory. The photo is our answer key, if you want to try it yourself.',
+    body: 'This one was my favorite. A few hours before the event we built a Christmas tree out of glasses in four colors. Teams got 20 seconds to look at it, and then they had to rebuild it from memory. The photo is our answer key.',
     media: { photo: 'memory-tree', alt: 'A hand holding the printed answer key: a Christmas tree made of red, purple, green and clear circles' },
   },
 ];
@@ -502,10 +502,10 @@ const UglyChristmasGameNight = () => (
       <div className="ux-body">
         <h2>One last offer</h2>
         <p>
-          Before we counted the scores, we called up one person from each team and made them an offer. If they gave up their whole team’s score, they’d get the Peek card for themselves. That meant they could pick any gift from the list, and we’d tell them which box it was in.
+          Before we counted the scores, we called up one person from each team and made them an offer. They could trade away as many of their team’s points as possible to get the Peek card for themselves. That meant they could pick any gift from the list, and we’d tell them which box it was in.
         </p>
         <p>
-          One player took it, right in front of his team. And somehow, his team still won. He went home with the Mystery Rooms Nepal voucher for a group of 6, so I really hope he’s taking them along.
+          One player from Ka Gang traded away 40 of his team’s points, right in front of them. And somehow, they still won by one point. He went home with the Mystery Rooms Nepal voucher for a group of 6, so I really hope he’s taking them along.
         </p>
       </div>
 
