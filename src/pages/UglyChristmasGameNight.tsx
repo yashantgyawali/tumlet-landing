@@ -521,7 +521,7 @@ const UglyChristmasGameNight = () => (
         <span className="ux-time">9 to 10 PM</span>
         <h2>The ugliest sweater in Sanepa</h2>
         <p>
-          At 9, right before Secret Santa, we announced the sweater winner. Avipsha Pokhrel showed up in one covered in lights, with a switch on the sleeve to turn the whole thing on and off like a Christmas tree. It won by a single vote, and took home some power ups for it.
+          At 9, right before Secret Santa, we announced the sweater winner. Avipsha Pokhrel showed up in one covered in lights, with a switch on the sleeve to turn the whole thing on and off like a Christmas tree. It won by a single vote, and took home some power ups for it. We’ll admit it: the contest was for ugly sweaters, but the creative ones got the votes.
         </p>
       </div>
 
