@@ -29,7 +29,7 @@ const santas: Santa[] = [
   { name: 'GripGrab', gift: 'A gel gun. Yes, at Christmas.', url: ig('gripgrab888'), logo: 'gripgrab.webp', clip: 'gripgrab', alt: 'Two people pulling a toy gel gun out of a cardboard box' },
   { name: 'Dotel Dairy', gift: 'Three gift baskets of sweets and namkeen.', url: 'https://www.facebook.com/dotelfresh/', logo: 'dotel.webp', clip: 'dotel', alt: 'A guest holding up boxes of soan papdi and jeera cookies' },
   { name: 'Board Game Nepal', gift: 'Monopoly Friends Edition, the most stolen gift of the night.', url: BOARD_GAME_NEPAL_URL, logo: 'board-game-nepal.webp', clip: 'monopoly', alt: 'A guest walking off with the Monopoly Friends Edition box' },
-  { name: 'Cocomi', gift: 'Jar cakes. So many jar cakes.', url: ig('cocomi.np'), logo: 'cocomi.webp', clip: 'cocomi-jars', alt: 'A table covered in Cocomi jar cakes with red lids' },
+  { name: 'Cocomi', gift: 'Lots and lots of jar cakes.', url: ig('cocomi.np'), logo: 'cocomi.webp', clip: 'cocomi-jars', alt: 'A table covered in Cocomi jar cakes with red lids' },
   { name: 'Makkusé', gift: 'Two Christmas gift sets.', url: 'https://makkuse.store/', logo: 'makkuse.webp', clip: 'makkuse', alt: 'A guest grinning and holding up a red Makkusé gift tube' },
   { name: 'The Last Resort', gift: 'A free bungee jump.', url: 'https://www.thelastresort.com.np/', logo: 'lastresort.webp', clip: 'last-resort', alt: 'A guest showing a black Last Resort bungee voucher to the camera' },
   { name: 'Vajra Boutique Hotel', gift: 'A night for two in Bhaktapur, with breakfast.', url: ig('vajraboutiquehotel'), logo: 'vajra.webp', clip: 'vajra', alt: 'A guest showing the Vajra Boutique Hotel letter, then two people waving power cards over it' },
@@ -50,26 +50,26 @@ type Media = { clip?: string; photo?: string; alt: string };
 const christmasGames: { num: string; title: string; body: string; media: Media }[] = [
   {
     num: '1',
-    title: 'Count up, don’t collide',
-    body: 'One player from each team stands up. Anyone can yell the next number, starting from 1, and once you’ve yelled it you get to sit. If two people yell at the same time, both are out. It sounds like the easiest game in the world until eight people are staring at each other in total silence.',
+    title: 'Number calling',
+    body: 'One player from each team stood up. Anyone could yell the next number, starting from 1, and once you yelled it you got to sit down. If two people yelled at the same time, both were out. It sounds really easy, but it mostly ended up being eight people staring at each other, too scared to say anything.',
     media: { photo: 'circle', alt: 'Players seated and standing in a circle in the courtyard under string lights' },
   },
   {
     num: '2',
     title: 'Grinch tic-tac-toe',
-    body: 'We taped a giant grid on the floor. Every time the beat drops, you jump to a new square. Land on the same square as the Grinch and you’re gone.',
+    body: 'We taped a giant grid on the floor, and every time the beat dropped, you had to jump to a new square. If you landed on the same square as the Grinch, you were out.',
     media: { clip: 'grinch-jump', alt: 'Players jumping between squares taped on the floor while a crowd watches' },
   },
   {
     num: '3',
-    title: 'Selfie, stick, bottle',
-    body: 'One glass Coke bottle, one small stick, and your phone in selfie mode. Get the stick in the bottle while looking only at your screen. You have to trust the camera, and your hands really don’t want to.',
+    title: 'Bottle selfie',
+    body: 'Each player got a glass Coke bottle and a small stick, and had to get the stick into the bottle while only looking at their phone in selfie mode. It’s a lot harder than it sounds, because your hands keep going the wrong way.',
     media: { clip: 'bottle', alt: 'Players trying to drop thin sticks into glass bottles while looking at their phones' },
   },
   {
     num: '4',
     title: 'The memory tree',
-    body: 'My favorite. A few hours before the event we built a Christmas tree out of glasses in four colors. Teams got 20 seconds to stare at it, then had to rebuild it from scratch. This is the answer key. Go on, you have 20 seconds.',
+    body: 'This one was my favorite. A few hours before the event we built a Christmas tree out of glasses in four colors. Teams got 20 seconds to look at it, and then they had to rebuild it from memory. The photo is our answer key, if you want to try it yourself.',
     media: { photo: 'memory-tree', alt: 'A hand holding the printed answer key: a Christmas tree made of red, purple, green and clear circles' },
   },
 ];
@@ -383,10 +383,10 @@ const UglyChristmasGameNight = () => (
           We’d wanted to do a game night with <a href={BOARD_GAME_NEPAL_URL} {...ext}>Board Game Nepal</a> and <a href={ig('gamenightswithshaq')} {...ext}>Game Nights with Shaq</a> for a while. So when Ujjwal asked if we’d throw an ugly sweater Christmas party with him, we were in.
         </p>
         <p>
-          We did want it to be a little different, though. December is full of parties where you bring a gift, swap it and go home. We wanted the whole night to be a game, and we wanted to treat our community to something really nice.
+          December is full of parties where you bring a gift, swap it and go home, so we wanted ours to be a little different. We wanted the whole night to feel like a game, and we wanted to treat our community to something really nice.
         </p>
         <p>
-          So here was the twist. You didn’t have to bring a gift, and you were guaranteed to leave with one. Brands gave more than Rs 85,000 worth of gifts for our Secret Santa. We bought the rest ourselves, which took the total past Rs 1 lakh. But if you wanted a better shot at the good ones, you had to play for power ups.
+          So nobody had to bring a gift, and everyone was guaranteed to go home with one. Brands gave us more than Rs 85,000 worth of gifts for the Secret Santa, and we bought the rest ourselves, which took the total past Rs 1 lakh. If you wanted a better shot at the good ones, you had to win power ups during the night.
         </p>
         <p>
           On Christmas Day, the four of us took over <a href={ig('soh_sanepa')} {...ext}>Soh Sanepa</a>. The night ran in three parts: a warm-up from 5:30 to 7, team games from 7 to 9, and from 9 to 10, the sweater winner and the Secret Santa.
@@ -399,14 +399,14 @@ const UglyChristmasGameNight = () => (
           { clip: 'gift-floor', alt: 'A slow pan over the wrapped gifts on the floor' },
           { photo: 'gifts-close', alt: 'Wrapped gifts piled up close to the camera with the crowd behind them' },
         ]}
-        caption="Every gift got a number. Nobody knew what was inside."
+        caption="All the gifts, wrapped and numbered so nobody knew what was inside."
       />
 
       <div className="ux-body">
         <span className="ux-time">5:30 to 7 PM</span>
         <h2>First, the warm-up</h2>
         <p>
-          From 5:30 to 7 we brought out every board game we own. One big group was lying to each other in Excalibur, another was lying to each other in Secret Hitler, and a third was playing <Link to="/tundikhel/">Race to Tundikhel</Link>, which we loved seeing.
+          We started at 5:30 by bringing out every board game we own. One big group was playing Excalibur and another was playing Secret Hitler, so there was a lot of lying going on. A third group was playing our own <Link to="/tundikhel/">Race to Tundikhel</Link>, which we loved seeing.
         </p>
       </div>
 
@@ -415,12 +415,12 @@ const UglyChristmasGameNight = () => (
           { photo: 'cocomi-trio', alt: 'Three friends in Christmas sweaters holding Cocomi jar cakes' },
           { photo: 'cat', alt: 'A tabby cat standing on the table, sniffing around an open game box' },
         ]}
-        caption="Three paying guests’ worth of jar cakes. One cat, no ticket."
+        caption="Cocomi’s jar cakes, and a cat who came to check out the games."
       />
 
       <div className="ux-body">
         <p>
-          We also hung a Santa hat from a string in the courtyard, just above head height. People spent the evening jumping up to get their head in it and taking photos underneath.
+          We also hung a Santa hat from a string in the courtyard, just above head height. People spent the evening jumping up to get their head in it and taking photos under it.
         </p>
       </div>
 
@@ -435,7 +435,7 @@ const UglyChristmasGameNight = () => (
 
       <div className="ux-body">
         <p>
-          And the sweaters. People really went for it. We announced the winner at 9, but this is the lineup we were up against.
+          People went all out on the sweaters too. We announced the winner at 9, but here’s the full lineup first.
         </p>
       </div>
 
@@ -452,9 +452,9 @@ const UglyChristmasGameNight = () => (
       </section>
 
       <div className="ux-body">
-        <h2>Four Grinches with pockets full of power ups</h2>
+        <h2>The four of us were the Grinches</h2>
         <p>
-          All through the warm-up, the four of us hosting played Grinch. We walked around, picked people at random, made them play a quick game against us, and handed out power cards.
+          While everyone was playing, the four of us hosting walked around as Grinches. We picked people at random and made them play a quick game against us to win power cards. These are the ones we handed out.
         </p>
       </div>
 
@@ -466,21 +466,21 @@ const UglyChristmasGameNight = () => (
 
       <div className="ux-body">
         <p style={{ marginTop: 36 }}>
-          And then there was the Grinch card. It let you swap the gifts of two other people. Not yours. You gained nothing. You just wanted to watch.
+          There was also a Grinch card, which let you swap the gifts of two other people. You didn’t get anything out of it yourself (other than watching their faces, of course).
         </p>
       </div>
 
       <div className="ux-body">
         <span className="ux-time">7 to 9 PM</span>
-        <h2>Then we made them compete</h2>
+        <h2>The team games</h2>
         <p>
-          At 7 we asked everyone to form teams of 6. We got 8 teams, a few of them with 7 people, because apparently we make games and can’t count.
+          At 7 we asked everyone to split into teams of 6. We ended up with 8 teams, and a few of them somehow had 7 people. We make games, but apparently we can’t count.
         </p>
         <p>
-          On the scoreboard: Ka Gang, Grinch, Oink Oink, Hunter Hunter, Bluff King, 6 In A Krillion, #openforwork, and J Rakhda Ni Huncha.
+          The teams were Ka Gang, Grinch, Oink Oink, Hunter Hunter, Bluff King, 6 In A Krillion, #openforwork, and J Rakhda Ni Huncha (which basically means “name it whatever”).
         </p>
         <p>
-          Four Christmas games, all invented or mangled for the night.
+          We played four Christmas games. Some we made up, and some we changed a little for the night.
         </p>
       </div>
 
@@ -500,12 +500,12 @@ const UglyChristmasGameNight = () => (
       </div>
 
       <div className="ux-body">
-        <h2>The deal with the devil</h2>
+        <h2>One last offer</h2>
         <p>
-          Before we counted the scores, we called up one person from each team and made an offer. Give up your whole team’s score, and you personally get the Peek card: pick your favorite from the whole gift list, and we’ll tell you which box it’s hiding in.
+          Before we counted the scores, we called up one person from each team and made them an offer. If they gave up their whole team’s score, they’d get the Peek card for themselves. That meant they could pick any gift from the list, and we’d tell them which box it was in.
         </p>
         <p>
-          One player took it. In front of his team. And his team <em>still</em> won. He walked off with the Mystery Rooms Nepal voucher for a group of 6, which is at least enough seats to apologize with.
+          One player took it, right in front of his team. And somehow, his team still won. He went home with the Mystery Rooms Nepal voucher for a group of 6, so I hope he’s at least taking them along.
         </p>
       </div>
 
@@ -514,14 +514,14 @@ const UglyChristmasGameNight = () => (
           { clip: 'mystery-six', alt: 'A guest unwrapping and holding up a voucher that reads One Free Game, up to 6 people' },
           { photo: 'bottle-winner', alt: 'A team lined up behind a bench, one player with a fist in the air' },
         ]}
-        caption="The voucher in question, and a team having a very good night."
+        caption="Left: the Mystery Rooms voucher. Right: a team celebrating."
       />
 
       <div className="ux-body">
         <span className="ux-time">9 to 10 PM</span>
         <h2>The ugliest sweater in Sanepa</h2>
         <p>
-          At 9, right before Secret Santa, we announced the sweater winner. Avipsha Pokhrel showed up in one covered in lights, with a switch on the sleeve to turn the whole thing on and off like a Christmas tree. It won by a single vote, and took home some power ups for it. We’ll admit it: the contest was for ugly sweaters, but the creative ones got the votes.
+          At 9, right before Secret Santa, we announced the sweater winner. Avipsha Pokhrel showed up in one covered in lights, with a switch on the sleeve to turn the whole thing on and off like a Christmas tree. It won by a single vote, and Avipsha got some power ups for it. We have to admit, we asked for ugly sweaters, but it was the creative ones that got the votes.
         </p>
       </div>
 
@@ -530,17 +530,17 @@ const UglyChristmasGameNight = () => (
           { photo: 'sweater-winner', alt: 'The sweater contest winner, wrapped in glowing green tinsel, accepting the prize in front of the gifts' },
           { photo: 'friends', alt: 'Two friends in a red knit vest and a Christmas hoodie leaning on each other' },
         ]}
-        caption="Left: a champion, fully lit. Right: also trying very hard."
+        caption="Left: Avipsha in the winning sweater. Right: two friends who dressed up for the night."
       />
 
 
       <div className="ux-body">
-        <h2>And then, crime</h2>
+        <h2>The Secret Santa</h2>
         <p>
-          Secret Santa, with every power up in play. People unwrapped things, loved them, and lost them within a minute. The Monopoly Friends Edition got stolen from one person to the next so many times it became a running joke. It was less of a gift and more of a rumor.
+          Now the part everyone was waiting for. People could finally use their power ups, so you could unwrap something you loved and lose it a minute later. The Monopoly Friends Edition got stolen so many times that it became the joke of the night.
         </p>
         <p>
-          Our own Race to Tundikhel didn’t get stolen once. We’re choosing to believe whoever got it was holding on very, very tight.
+          We put our own Race to Tundikhel in there too, and nobody stole it. Not even once lol. We’re telling ourselves that whoever got it was holding on really tight.
         </p>
       </div>
 
@@ -549,14 +549,14 @@ const UglyChristmasGameNight = () => (
           { clip: 'monopoly-steal', alt: 'A guest in a Santa hat taking the Monopoly box from someone else and showing it off' },
           { clip: 'steal-fight', alt: 'A crowd closing in on a guest with a gift, arms reaching, as a power card goes up in the air' },
         ]}
-        caption="Left: Monopoly, changing owners again. Right: everybody wants the hotel night."
+        caption="Left: Monopoly getting stolen again. Right: everyone going after the hotel night."
       />
 
       <section className="ux-santas">
         <div>
-          <h2>The Santas who paid for the chaos</h2>
+          <h2>The brands who were our Santas</h2>
           <p className="ux-santas-intro">
-            Nobody went home without a gift, and these brands helped make that happen. Go say hi, follow them, buy their things.
+            Nobody went home without a gift, and these brands helped make that happen. We appreciate them so, so much. Please go follow them and buy their things.
           </p>
           <ul className="ux-cards">
             {santas.map(s => <SantaCard key={s.name} santa={s} />)}
@@ -570,11 +570,11 @@ const UglyChristmasGameNight = () => (
         <ul className="ux-hosts">
           <li>
             <img className="ux-logo" src={`${DIR}/logos/board-game-nepal.webp`} alt="" loading="lazy" />
-            <span><a href={BOARD_GAME_NEPAL_URL} {...ext}><strong>Board Game Nepal</strong></a>. Ujjwal, who said “ugly sweater” and then had to live with it.</span>
+            <span><a href={BOARD_GAME_NEPAL_URL} {...ext}><strong>Board Game Nepal</strong></a>. Ujjwal, who came to us with the ugly sweater idea in the first place.</span>
           </li>
           <li>
             <img className="ux-logo" src={`${DIR}/logos/shaq.webp`} alt="" loading="lazy" />
-            <span><a href={ig('gamenightswithshaq')} {...ext}><strong>Game Nights with Shaq</strong></a>. Shakil, who helped with just about everything.</span>
+            <span><a href={ig('gamenightswithshaq')} {...ext}><strong>Game Nights with Shaq</strong></a>. Shakil, who helped us with pretty much everything.</span>
           </li>
           <li>
             <img className="ux-logo" src={`${DIR}/logos/soh.webp`} alt="" loading="lazy" />
@@ -582,17 +582,17 @@ const UglyChristmasGameNight = () => (
           </li>
         </ul>
         <p>
-          And every volunteer who kept the night running.
+          And thank you to every volunteer who kept the night running.
         </p>
         <p>
-          To everyone who came: Rs 1,000 isn’t cheap, and you trusted us with it anyway. It covered hot chocolate, sweet treats and a guaranteed gift, and we planned the rest of the night to make it worth it. Thank you for showing up, and for dressing that badly.
+          And to everyone who came, we know Rs 1,000 isn’t cheap. It covered hot chocolate, sweet treats and a guaranteed gift, and we worked really hard on the rest of the night to make it worth it. Thank you for trusting us with it, and for dressing up that badly.
         </p>
         <p>Merry Christmas from Sarina and me. See you very soon.</p>
       </div>
 
       <Strip
         items={[{ photo: 'team', alt: 'Six people posing in the courtyard under string lights at the end of the night' }]}
-        caption="End of the night. Still standing."
+        caption="The team, at the end of the night."
       />
 
       <div className="ux-gallery">
