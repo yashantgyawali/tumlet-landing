@@ -51,7 +51,7 @@ const christmasGames: { num: string; title: string; body: string; media: Media }
   {
     num: '1',
     title: 'Number calling',
-    body: 'One player from each team stood up. Anyone could yell the next number, starting from 1, and once you yelled it you got to sit down. If two people yelled at the same time, both were out. It sounds really easy, but it mostly ended up being eight people staring at each other, too scared to say anything.',
+    body: 'One player from each team stood up. Anyone could yell the next number, starting from 1, and once you yelled it you got to sit down. If two people yelled at the same time, both were out.',
     media: { photo: 'circle', alt: 'Players seated and standing in a circle in the courtyard under string lights' },
   },
   {
